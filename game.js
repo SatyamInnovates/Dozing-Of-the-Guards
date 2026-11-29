@@ -8,6 +8,7 @@ let currentFrame = 0;
 let frameTimer = 0;
 const frameDuration = 125;
 let gameState = "menu";
+let previousGameState = "playing";
 const background = new Image();
 let buttonx;
 let buttony;
@@ -38,6 +39,7 @@ const dialogues = [
     "PowerSaver(Enemy): Still i need to stop it!! I am comingggg!!"
 ]
 
+
 let gameOverButtonX;
 let gameOverButtonY;
 const gameOverButtonWidth = 220;
@@ -60,7 +62,6 @@ attackSprite.src = "assets/mech-bot/mech-bot-laser.png"
 
 
 
-
 let isAttacking = false;
 let attackFrame = 0;
 let attackFrameTimer = 0;
@@ -71,15 +72,17 @@ const backgroundMusic = new Audio("assets/sounds/background.mp3");
 const ClickMusic = new Audio("assets/sounds/click.mp3");
 const JumpMusic = new Audio("assets/sounds/jump.mp3") ;
 const TeleportMusic = new Audio("assets/sounds/teleport.mp3")
-
+const LaserMusic = new Audio("assets/sounds/laser.mp3");
+const WinMusic = new Audio("assets/sounds/win.mp3");
+const LoseMusic = new Audio("assets/sounds/lose.mp3")
 backgroundMusic.loop = true;
 backgroundMusic.volume = 0.2;
 ClickMusic.volume = 0.5;
 JumpMusic.volume = 0.5;
 TeleportMusic.volume = 0.5;
-
-
-
+LaserMusic.volume = 0.4;
+WinMusic.volume = 0.4;
+LoseMusic.volume = 0.4;
 let maxhealth = 500;
 let health = maxhealth;
 
@@ -108,6 +111,8 @@ const pumpkinImages = [
 
 const pumpkinAttack = new Image();
 pumpkinAttack.src = "assets/enemy/pumpkinAttack.png";
+
+
 
 
 // let pumpkinFrame = 0;
@@ -146,24 +151,6 @@ let pumpkinFrameTimer = 0;
 const pumpkinFrameDuration = 150;
 
 
-const player = {
-    x: 120,
-    y: -280,
-    size: 280,
-    speed: 10
-};
-
-const boss = {
-    x: 800,
-    y:groundY,
-    size:360,
-    speed:4,
-    health:2000,
-    maxHealth: 2000,
-    isMoving: false,
-    facing: "right"
-}
-
 
 
 let facing = "right";
@@ -185,7 +172,8 @@ let pumpkinSlideDirection = 1;
 let pumpkinSlideSpeed = 12;
 let pumpkinSlideDuration = 500;
 let pumpkinSlideTimer = 0;
-
+let bossWarning = false
+let bossWarningDuration = 1500;
 let pumpkinDamageCooldown = 0;
 const pumpkinDamageCooldownDuration = 1000;
 const pumpkinContactDamage = 50;
@@ -197,6 +185,27 @@ const platforms = [
     { x: 600, y: 400, width: 200, height: 20 },
     { x: 900, y: 300, width: 200, height: 20 }
 ];
+
+const player = {
+    x: 120,
+    y: -280,
+    size: 280,
+    speed: 10
+};
+
+const boss = {
+    x: 800,
+    y:groundY,
+    size:360,
+    speed:4,
+    health:2000,
+    maxHealth: 2000,
+    isMoving: false,
+    facing: "right"
+}
+
+
+
 
 
 
@@ -221,8 +230,20 @@ window.addEventListener("keydown", (e) => {
         attackFrame = 0;
         attackFrameTimer = 0;
         hasHitBoss = false;
+        LaserMusic.currentTime = 0;
+        LaserMusic.play();
+    }
+
+    if (e.key === "Escape"){
+        if (gameState === "playing"){
+            gameState = "paused";
+        } else if(gameState === "paused"){
+            gameState = "playing"
+        }
     }
 });
+
+
 
 window.addEventListener("keyup", (e) => {
     keys[e.key.toLowerCase()] = false;
@@ -250,6 +271,7 @@ function teleport(){
         teleportFrameTimer = 0;
     }
 }
+
 
 function moveBoss(deltaFrames) {
 
@@ -343,6 +365,8 @@ function update(deltaFrames,deltaTime) {
     checkLaserHit();
     if (health <= 0){
         gameState = "gameover";
+        LoseMusic.currentTime = 0;
+        LoseMusic.play()
     }
 }
 
@@ -361,12 +385,22 @@ function startPumpkinAttack(){
 }
 
 
-function updatePumpkinAttack(deltaTime,deltaFrames){
-    pumpkinAttackTimer +=  deltaTime;
+function updatePumpkinAttack(deltaTime, deltaFrames){
+    pumpkinAttackTimer += deltaTime;
 
-    if (pumpkinAttackTimer >= pumpkinAttackInterval && !pumpkinSliding){
+    if (pumpkinAttackTimer >= pumpkinAttackInterval && !pumpkinSliding && !bossWarning){
         pumpkinAttackTimer = 0;
-        startPumpkinAttack();
+        bossWarning = true;
+        bossWarningTimer = bossWarningDuration;
+    }
+
+    if (bossWarning) {
+        bossWarningTimer -= deltaTime;
+
+        if (bossWarningTimer <= 0) {
+            bossWarning = false;
+            startPumpkinAttack();
+        }
     }
 
     if (pumpkinSliding) {
@@ -428,6 +462,15 @@ function animateBotDrop(){
     }
 }
 
+function drawBossWarning(){
+    if(bossWarning){
+        ctx.fillStyle = "red";
+        ctx.font = "bold 35px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText("!!" , boss.x + boss.size / 2,boss.y - 20)
+    }
+}
 
 function drawBoss() {
     const image = pumpkinSliding ? pumpkinAttack : pumpkinImages[pumpkinFrame];
@@ -451,9 +494,8 @@ function drawBoss() {
         );
     }
 
-    ctx.restore();
+    ctx.restore();      
 }
-
 
 
 
@@ -594,6 +636,8 @@ function checkLaserHit(){
         if (boss.health <= 0){
             boss.health = 0
             gameState = "victory";
+            WinMusic.currentTime = 0;
+            WinMusic.play();
         }
     }
 }
@@ -689,6 +733,7 @@ function draw() {
     if (gameState === "playing"){
         drawHealthBar();
         drawBoss();
+        drawBossWarning();
         drawBossHealthBar();
     }
     
@@ -749,15 +794,23 @@ function draw() {
             "Play again",canvas.width / 2,gameOverButtonY + 36
         )
     }
+
+    if (gameState === "paused"){
+        ctx.fillStyle = "white";
+        ctx.font = "24px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText("game paused",canvas.width / 2,canvas.height / 2);
+
+        ctx.font = "16px Arial";
+        ctx.fillText("Press ESC to resume",canvas.width / 2 , canvas.height / 2 + 35)
+    }
 }
-
-
 
 
 
 function animateIdle(deltaTime) {
     frameTimer += deltaTime;
-
 
     if (frameTimer >= frameDuration) {
         currentFrame = (currentFrame + 1) % 10;
@@ -766,6 +819,8 @@ function animateIdle(deltaTime) {
 
     }
 }
+
+
 
 
 function animateWalk(deltatime){
@@ -1042,15 +1097,21 @@ function gameLoop(timestamp) {
         transitionTimer -= deltaTime;
     }
 
-    animateTeleport(deltaTime);
-    // animateBossAttack(deltaTime)
-    if (isAttacking) {
-        animateAttack(deltaTime);
-    } else if (isWalking) {
-        animateWalk(deltaTime);
-    } else {
-        animateIdle(deltaTime);
-    }
+    if (gameState !== "paused"){
+        animateTeleport(deltaTime);
+        if(isAttacking){
+            animateAttack(deltaTime);
+
+        }else if(isWalking){
+            animateWalk(deltaTime)
+        } else {
+            animateIdle(deltaTime);
+        }
+
+        animateBotDrop(deltaTime);
+        animatePumpkin(deltaTime);
+
+    } 
 
     checkhover();
     animateBotDrop(deltaTime);
