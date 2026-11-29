@@ -1,4 +1,4 @@
-Dozing-Of-the_Guards - Protect the System, Keep the mission alive.
+Dozing-Of-the-Guards - Protect the System, Keep the mission alive.
 
 
 DozeGuard Game is a small browser game creates as an promotional experience for DozeGuard(Linux Utility Tool).
