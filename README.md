@@ -41,7 +41,7 @@ ESC - TO pause the game.
 
 
 
-## 🖥️ Run Locally
+##  Run Locally
 
 Want to play the game on your own machine? You can run it locally in just a few steps.
 
