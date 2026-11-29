@@ -32,10 +32,16 @@ const dialogues = [
     "System:  An important task is running on the user's laptop",
     "System:  Oh no! It's a long task,and the user isn't near the laptop!!",
     "System:  Wait.. the laptop lid is closed too!! The task could be interrupted!!",
-    "DozeGuard:  NO!! I'm here. Don't worry,system. Your session is under my protection!"
+    "DozeGuard:  NO!! I'm here. Don't worry,system. Your session is under my protection!",
+    "PowerSaver(Enemy): Who is this, blocking the system from sleeping?",
+    "PowerSaver(Enemy): Wait what i can't unblock it, It's too safe it's not even harming system!!",
+    "PowerSaver(Enemy): Still i need to stop it!! I am comingggg!!"
 ]
 
-
+let gameOverButtonX;
+let gameOverButtonY;
+const gameOverButtonWidth = 220;
+const gameOverButtonHeight = 50;
 
 let teleporting = false;
 let teleportFrame = 0;
@@ -74,7 +80,7 @@ TeleportMusic.volume = 0.5;
 
 
 
-let maxhealth = 1000;
+let maxhealth = 500;
 let health = maxhealth;
 
 
@@ -151,7 +157,7 @@ const boss = {
     x: 800,
     y:groundY,
     size:360,
-    speed:1,
+    speed:4,
     health:2000,
     maxHealth: 2000,
     isMoving: false,
@@ -335,6 +341,9 @@ function update(deltaFrames,deltaTime) {
     moveBoss(deltaFrames);
     checkPumpkinContact();
     checkLaserHit();
+    if (health <= 0){
+        gameState = "gameover";
+    }
 }
 
 
@@ -479,7 +488,7 @@ function drawHealthBar() {
         ctx.fillStyle = "#152630";
         ctx.fillRect(segmentX, barY, segmentWidth, h);
 
-        if (i < health / 10) {
+        if (i < (health / maxhealth) * segments) {
             ctx.fillStyle = "#35e6a1";
             ctx.fillRect(segmentX, barY, segmentWidth, h);
         }
@@ -571,7 +580,7 @@ function animatePumpkin(deltaTime) {
 function checkLaserHit(){
     if (!isAttacking || hasHitBoss) return;
 
-    const attackRange = 400;
+    const attackRange = 550;
     const playerCenter = player.x + player.size / 2;
     const bossCenter = boss.x + boss.size / 2;
     
@@ -582,8 +591,9 @@ function checkLaserHit(){
         boss.health -= attackDamage;
         hasHitBoss = true;
 
-        if (boss.health < 0){
+        if (boss.health <= 0){
             boss.health = 0
+            gameState = "victory";
         }
     }
 }
@@ -688,7 +698,59 @@ function draw() {
     if (gameState === "story"){
         drawDialogue();
     }
+
+    if (gameState === "victory"){
+        ctx.fillStyle = "#07111b";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+
+        ctx.fillStyle = "#35e6a1";
+        ctx.font = "bold 50px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText("You Won!", canvas.width / 2,canvas.height / 2 - 60);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "24px Arial";
+        ctx.fillText(
+            "DozeGuard win and completed your tasks without system interference.",canvas.width / 2,canvas.height / 2
+        )
+
+        victoryButtonX = canvas.width / 2 - gameOverButtonWidth / 2;
+        victoryButtonY = canvas.height / 2 + 60;
+
+        ctx.fillStyle = "#087cff";
+        ctx.fillRect(victoryButtonX,victoryButtonY,gameOverButtonWidth,gameOverButtonHeight);
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+
+        ctx.fillText("Return to menu",canvas.width / 2, victoryButtonY + 36)}
+
+
+    if (gameState === "gameover"){
+        ctx.fillStyle = "#07111b";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = "#ff3548";
+        ctx.font = "bold 50px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText("SYSTEM FAILURE - DozeGuard has stopped working!!!",canvas.width / 2 , canvas.height / 2)
+
+        gameOverButtonX = canvas.width / 2 - gameOverButtonWidth / 2;
+        gameOverButtonY = canvas.height / 2 + 60;
+
+        ctx.fillStyle = "#087cff";
+        ctx.fillRect(gameOverButtonX,gameOverButtonY,gameOverButtonWidth,gameOverButtonHeight);
+
+        ctx.fillStyle = "white";
+        ctx.font = "bold 22px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText(
+            "Play again",canvas.width / 2,gameOverButtonY + 36
+        )
+    }
 }
+
 
 
 
@@ -893,11 +955,62 @@ canvas.addEventListener("click", (e) => {
             gameState = "playing";
         }
     }
+    if (
+        previousState === "gameover" &&
+        mousex >= gameOverButtonX &&
+        mousex <= gameOverButtonX + gameOverButtonWidth &&
+        mousey >= gameOverButtonY &&
+        mousey <= gameOverButtonY + gameOverButtonHeight
+    ) {
+        health = maxhealth;
+        player.x = 120;
+        player.y = -player.size;
+        boss.x = 800;
+        boss.health = boss.maxHealth;
+        pumpkinSliding = false;
+        pumpkinAttackTimer = 0;
+        pumpkinDamageCooldown = 0;
+        isAttacking = false;
+        hasHitBoss = false;
+        jumpRemaining = maxJumps;
+        jumpVelocity = 0;
+        isJumping = false;
+        teleporting = false;
+        botDropping = false;
+        dialogueIndex = 0;
+        gameState = "menu";
+    }
+
+    if (
+        previousState === "victory" &&
+        mousex >= victoryButtonX &&
+        mousex <= victoryButtonX + gameOverButtonWidth &&
+        mousey >= victoryButtonY &&
+        mousey <= victoryButtonY + gameOverButtonHeight
+    ) {
+        health = maxhealth;
+        player.x = 120;
+        player.y = -player.size;
+
+        boss.x = 800;
+        boss.health = boss.maxHealth;
+        pumpkinSliding = false;
+        pumpkinAttackTimer = 0;
+        pumpkinDamageCooldown = 0;
+        isAttacking = false;
+        hasHitBoss = false;
+
+        jumpRemaining = maxJumps;
+        jumpVelocity = 0;
+        isJumping = false;
+        teleporting = false;
+        botDropping = false;
+
+        dialogueIndex = 0;
+        gameState = "menu";
+    }
+    
 });
-
-
-
-
 
 
 
@@ -909,12 +1022,16 @@ function gameLoop(timestamp) {
     const deltaTime = timestamp - gameLoop.lastTime;
     const deltaFrames = deltaTime / (1000 / 60);
     gameLoop.lastTime = timestamp;
-
     if (gameState === "playing") {
-        update(deltaFrames,deltaTime);
-
-        
+        update(deltaFrames, deltaTime);
     }
+
+    if (gameState === "gameover") {
+        draw();
+        requestAnimationFrame(gameLoop);
+        return;
+    }
+
 
     if (isWalking !== wasWalking) {
         transitionTimer = transitionDuration;
