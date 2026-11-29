@@ -114,7 +114,6 @@ pumpkinAttack.src = "assets/enemy/pumpkinAttack.png";
 
 
 
-
 // let pumpkinFrame = 0;
 // let pumpkinFrameTimer = 0;
 // const pumpkinFrameDuration = 150;
@@ -179,6 +178,14 @@ const pumpkinDamageCooldownDuration = 1000;
 const pumpkinContactDamage = 50;
 const pumpkinAttackDamage = 100;
 
+let victoryWebsiteX;
+let victoryWebsiteY;
+
+let victoryGithubX;
+let victoryGithubY;
+
+const victoryLinkWidth = 200;
+const victoryLinkHeight = 30;
 
 const platforms = [
     { x: 300, y: 500, width: 200, height: 20 },
@@ -768,8 +775,32 @@ function draw() {
         ctx.fillStyle = "#ffffff";
         ctx.textAlign = "center";
 
-        ctx.fillText("Return to menu",canvas.width / 2, victoryButtonY + 36)}
+        ctx.fillText("Return to menu",canvas.width / 2, victoryButtonY + 36);
+        victoryWebsiteX = canvas.width / 2 - victoryLinkWidth / 2;
+        victoryWebsiteY = victoryButtonY + 75;
 
+        ctx.font = "16px Arial";
+        ctx.fillStyle = "#38bdf8";
+        ctx.textAlign = "center";
+
+        ctx.fillText(
+            "Visit DozeGuard Website ↗",
+            canvas.width / 2,
+            victoryWebsiteY + 20
+        );
+
+
+        victoryGithubX = canvas.width / 2 - victoryLinkWidth / 2;
+        victoryGithubY = victoryWebsiteY + 35;
+
+        ctx.fillStyle = "#35e6a1";
+
+        ctx.fillText(
+            "View GitHub Repository ↗",
+            canvas.width / 2,
+            victoryGithubY + 20
+        );
+    }
 
     if (gameState === "gameover"){
         ctx.fillStyle = "#07111b";
@@ -863,45 +894,81 @@ function animateTeleport(deltaTime){
 function drawMenu() {
     const menux = canvas.width * 0.65;
     const menuy = canvas.height * 0.35;
-    const glow = 15 + Math.sin(Date.now() / 180) * 8;
+    const glow = 12 + Math.sin(Date.now() / 180) * 5;
+
+
+    
+    ctx.textAlign = "center";
+    ctx.font = "bold 14px monospace";
+    ctx.fillStyle = "#35e6a1";
+    ctx.fillText("● SYSTEM PROTECTION ONLINE", menux, menuy - 65);
+
     ctx.font = "bold 64px Arial";
     ctx.fillStyle = "#00aaff";
-    ctx.textAlign = "center";
-    ctx.fillText("DOZEGUARD" ,menux,menuy)
-    buttonx = menux - 120;
-    buttony = menuy + 70;
+    ctx.shadowBlur = 20;
+    ctx.shadowColor = "#00aaff";
+    ctx.fillText("DOZEGUARD", menux, menuy);
 
+    ctx.shadowBlur = 0;
+    ctx.font = "16px Arial";
+    ctx.fillStyle = "#cbd5e1";
+    ctx.fillText("Protect the system. Keep the mission alive.", menux, menuy + 40);
+
+    buttonx = menux - buttonWidth / 2;
+    buttony = menuy + 75;
     ctx.shadowBlur = isButtonHovered ? glow : 0;
-    ctx.shadowColor = "greenyellow";
-    ctx.fillStyle = "#087cff";
+    ctx.shadowColor = "#35e6a1";
+
+    const buttonGradient = ctx.createLinearGradient(
+        buttonx,
+        buttony,
+        buttonx + buttonWidth,
+        buttony
+    );
+
+    buttonGradient.addColorStop(0, "#087cff");
+    buttonGradient.addColorStop(1, "#00aaff");
+
+    ctx.fillStyle = buttonGradient;
     ctx.fillRect(buttonx, buttony, buttonWidth, buttonHeight);
+
+    
+    ctx.strokeStyle = "#35e6a1";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(buttonx, buttony, buttonWidth, buttonHeight);
+    ctx.shadowBlur = 0;
     ctx.font = "bold 22px Arial";
     ctx.fillStyle = "#ffffff";
-    ctx.textAlign = "center";
 
     ctx.fillText(
-    "START GAME",
-    buttonx + buttonWidth / 2,
-    buttony + 36
+        "START GAME",
+        buttonx + buttonWidth / 2,
+        buttony + 36
     );
-    ctx.shadowBlur = 0;
     ctx.font = "14px Arial";
     ctx.fillStyle = "#94a3b8";
-    ctx.textAlign = "center";
 
     ctx.fillText(
         "An interactive promotional experience by DozeGuard",
         menux,
-        buttony+ 95
+        buttony + 95
     );
     linkX = menux - linkWidth / 2;
     linkY = buttony + 113;
+
     ctx.font = "14px Arial";
     ctx.fillStyle = "#38bdf8";
+
     ctx.shadowBlur = isLinkHovered ? glow : 0;
-    ctx.shadowColor = "greenyellow";
-    ctx.fillText("Discover DozeGuard ↗", linkX + linkWidth / 2, linkY + linkHeight / 2);
-    ctx.shadowBlur = 0;   
+    ctx.shadowColor = "#35e6a1";
+
+    ctx.fillText(
+        "Discover DozeGuard ↗",
+        linkX + linkWidth / 2,
+        linkY + linkHeight / 2
+    );
+
+    ctx.shadowBlur = 0;
 }
 
 function drawDialogue() {    
@@ -1064,7 +1131,25 @@ canvas.addEventListener("click", (e) => {
         dialogueIndex = 0;
         gameState = "menu";
     }
-    
+    if (
+        previousState === "victory" &&
+        mousex >= victoryWebsiteX &&
+        mousex <= victoryWebsiteX + victoryLinkWidth &&
+        mousey >= victoryWebsiteY &&
+        mousey <= victoryWebsiteY + victoryLinkHeight
+    ) {
+        window.open("https://dozeguard.vercel.app/", "_blank");
+    }
+
+    if (
+        previousState === "victory" &&
+        mousex >= victoryGithubX &&
+        mousex <= victoryGithubX + victoryLinkWidth &&
+        mousey >= victoryGithubY &&
+        mousey <= victoryGithubY + victoryLinkHeight
+    ) {
+        window.open("https://github.com/SatyamInnovates/DozeGuard/", "_blank");
+    }
 });
 
 
