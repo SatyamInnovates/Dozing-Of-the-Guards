@@ -77,7 +77,7 @@ That's it! No installation or additional dependencies are required.
 > **Note:** If the game uses local assets or browser restrictions cause issues, you can run it using a local development server instead.
 
 
-
+This is v1 new versions will come
 
 Made for DozeGuard.
 
