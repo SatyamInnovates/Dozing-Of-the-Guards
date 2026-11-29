@@ -21,7 +21,7 @@ let dialogueIndex = 0;
 
 let landingY ;
 let groundY ;
-
+const attackDamage = 100;
 let walkFrame = 0;
 let walkFrameTimer = 0;
 const walkFrameDuration = 80;
@@ -114,14 +114,14 @@ const pumpkinImages = [
 // const bossWalkFrameDuration = 100;
 
 
-let bossIsAttacking = false;
-let bossAttackCooldown = 0;
-let bossAttackFrame = 0;
-let bossAttackFrameTimer = 0;
+// let bossIsAttacking = false;
+// let bossAttackCooldown = 0;
+// let bossAttackFrame = 0;
+// let bossAttackFrameTimer = 0;
 
-const bossAttackCooldownDuration = 1500;
-const bossAttackFrameDuration = 100;
-const bossAttackTotalFrames = 10;
+// const bossAttackCooldownDuration = 1500;
+// const bossAttackFrameDuration = 100;
+// const bossAttackTotalFrames = 10;
 
 
 function resizeCanvas() {
@@ -229,10 +229,6 @@ function teleport(){
 
 function moveBoss(deltaFrames) {
 
-    if (bossIsAttacking) {
-        boss.isMoving = false;
-        return;
-    }
 
     const playerCenter = player.x + player.size / 2;
     const bossCenter = boss.x + boss.size / 2;
@@ -260,6 +256,7 @@ function moveBoss(deltaFrames) {
 
 
 function update(deltaFrames) {
+
     if (teleporting) return;
     isWalking = false;
     if (keys["w"] || keys["arrowup"]){
@@ -311,6 +308,7 @@ function update(deltaFrames) {
         jumpRemaining = maxJumps;
     }
     moveBoss(deltaFrames)
+    checkLaserHit();
 }
 
 
@@ -481,59 +479,21 @@ function checkLaserHit(){
     const attackRange = 400;
     const playerCenter = player.x + player.size / 2;
     const bossCenter = boss.x + boss.size / 2;
-    const distance = bossCenter - playerCenter;
-
-    const bossInFront = player.facing === "right" ? distance > 0 : distance < 0;
-
-    if(bossInFront && Math.abs(distance) <= attackRange){
-        boss.health -= attackDamge;
-        hasHitBoss = true;
-    }
-
     
-}
+    const distance = bossCenter - playerCenter;
+    const bossInFront = facing === "right" ? distance > 0 : distance < 0;
 
+    if (bossInFront && Math.abs(distance) <= attackRange){
+        boss.health -= attackDamage;
+        hasHitBoss = true;
 
-function startBossAttack(deltaTime) {
-    if (bossIsAttacking) return;
-
-    if (bossAttackCooldown > 0) {
-        bossAttackCooldown -= deltaTime;
-        return;
-    }
-
-    const playerCenter = player.x + player.size / 2;
-    const bossCenter = boss.x + boss.size / 2;
-
-    const distance = Math.abs(playerCenter - bossCenter);
-
-    const bossAttackRange = 250;
-
-    if (distance <= bossAttackRange) {
-        bossIsAttacking = true;
-        bossAttackFrame = 0;
-        bossAttackFrameTimer = 0;
-
-        bossAttackCooldown = bossAttackCooldownDuration;
-    }
-}
-
-function animateBossAttack(deltaTime) {
-    if (!bossIsAttacking) return;
-
-    bossAttackFrameTimer += deltaTime;
-
-    if (bossAttackFrameTimer >= bossAttackFrameDuration) {
-        bossAttackFrameTimer -= bossAttackFrameDuration;
-        bossAttackFrame++;
-
-        if (bossAttackFrame >= bossAttackTotalFrames) {
-            bossIsAttacking = false;
-            bossAttackFrame = 0;
-            bossAttackFrameTimer = 0;
+        if (boss.health < 0){
+            boss.health = 0
         }
     }
 }
+
+
 
 
 
@@ -857,7 +817,7 @@ function gameLoop(timestamp) {
 
     if (gameState === "playing") {
         update(deltaFrames);
-        startBossAttack(deltaTime);
+
         
     }
 
