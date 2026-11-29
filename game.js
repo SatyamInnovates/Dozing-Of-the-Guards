@@ -100,6 +100,9 @@ const pumpkinImages = [
     pumpkin5
 ];
 
+const pumpkinAttack = new Image();
+pumpkinAttack.src = "assets/enemy/pumpkinAttack.png";
+
 
 // let pumpkinFrame = 0;
 // let pumpkinFrameTimer = 0;
@@ -148,7 +151,7 @@ const boss = {
     x: 800,
     y:groundY,
     size:360,
-    speed:4,
+    speed:1,
     health:2000,
     maxHealth: 2000,
     isMoving: false,
@@ -167,6 +170,21 @@ let jumpStrength = normalJumpStrength;
 let gravity = normalGravity;
 let jumpVelocity = 0;
 let isJumping = false;
+
+let pumpkinAttackTimer = 0;
+const pumpkinAttackInterval = 10000; 
+
+let pumpkinSliding = false;
+let pumpkinSlideDirection = 1;
+let pumpkinSlideSpeed = 12;
+let pumpkinSlideDuration = 500;
+let pumpkinSlideTimer = 0;
+
+let pumpkinDamageCooldown = 0;
+const pumpkinDamageCooldownDuration = 1000;
+const pumpkinContactDamage = 50;
+const pumpkinAttackDamage = 100;
+
 
 const platforms = [
     { x: 300, y: 500, width: 200, height: 20 },
@@ -229,7 +247,10 @@ function teleport(){
 
 function moveBoss(deltaFrames) {
 
-
+    if (pumpkinSliding){
+        boss.isMoving =false;
+        return;
+    }
     const playerCenter = player.x + player.size / 2;
     const bossCenter = boss.x + boss.size / 2;
     const distance = playerCenter - bossCenter;
@@ -255,9 +276,12 @@ function moveBoss(deltaFrames) {
 }
 
 
-function update(deltaFrames) {
+function update(deltaFrames,deltaTime) {
 
     if (teleporting) return;
+    if(pumpkinDamageCooldown > 0){
+        pumpkinDamageCooldown -= deltaTime;
+    }
     isWalking = false;
     if (keys["w"] || keys["arrowup"]){
         
@@ -307,10 +331,81 @@ function update(deltaFrames) {
         player.y = groundY;
         jumpRemaining = maxJumps;
     }
-    moveBoss(deltaFrames)
+    updatePumpkinAttack(deltaTime, deltaFrames);
+    moveBoss(deltaFrames);
+    checkPumpkinContact();
     checkLaserHit();
 }
 
+
+
+function startPumpkinAttack(){
+    const playerCenter = player.x + player.size / 2;
+    const pumpkinCenter = boss.x + boss.size / 2;
+
+    pumpkinSlideDirection = playerCenter > pumpkinCenter ? 1 : -1;
+    boss.facing = pumpkinSlideDirection > 0 ? "right" : "left";
+    
+    pumpkinSliding = true;
+    pumpkinSlideTimer = 0;
+
+}
+
+
+function updatePumpkinAttack(deltaTime,deltaFrames){
+    pumpkinAttackTimer +=  deltaTime;
+
+    if (pumpkinAttackTimer >= pumpkinAttackInterval && !pumpkinSliding){
+        pumpkinAttackTimer = 0;
+        startPumpkinAttack();
+    }
+
+    if (pumpkinSliding) {
+        const leftTarget = -boss.size;
+        const rightTarget = canvas.width;
+
+        boss.x += pumpkinSlideDirection * pumpkinSlideSpeed * deltaFrames;
+
+        if (pumpkinSlideDirection === 1 && boss.x >= rightTarget) {
+            boss.x = rightTarget;
+            pumpkinSliding = false;
+        }
+
+        if (pumpkinSlideDirection === -1 && boss.x <= leftTarget) {
+            boss.x = leftTarget;
+            pumpkinSliding = false;
+        }
+    }
+}
+
+
+function checkPumpkinContact() {
+    const playerBottom = player.y + player.size;
+
+    const playerSideLeft = player.x + 50;
+    const playerSideRight = player.x + player.size - 50;
+
+    const pumpkinLeft = boss.x + 70;
+    const pumpkinRight = boss.x + boss.size - 70;
+
+    const playerNearGround =
+        playerBottom > boss.y + 100;
+
+    const touching =
+        playerSideRight > pumpkinLeft &&
+        playerSideLeft < pumpkinRight;
+
+    if (
+        touching &&
+        playerNearGround &&
+        pumpkinDamageCooldown <= 0
+    ) {
+        health -= pumpkinContactDamage;
+        health = Math.max(0, health);
+
+        pumpkinDamageCooldown = pumpkinDamageCooldownDuration;
+    }
+}
 
 
 function animateBotDrop(){
@@ -326,7 +421,7 @@ function animateBotDrop(){
 
 
 function drawBoss() {
-    const image = pumpkinImages[pumpkinFrame];
+    const image = pumpkinSliding ? pumpkinAttack : pumpkinImages[pumpkinFrame];
 
     ctx.save();
 
@@ -816,7 +911,7 @@ function gameLoop(timestamp) {
     gameLoop.lastTime = timestamp;
 
     if (gameState === "playing") {
-        update(deltaFrames);
+        update(deltaFrames,deltaTime);
 
         
     }
