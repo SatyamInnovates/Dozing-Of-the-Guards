@@ -802,6 +802,8 @@ function draw() {
         );
     }
 
+
+    
     if (gameState === "gameover"){
         ctx.fillStyle = "#07111b";
         ctx.fillRect(0,0,canvas.width,canvas.height);
