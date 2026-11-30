@@ -8,8 +8,10 @@ let currentFrame = 0;
 let frameTimer = 0;
 const frameDuration = 125;
 let gameState = "menu";
+
 let previousGameState = "playing";
 const background = new Image();
+const descent_background = new Image();
 let buttonx;
 let buttony;
 const buttonWidth = 240;
@@ -59,7 +61,7 @@ playerSprite.src = "assets/mech-bot/mech-bot-idle.png";
 walkingSprite.src = "assets/mech-bot/mech-bot-march.png";
 teleportSprite.src = "assets/mech-bot/dozeguard-teleport-sheet.png"
 attackSprite.src = "assets/mech-bot/mech-bot-laser.png"
-
+descent_background.src = "assets/maps/aa.png"
 
 
 let isAttacking = false;
@@ -85,6 +87,7 @@ WinMusic.volume = 0.4;
 LoseMusic.volume = 0.4;
 let maxhealth = 500;
 let health = maxhealth;
+
 
 
 
@@ -193,6 +196,15 @@ const platforms = [
     { x: 900, y: 300, width: 200, height: 20 }
 ];
 
+let descentProgress = 0;
+let descentSpeed = 2;
+let descentSegment = 1;
+
+
+
+
+
+
 const player = {
     x: 120,
     y: -280,
@@ -205,8 +217,8 @@ const boss = {
     y:groundY,
     size:360,
     speed:4,
-    health:2000,
-    maxHealth: 2000,
+    health:20,
+    maxHealth: 20,
     isMoving: false,
     facing: "right"
 }
@@ -631,6 +643,7 @@ function checkLaserHit(){
 
     const attackRange = 550;
     const playerCenter = player.x + player.size / 2;
+
     const bossCenter = boss.x + boss.size / 2;
     
     const distance = bossCenter - playerCenter;
@@ -642,7 +655,11 @@ function checkLaserHit(){
 
         if (boss.health <= 0){
             boss.health = 0
-            gameState = "victory";
+            gameState = "descent";  // cc
+            player.x = 80;
+            player.y=120;
+            descentProgress=0;
+            descentSegment=1
             WinMusic.currentTime = 0;
             WinMusic.play();
         }
@@ -651,18 +668,41 @@ function checkLaserHit(){
 
 
 
+function drawDescent(){
+
+    if (player.y > canvas.height * 0.4) {
+        descentSegment = 2;
+    }
+
+    if (descentSegment === 1){
+    ctx.filter = "none";
+    ctx.drawImage(descent_background,0,0,canvas.width,canvas.height);
+
+    }
+
+
+    if (descentSegment === 2){
+    // ctx.filter = "blur(5px)";
+    ctx.drawImage(descent_background,0,0,canvas.width,canvas.height)
+    ctx.filter = "none";
+
+    }
+}
+
+
+
+
 
 
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     
-    if (background.complete && background.naturalWidth > 0) {
-        ctx.drawImage(
-            background,
-            0, 0,
-            canvas.width,
-            canvas.height
-        );
+    if (gameState !== "descent") {
+        if (background.complete && background.naturalWidth > 0) {
+            ctx.drawImage(background, 0, 0, canvas.width, canvas.height);
+        }
+    } else {
+        drawDescent();
     }
     if (teleporting) {
         const frameX = (teleportFrame % 10) * 256;
@@ -751,59 +791,62 @@ function draw() {
         drawDialogue();
     }
 
-    if (gameState === "victory"){
-        ctx.fillStyle = "#07111b";
-        ctx.fillRect(0,0,canvas.width,canvas.height);
+    // if (gameState === "victory"){
+    //     ctx.fillStyle = "#07111b";
+    //     ctx.fillRect(0,0,canvas.width,canvas.height);
 
-        ctx.fillStyle = "#35e6a1";
-        ctx.font = "bold 50px Arial";
-        ctx.textAlign = "center";
+    //     ctx.fillStyle = "#35e6a1";
+    //     ctx.font = "bold 50px Arial";
+    //     ctx.textAlign = "center";
 
-        ctx.fillText("You Won!", canvas.width / 2,canvas.height / 2 - 60);
+    //     ctx.fillText("You Won!", canvas.width / 2,canvas.height / 2 - 60);
 
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "24px Arial";
-        ctx.fillText(
-            "DozeGuard win and completed your tasks without system interference.",canvas.width / 2,canvas.height / 2
-        )
+    //     ctx.fillStyle = "#ffffff";
+    //     ctx.font = "24px Arial";
+    //     ctx.fillText(
+    //         "DozeGuard win and completed your tasks without system interference.",canvas.width / 2,canvas.height / 2
+    //     )
 
-        victoryButtonX = canvas.width / 2 - gameOverButtonWidth / 2;
-        victoryButtonY = canvas.height / 2 + 60;
+    //     victoryButtonX = canvas.width / 2 - gameOverButtonWidth / 2;
+    //     victoryButtonY = canvas.height / 2 + 60;
 
-        ctx.fillStyle = "#087cff";
-        ctx.fillRect(victoryButtonX,victoryButtonY,gameOverButtonWidth,gameOverButtonHeight);
-        ctx.fillStyle = "#ffffff";
-        ctx.textAlign = "center";
+    //     ctx.fillStyle = "#087cff";
+    //     ctx.fillRect(victoryButtonX,victoryButtonY,gameOverButtonWidth,gameOverButtonHeight);
+    //     ctx.fillStyle = "#ffffff";
+    //     ctx.textAlign = "center";
 
-        ctx.fillText("Return to menu",canvas.width / 2, victoryButtonY + 36);
-        victoryWebsiteX = canvas.width / 2 - victoryLinkWidth / 2;
-        victoryWebsiteY = victoryButtonY + 75;
+    //     ctx.fillText("Return to menu",canvas.width / 2, victoryButtonY + 36);
+    //     victoryWebsiteX = canvas.width / 2 - victoryLinkWidth / 2;
+    //     victoryWebsiteY = victoryButtonY + 75;
 
-        ctx.font = "16px Arial";
-        ctx.fillStyle = "#38bdf8";
-        ctx.textAlign = "center";
+    //     ctx.font = "16px Arial";
+    //     ctx.fillStyle = "#38bdf8";
+    //     ctx.textAlign = "center";
 
-        ctx.fillText(
-            "Visit DozeGuard Website ↗",
-            canvas.width / 2,
-            victoryWebsiteY + 20
-        );
-
-
-        victoryGithubX = canvas.width / 2 - victoryLinkWidth / 2;
-        victoryGithubY = victoryWebsiteY + 35;
-
-        ctx.fillStyle = "#35e6a1";
-
-        ctx.fillText(
-            "View GitHub Repository ↗",
-            canvas.width / 2,
-            victoryGithubY + 20
-        );
-    }
+    //     ctx.fillText(
+    //         "Visit DozeGuard Website ↗",
+    //         canvas.width / 2,
+    //         victoryWebsiteY + 20
+    //     );
 
 
-    
+    //     victoryGithubX = canvas.width / 2 - victoryLinkWidth / 2;
+    //     victoryGithubY = victoryWebsiteY + 35;
+
+    //     ctx.fillStyle = "#35e6a1";
+
+    //     ctx.fillText(
+    //         "View GitHub Repository ↗",
+    //         canvas.width / 2,
+    //         victoryGithubY + 20
+    //     );
+    // }
+
+
+
+
+
+
     if (gameState === "gameover"){
         ctx.fillStyle = "#07111b";
         ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -972,6 +1015,9 @@ function drawMenu() {
 
     ctx.shadowBlur = 0;
 }
+
+
+
 
 function drawDialogue() {    
     ctx.fillStyle = "#071a32";
@@ -1156,6 +1202,32 @@ canvas.addEventListener("click", (e) => {
 
 
 
+function rampY(x) {
+    const flatEnd = canvas.width * 0.30;
+    const slopeEnd = canvas.width * 0.68;
+
+    const flatY = canvas.height * 0.46;
+    const slopeY = canvas.height * 0.57;
+
+    const offset = player.size * 0.85;
+
+    if (x < flatEnd) {
+        return flatY - offset;
+    }
+
+    if (x < slopeEnd) {
+        const progress = (x - flatEnd) / (slopeEnd - flatEnd);
+
+        const surfaceY = flatY + (slopeY - flatY) * progress;
+
+        return surfaceY - offset;
+    }
+
+    return slopeY - offset;
+}
+
+
+
 function gameLoop(timestamp) {
     if (!gameLoop.lastTime) {
         gameLoop.lastTime = timestamp;
@@ -1209,9 +1281,33 @@ function gameLoop(timestamp) {
     if (gameState === "playing") {
         checkLaserHit();
     }
+    if (gameState === "descent") {
+        isWalking = false;
+
+        if (keys["a"] || keys["arrowleft"]) {
+            player.x -= player.speed * deltaFrames;
+            facing = "left";
+            isWalking = true;
+        }
+
+        if (keys["d"] || keys["arrowright"]) {
+            player.x += player.speed * deltaFrames;
+            facing = "right";
+            isWalking = true;
+        }
+
+        player.x = Math.max(0, Math.min(canvas.width - player.size, player.x));
+
+        player.y = rampY(player.x);
+    }
 
     draw();
     requestAnimationFrame(gameLoop);
 }
 
 requestAnimationFrame(gameLoop);
+
+
+
+
+

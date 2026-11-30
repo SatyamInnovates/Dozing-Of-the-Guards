@@ -1,0 +1,583 @@
+{
+  "frames": {
+    "checkpoint-flag": {
+      "frame": {
+        "x": 258,
+        "y": 0,
+        "w": 102,
+        "h": 179
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 13,
+        "y": 13,
+        "w": 102,
+        "h": 179
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 192
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "copper-ore-rock": {
+      "frame": {
+        "x": 846,
+        "y": 0,
+        "w": 73,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 28,
+        "y": 31,
+        "w": 73,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "crystal-cluster": {
+      "frame": {
+        "x": 686,
+        "y": 0,
+        "w": 48,
+        "h": 38
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 8,
+        "y": 26,
+        "w": 48,
+        "h": 38
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "fairy-lantern": {
+      "frame": {
+        "x": 362,
+        "y": 0,
+        "w": 48,
+        "h": 97
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 8,
+        "y": 31,
+        "w": 48,
+        "h": 97
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 128
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "gem": {
+      "frame": {
+        "x": 146,
+        "y": 315,
+        "w": 30,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 17,
+        "y": 54,
+        "w": 30,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "glowing-mushroom-log": {
+      "frame": {
+        "x": 114,
+        "y": 315,
+        "w": 30,
+        "h": 19
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 17,
+        "y": 45,
+        "w": 30,
+        "h": 19
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "glowing-mushrooms": {
+      "frame": {
+        "x": 74,
+        "y": 315,
+        "w": 38,
+        "h": 26
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 13,
+        "y": 38,
+        "w": 38,
+        "h": 26
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "goal-finish-arch": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 313
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 7,
+        "w": 256,
+        "h": 313
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 320
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "gold-ore-rock": {
+      "frame": {
+        "x": 0,
+        "y": 315,
+        "w": 72,
+        "h": 31
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 28,
+        "y": 33,
+        "w": 72,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "jump-pad": {
+      "frame": {
+        "x": 736,
+        "y": 0,
+        "w": 108,
+        "h": 36
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 10,
+        "y": 28,
+        "w": 108,
+        "h": 36
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "spike-trap-block": {
+      "frame": {
+        "x": 412,
+        "y": 0,
+        "w": 128,
+        "h": 90
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 38,
+        "w": 128,
+        "h": 90
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "spinning-coin": {
+      "frame": {
+        "x": 961,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 16,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "stalactite": {
+      "frame": {
+        "x": 542,
+        "y": 0,
+        "w": 60,
+        "h": 79
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 0,
+        "w": 60,
+        "h": 79
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 128
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.0
+      }
+    },
+    "stalagmite": {
+      "frame": {
+        "x": 604,
+        "y": 0,
+        "w": 80,
+        "h": 79
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 24,
+        "y": 49,
+        "w": 80,
+        "h": 79
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "star-pickup": {
+      "frame": {
+        "x": 921,
+        "y": 0,
+        "w": 38,
+        "h": 33
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 13,
+        "y": 31,
+        "w": 38,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "meta": {
+    "app": "Grab3D",
+    "version": "1.0",
+    "image": "atlas_1x.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 993,
+      "h": 346
+    },
+    "scale": "1",
+    "grab3d": {
+      "kit": "Cozy Platformer Tileset Cave",
+      "license": "CC0 1.0",
+      "author": "grab3d",
+      "url": "https://grab3d.com",
+      "tileSize": 64,
+      "metersPerTile": 1.0,
+      "pixelsPerMeter": 64,
+      "view": "orthographic side view, light from the upper left",
+      "props": {
+        "stalactite": {
+          "title": "Stalactite",
+          "anchor": "top centre",
+          "frameTiles": [
+            1.0,
+            2.0
+          ],
+          "sizeMeters": [
+            0.842,
+            0.62,
+            1.198
+          ]
+        },
+        "stalagmite": {
+          "title": "Stalagmite",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            2.0,
+            2.0
+          ],
+          "sizeMeters": [
+            1.156,
+            1.045,
+            1.201
+          ]
+        },
+        "crystal-cluster": {
+          "title": "Crystal Cluster",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            1.0,
+            1.0
+          ],
+          "sizeMeters": [
+            0.667,
+            0.475,
+            0.562
+          ]
+        },
+        "gem": {
+          "title": "Gem",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            1.0,
+            1.0
+          ],
+          "sizeMeters": [
+            0.381,
+            0.356,
+            0.119
+          ]
+        },
+        "glowing-mushrooms": {
+          "title": "Glowing Mushrooms",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            1.0,
+            1.0
+          ],
+          "sizeMeters": [
+            0.504,
+            0.424,
+            0.371
+          ]
+        },
+        "glowing-mushroom-log": {
+          "title": "Mushroom Log",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            1.0,
+            1.0
+          ],
+          "sizeMeters": [
+            0.402,
+            0.251,
+            0.251
+          ]
+        },
+        "gold-ore-rock": {
+          "title": "Gold Ore",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            2.0,
+            1.0
+          ],
+          "sizeMeters": [
+            1.053,
+            0.727,
+            0.446
+          ]
+        },
+        "copper-ore-rock": {
+          "title": "Copper Ore",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            2.0,
+            1.0
+          ],
+          "sizeMeters": [
+            1.057,
+            0.827,
+            0.481
+          ]
+        },
+        "fairy-lantern": {
+          "title": "Lantern",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            1.0,
+            2.0
+          ],
+          "sizeMeters": [
+            0.664,
+            0.291,
+            1.469
+          ]
+        },
+        "checkpoint-flag": {
+          "title": "Checkpoint Flag",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            2.0,
+            3.0
+          ],
+          "sizeMeters": [
+            1.5,
+            1.5,
+            2.755
+          ]
+        },
+        "goal-finish-arch": {
+          "title": "Goal Arch",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            4.0,
+            5.0
+          ],
+          "sizeMeters": [
+            4.0,
+            1.178,
+            4.844
+          ]
+        },
+        "jump-pad": {
+          "title": "Jump Pad",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            2.0,
+            1.0
+          ],
+          "sizeMeters": [
+            1.6,
+            1.6,
+            0.514
+          ]
+        },
+        "spike-trap-block": {
+          "title": "Spike Block",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            2.0,
+            2.0
+          ],
+          "sizeMeters": [
+            2.0,
+            2.0,
+            1.36
+          ]
+        },
+        "spinning-coin": {
+          "title": "Coin",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            1.0,
+            1.0
+          ],
+          "sizeMeters": [
+            0.43,
+            0.2,
+            0.455
+          ]
+        },
+        "star-pickup": {
+          "title": "Star",
+          "anchor": "bottom centre",
+          "frameTiles": [
+            1.0,
+            1.0
+          ],
+          "sizeMeters": [
+            0.503,
+            0.179,
+            0.478
+          ]
+        }
+      },
+      "pivotMeaning": "bottom centre = point on the ground; hanging-vine: top centre = attachment point"
+    }
+  }
+}

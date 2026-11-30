@@ -1,0 +1,2668 @@
+{
+  "frames": {
+    "moss_top_left": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "moss_top_mid": {
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "moss_top_mid_b": {
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "moss_top_right": {
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "moss_top_single": {
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "moss_ledge_left": {
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "moss_ledge_mid": {
+      "frame": {
+        "x": 384,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "moss_ledge_right": {
+      "frame": {
+        "x": 448,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "moss_block_single": {
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_left": {
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_fill_a": {
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_fill_b": {
+      "frame": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_fill_c": {
+      "frame": {
+        "x": 256,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_fill_plain": {
+      "frame": {
+        "x": 320,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_fill_d": {
+      "frame": {
+        "x": 384,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_fill_e": {
+      "frame": {
+        "x": 448,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_fill_f": {
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_right": {
+      "frame": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_column": {
+      "frame": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_column_bottom": {
+      "frame": {
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_bottom_left": {
+      "frame": {
+        "x": 256,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_bottom_mid": {
+      "frame": {
+        "x": 320,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_bottom_right": {
+      "frame": {
+        "x": 384,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "moss_inner_left": {
+      "frame": {
+        "x": 448,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "moss_inner_right": {
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_inner_bottom_left": {
+      "frame": {
+        "x": 64,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "rock_inner_bottom_right": {
+      "frame": {
+        "x": 128,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "slope_45_up_right": {
+      "frame": {
+        "x": 192,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "slope_45_up_right_base": {
+      "frame": {
+        "x": 256,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "slope_45_up_left": {
+      "frame": {
+        "x": 320,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "slope_45_up_left_base": {
+      "frame": {
+        "x": 384,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "slope_22_up_right_low": {
+      "frame": {
+        "x": 448,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "slope_22_up_right_high": {
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "slope_22_up_right_base": {
+      "frame": {
+        "x": 64,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "slope_22_up_left_high": {
+      "frame": {
+        "x": 128,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "slope_22_up_left_low": {
+      "frame": {
+        "x": 192,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "slope_22_up_left_base": {
+      "frame": {
+        "x": 256,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "platform_left": {
+      "frame": {
+        "x": 320,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "platform_mid": {
+      "frame": {
+        "x": 384,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "platform_right": {
+      "frame": {
+        "x": 448,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "platform_single": {
+      "frame": {
+        "x": 0,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "basalt_top_left": {
+      "frame": {
+        "x": 64,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "basalt_top_mid": {
+      "frame": {
+        "x": 128,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "basalt_top_right": {
+      "frame": {
+        "x": 192,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "basalt_left": {
+      "frame": {
+        "x": 256,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "basalt_fill": {
+      "frame": {
+        "x": 320,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "basalt_right": {
+      "frame": {
+        "x": 384,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "basalt_bottom_left": {
+      "frame": {
+        "x": 448,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "basalt_bottom_mid": {
+      "frame": {
+        "x": 0,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "basalt_bottom_right": {
+      "frame": {
+        "x": 64,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "basalt_block_single": {
+      "frame": {
+        "x": 128,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "bridge_rail_left": {
+      "frame": {
+        "x": 192,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "bridge_rail_right": {
+      "frame": {
+        "x": 256,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "bridge_deck_left": {
+      "frame": {
+        "x": 320,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    },
+    "bridge_deck_right": {
+      "frame": {
+        "x": 384,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    }
+  },
+  "meta": {
+    "app": "Grab3D",
+    "version": "1.0",
+    "image": "tileset.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 512,
+      "h": 448
+    },
+    "scale": "1",
+    "grab3d": {
+      "kit": "Cozy Platformer Tileset Cave",
+      "license": "CC0 1.0",
+      "author": "grab3d",
+      "url": "https://grab3d.com",
+      "tileSize": 64,
+      "metersPerTile": 1.0,
+      "pixelsPerMeter": 64,
+      "view": "orthographic side view, light from the upper left",
+      "columns": 8,
+      "spacing": 0,
+      "margin": 0,
+      "tiles": [
+        {
+          "id": 0,
+          "name": "moss_top_left",
+          "group": "grass",
+          "neighbourhood": [
+            "...",
+            ".##",
+            ".##"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 1,
+          "name": "moss_top_mid",
+          "group": "grass",
+          "neighbourhood": [
+            "...",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 2,
+          "name": "moss_top_mid_b",
+          "group": "grass",
+          "neighbourhood": [
+            "...",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 3,
+          "name": "moss_top_right",
+          "group": "grass",
+          "neighbourhood": [
+            "...",
+            "##.",
+            "##."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 4,
+          "name": "moss_top_single",
+          "group": "grass",
+          "neighbourhood": [
+            "...",
+            ".#.",
+            ".#."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 5,
+          "name": "moss_ledge_left",
+          "group": "grass",
+          "neighbourhood": [
+            "...",
+            ".##",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 6,
+          "name": "moss_ledge_mid",
+          "group": "grass",
+          "neighbourhood": [
+            "...",
+            "###",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 7,
+          "name": "moss_ledge_right",
+          "group": "grass",
+          "neighbourhood": [
+            "...",
+            "##.",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 8,
+          "name": "moss_block_single",
+          "group": "grass",
+          "neighbourhood": [
+            "...",
+            ".#.",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 9,
+          "name": "rock_left",
+          "group": "dirt",
+          "neighbourhood": [
+            ".##",
+            ".##",
+            ".##"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 10,
+          "name": "rock_fill_a",
+          "group": "dirt",
+          "neighbourhood": [
+            "###",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 11,
+          "name": "rock_fill_b",
+          "group": "dirt",
+          "neighbourhood": [
+            "###",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 12,
+          "name": "rock_fill_c",
+          "group": "dirt",
+          "neighbourhood": [
+            "###",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 13,
+          "name": "rock_fill_plain",
+          "group": "dirt",
+          "neighbourhood": [
+            "###",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 14,
+          "name": "rock_fill_d",
+          "group": "dirt",
+          "neighbourhood": [
+            "###",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 15,
+          "name": "rock_fill_e",
+          "group": "dirt",
+          "neighbourhood": [
+            "###",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 16,
+          "name": "rock_fill_f",
+          "group": "dirt",
+          "neighbourhood": [
+            "###",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 17,
+          "name": "rock_right",
+          "group": "dirt",
+          "neighbourhood": [
+            "##.",
+            "##.",
+            "##."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 18,
+          "name": "rock_column",
+          "group": "dirt",
+          "neighbourhood": [
+            ".#.",
+            ".#.",
+            ".#."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 19,
+          "name": "rock_column_bottom",
+          "group": "dirt",
+          "neighbourhood": [
+            ".#.",
+            ".#.",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 20,
+          "name": "rock_bottom_left",
+          "group": "dirt",
+          "neighbourhood": [
+            ".##",
+            ".##",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 21,
+          "name": "rock_bottom_mid",
+          "group": "dirt",
+          "neighbourhood": [
+            "###",
+            "###",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 22,
+          "name": "rock_bottom_right",
+          "group": "dirt",
+          "neighbourhood": [
+            "##.",
+            "##.",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 23,
+          "name": "moss_inner_left",
+          "group": "corner",
+          "neighbourhood": [
+            ".##",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 24,
+          "name": "moss_inner_right",
+          "group": "corner",
+          "neighbourhood": [
+            "##.",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 25,
+          "name": "rock_inner_bottom_left",
+          "group": "corner",
+          "neighbourhood": [
+            "###",
+            "###",
+            ".##"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 26,
+          "name": "rock_inner_bottom_right",
+          "group": "corner",
+          "neighbourhood": [
+            "###",
+            "###",
+            "##."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 27,
+          "name": "slope_45_up_right",
+          "group": "slope",
+          "neighbourhood": [
+            "...",
+            "./#",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 28,
+          "name": "slope_45_up_right_base",
+          "group": "slope",
+          "neighbourhood": [
+            "./#",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 29,
+          "name": "slope_45_up_left",
+          "group": "slope",
+          "neighbourhood": [
+            "...",
+            "#\\.",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 30,
+          "name": "slope_45_up_left_base",
+          "group": "slope",
+          "neighbourhood": [
+            "#\\.",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 31,
+          "name": "slope_22_up_right_low",
+          "group": "slope",
+          "neighbourhood": [
+            "...",
+            ".ab",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              32
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 32,
+          "name": "slope_22_up_right_high",
+          "group": "slope",
+          "neighbourhood": [
+            "...",
+            "ab#",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              32
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 33,
+          "name": "slope_22_up_right_base",
+          "group": "slope",
+          "neighbourhood": [
+            ".ab",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 34,
+          "name": "slope_22_up_left_high",
+          "group": "slope",
+          "neighbourhood": [
+            "...",
+            "#BA",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              32
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 35,
+          "name": "slope_22_up_left_low",
+          "group": "slope",
+          "neighbourhood": [
+            "...",
+            "BA.",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              0,
+              32
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 36,
+          "name": "slope_22_up_left_base",
+          "group": "slope",
+          "neighbourhood": [
+            "BA.",
+            "###",
+            "###"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 37,
+          "name": "platform_left",
+          "group": "platform",
+          "neighbourhood": [
+            "...",
+            ".==",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              32
+            ],
+            [
+              64,
+              32
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": true
+        },
+        {
+          "id": 38,
+          "name": "platform_mid",
+          "group": "platform",
+          "neighbourhood": [
+            "...",
+            "===",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              32
+            ],
+            [
+              64,
+              32
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": true
+        },
+        {
+          "id": 39,
+          "name": "platform_right",
+          "group": "platform",
+          "neighbourhood": [
+            "...",
+            "==.",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              32
+            ],
+            [
+              64,
+              32
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": true
+        },
+        {
+          "id": 40,
+          "name": "platform_single",
+          "group": "platform",
+          "neighbourhood": [
+            "...",
+            ".=.",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              32
+            ],
+            [
+              64,
+              32
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": true
+        },
+        {
+          "id": 41,
+          "name": "basalt_top_left",
+          "group": "stone",
+          "neighbourhood": [
+            "...",
+            ".SS",
+            ".SS"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 42,
+          "name": "basalt_top_mid",
+          "group": "stone",
+          "neighbourhood": [
+            "...",
+            "SSS",
+            "SSS"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 43,
+          "name": "basalt_top_right",
+          "group": "stone",
+          "neighbourhood": [
+            "...",
+            "SS.",
+            "SS."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 44,
+          "name": "basalt_left",
+          "group": "stone",
+          "neighbourhood": [
+            ".SS",
+            ".SS",
+            ".SS"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 45,
+          "name": "basalt_fill",
+          "group": "stone",
+          "neighbourhood": [
+            "SSS",
+            "SSS",
+            "SSS"
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 46,
+          "name": "basalt_right",
+          "group": "stone",
+          "neighbourhood": [
+            "SS.",
+            "SS.",
+            "SS."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 47,
+          "name": "basalt_bottom_left",
+          "group": "stone",
+          "neighbourhood": [
+            ".SS",
+            ".SS",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 48,
+          "name": "basalt_bottom_mid",
+          "group": "stone",
+          "neighbourhood": [
+            "SSS",
+            "SSS",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 49,
+          "name": "basalt_bottom_right",
+          "group": "stone",
+          "neighbourhood": [
+            "SS.",
+            "SS.",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 50,
+          "name": "basalt_block_single",
+          "group": "stone",
+          "neighbourhood": [
+            "...",
+            ".S.",
+            "..."
+          ],
+          "collision": [
+            [
+              0,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "oneWay": false
+        },
+        {
+          "id": 51,
+          "name": "bridge_rail_left",
+          "group": "bridge",
+          "collision": null,
+          "oneWay": false
+        },
+        {
+          "id": 52,
+          "name": "bridge_rail_right",
+          "group": "bridge",
+          "collision": null,
+          "oneWay": false
+        },
+        {
+          "id": 53,
+          "name": "bridge_deck_left",
+          "group": "bridge",
+          "collision": [
+            [
+              0,
+              0
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              64,
+              12
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "oneWay": true
+        },
+        {
+          "id": 54,
+          "name": "bridge_deck_right",
+          "group": "bridge",
+          "collision": [
+            [
+              0,
+              0
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              64,
+              12
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "oneWay": true
+        }
+      ],
+      "collisionMeaning": "polygon in tile pixels, y down; oneWay = jump through from below",
+      "neighbourhoodLegend": {
+        ".": "empty",
+        "#": "grass/dirt",
+        "S": "stone",
+        "=": "one-way platform (top half)",
+        "/": "45 deg slope rising to the right",
+        "\\": "45 deg slope rising to the left",
+        "a": "22.5 deg slope rising right, low half",
+        "b": "22.5 deg slope rising right, high half",
+        "A": "22.5 deg slope rising left, low half",
+        "B": "22.5 deg slope rising left, high half"
+      }
+    }
+  }
+}
