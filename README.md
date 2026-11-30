@@ -79,6 +79,9 @@ That's it! No installation or additional dependencies are required.
 
 This is v1 new versions will come
 
+Please play the game while your browser if full screen and play it at 100% zoom or even less otherwise you won't be able to beat the boss!!!
+
+
 Made for DozeGuard.
 
 
