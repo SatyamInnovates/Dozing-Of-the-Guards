@@ -41,6 +41,15 @@ const dialogues = [
     "PowerSaver(Enemy): Still i need to stop it!! I am comingggg!!"
 ]
 
+let descentDialogueActive = false;
+let descentDialogueIndex = 0;
+
+const descentDialogues = [
+    "DozeGuard: Huhh?? Where am i?",
+    "DozeGuard: What happends to PowerSaver?",
+    "System: PowerSaver is dead!!",
+    "DozeGuard: finally!!"
+]
 
 let gameOverButtonX;
 let gameOverButtonY;
@@ -660,6 +669,10 @@ function checkLaserHit(){
             player.y=120;
             descentProgress=0;
             descentSegment=1
+            descentDialogueActive = false;
+            setTimeout(() => {
+                descentDialogueActive = true;
+            },800);
             WinMusic.currentTime = 0;
             WinMusic.play();
         }
@@ -670,9 +683,7 @@ function checkLaserHit(){
 
 function drawDescent(){
 
-    if (player.y > canvas.height * 0.4) {
-        descentSegment = 2;
-    }
+
 
     if (descentSegment === 1){
     ctx.filter = "none";
@@ -682,7 +693,7 @@ function drawDescent(){
 
 
     if (descentSegment === 2){
-    // ctx.filter = "blur(5px)";
+    ctx.filter = "blur(5px)";
     ctx.drawImage(descent_background,0,0,canvas.width,canvas.height)
     ctx.filter = "none";
 
@@ -787,7 +798,7 @@ function draw() {
     if (gameState === "menu"){
         drawMenu()
     }
-    if (gameState === "story"){
+    if (gameState === "story" || (gameState === "descent" && descentDialogueActive)){
         drawDialogue();
     }
 
@@ -1034,7 +1045,7 @@ function drawDialogue() {
     ctx.textBaseline = "middle";
 
     ctx.fillText(
-        dialogues[dialogueIndex],
+        gameState === "descent"? descentDialogues[descentDialogueIndex]:dialogues[dialogueIndex],
         canvas.width * 0.13,
         canvas.height - 100
     );
@@ -1070,12 +1081,7 @@ canvas.addEventListener("mousemove",(e) => {
 function checkhover(){
     isButtonHovered = false;
     isLinkHovered = false;
-    if(mousex >= buttonx && mousex <= buttonx + buttonWidth && mousey >= buttony && mousey <= buttony + buttonHeight){
-        isButtonHovered = true;
-    }
-    if (mousex >= linkX && mousex <= linkX + linkWidth && mousey >= linkY && mousey <= linkY + linkHeight){
-        isLinkHovered = true;
-    }
+
 }
 
 
@@ -1198,9 +1204,32 @@ canvas.addEventListener("click", (e) => {
     ) {
         window.open("https://github.com/SatyamInnovates/DozeGuard/", "_blank");
     }
+
+    if (previousState === "descent" && descentDialogueActive) {
+        ClickMusic.currentTime = 0;
+        ClickMusic.play()
+        descentDialogueIndex++;
+
+        if (descentDialogueIndex >= descentDialogues.length) {
+            descentDialogueActive = false;
+            player.y = rampY(player.x);
+        }
+    }
 });
 
 
+function changeDescentScreen(){
+    if(facing === "right" && player.x + player.size >= canvas.width - 10){
+        descentSegment ++;
+        player.x = 0;
+
+
+    if (descentSegment === 1){
+        descentDialogueActive = true;
+        descentDialogueIndex = 0;
+    }
+    }
+}
 
 
 function rampY(x) {
@@ -1284,27 +1313,30 @@ function gameLoop(timestamp) {
     }
     if (gameState === "descent") {
         isWalking = false;
+        if (!descentDialogueActive){
+            if (keys["a"] || keys["arrowleft"]) {
+                player.x -= player.speed * deltaFrames;
+                facing = "left";
+                isWalking = true;
+            }
 
-        if (keys["a"] || keys["arrowleft"]) {
-            player.x -= player.speed * deltaFrames;
-            facing = "left";
-            isWalking = true;
-        }
+            if (keys["d"] || keys["arrowright"]) {
+                player.x += player.speed * deltaFrames;
+                facing = "right";
+                isWalking = true;
+            }
 
-        if (keys["d"] || keys["arrowright"]) {
-            player.x += player.speed * deltaFrames;
-            facing = "right";
-            isWalking = true;
-        }
+            player.x = Math.max(0, Math.min(canvas.width - player.size, player.x));
 
-        player.x = Math.max(0, Math.min(canvas.width - player.size, player.x));
-
-        player.y = rampY(player.x);
+            player.y = rampY(player.x);
+            changeDescentScreen();
+    }
     }
 
     draw();
     requestAnimationFrame(gameLoop);
 }
+
 
 requestAnimationFrame(gameLoop);
 
