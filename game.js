@@ -1202,6 +1202,7 @@ canvas.addEventListener("click", (e) => {
 
 
 
+
 function rampY(x) {
     const flatEnd = canvas.width * 0.30;
     const slopeEnd = canvas.width * 0.68;
