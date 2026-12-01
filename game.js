@@ -4,6 +4,7 @@ const playerSprite = new Image();
 const walkingSprite = new Image();
 const teleportSprite = new Image();
 const attackSprite = new Image();
+const lidbackground = new Image();
 let currentFrame = 0;
 let frameTimer = 0;
 const frameDuration = 125;
@@ -76,7 +77,7 @@ walkingSprite.src = "assets/mech-bot/mech-bot-march.png";
 teleportSprite.src = "assets/mech-bot/dozeguard-teleport-sheet.png"
 attackSprite.src = "assets/mech-bot/mech-bot-laser.png"
 descent_background.src = "assets/maps/aa.png"
-
+lidbackground.src = "assets/maps/closed-lid.png"
 
 let isAttacking = false;
 let attackFrame = 0;
@@ -655,7 +656,7 @@ function animatePumpkin(deltaTime) {
 function checkLaserHit(){
     if (!isAttacking || hasHitBoss) return;
 
-    const attackRange = 550;
+    const attackRange = 700;
     const playerCenter = player.x + player.size / 2;
 
     const bossCenter = boss.x + boss.size / 2;
@@ -701,23 +702,28 @@ function drawDescent(){
     ctx.filter = "blur(5px)";
     ctx.drawImage(descent_background,0,0,canvas.width,canvas.height)
     ctx.filter = "none";
-
     }
 }
 
 
 
-
+function drawLidBackground(){
+    if (lidbackground.complete && lidbackground.naturalWidth > 0){
+        ctx.drawImage(lidbackground,0,0,canvas.width,canvas.height)
+    }
+}
 
 
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     
-    if (gameState !== "descent") {
-        if (background.complete && background.naturalWidth > 0) {
-            ctx.drawImage(background, 0, 0, canvas.width, canvas.height);
+    if(gameState === "lidbackground"){
+        drawLidBackground();
+    }else if(gameState !== "descent"){
+        if (background.complete && background.naturalWidth > 0){
+            ctx.drawImage(background,0,0,canvas.width,canvas.height)
         }
-    } else {
+    }else{
         drawDescent();
     }
     if (teleporting) {
@@ -1242,7 +1248,7 @@ canvas.addEventListener("click", (e) => {
 
 function changeDescentScreen(){
     if(facing === "right" && player.x + player.size >= canvas.width - 10){
-        descentSegment ++;
+        descentSegment += 3; //c
         player.x = 0;
 
 
@@ -1250,16 +1256,22 @@ function changeDescentScreen(){
         descentDialogueActive = true;
         descentDialogueIndex = 0;
     } else if (descentSegment === 2){
-    setTimeout(() => {
-        segment2DialogueActive = true;
-    }, 1000);
+        setTimeout(() => {
+            segment2DialogueActive = true;
+        }, 1000);
     }else if(descentSegment === 3){
-    setTimeout(() => {
-        segment3DialogueActive = true;
-    }, 800);
-    }
+        setTimeout(() => {
+            segment3DialogueActive = true;
+        }, 800);
+    }else if(descentSegment === 4){
+        gameState = "lidbackground";
+        player.x = 50;
+        player.y = 650
+        isWalking = false;
+    } 
     }
 }
+
 
 
 
@@ -1342,9 +1354,10 @@ function gameLoop(timestamp) {
     if (gameState === "playing") {
         checkLaserHit();
     }
-    if (gameState === "descent") {
+    if (gameState === "descent" || gameState === "lidbackground") {
         isWalking = false;
-        if (!descentDialogueActive && !segment2DialogueActive && !segment3DialogueActive){
+
+        if (!descentDialogueActive && !segment2DialogueActive && !segment3DialogueActive) {
             if (keys["a"] || keys["arrowleft"]) {
                 player.x -= player.speed * deltaFrames;
                 facing = "left";
@@ -1359,14 +1372,17 @@ function gameLoop(timestamp) {
 
             player.x = Math.max(0, Math.min(canvas.width - player.size, player.x));
 
-            player.y = rampY(player.x);
-            changeDescentScreen();
-    }
+            if (gameState === "descent") {
+                player.y = rampY(player.x);
+                changeDescentScreen();
+            }
+        }
     }
 
     draw();
     requestAnimationFrame(gameLoop);
 }
+
 
 
 requestAnimationFrame(gameLoop);
