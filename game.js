@@ -41,8 +41,13 @@ const dialogues = [
     "PowerSaver(Enemy): Still i need to stop it!! I am comingggg!!"
 ]
 
+let segment2Dialogue = "Why is seems litlly blurry??";
+let segment3Dialgue = "Wait! It's too work. Let's move forward";
+
 let descentDialogueActive = false;
 let descentDialogueIndex = 0;
+let segment2DialogueActive = false;
+let segment3DialogueActive = false;
 
 const descentDialogues = [
     "DozeGuard: Huhh?? Where am i?",
@@ -798,9 +803,10 @@ function draw() {
     if (gameState === "menu"){
         drawMenu()
     }
-    if (gameState === "story" || (gameState === "descent" && descentDialogueActive)){
-        drawDialogue();
-    }
+if (gameState === "story" || (gameState === "descent" && descentDialogueActive) || segment2DialogueActive || segment3DialogueActive) {
+    drawDialogue();
+}
+
 
     // if (gameState === "victory"){
     //     ctx.fillStyle = "#07111b";
@@ -1045,7 +1051,7 @@ function drawDialogue() {
     ctx.textBaseline = "middle";
 
     ctx.fillText(
-        gameState === "descent"? descentDialogues[descentDialogueIndex]:dialogues[dialogueIndex],
+        segment3DialogueActive ? segment3Dialgue : segment2DialogueActive ? segment2Dialogue : gameState === "descent" ? descentDialogues[descentDialogueIndex] : dialogues[dialogueIndex],
         canvas.width * 0.13,
         canvas.height - 100
     );
@@ -1215,7 +1221,23 @@ canvas.addEventListener("click", (e) => {
             player.y = rampY(player.x);
         }
     }
+
+    if (previousState === "descent" && segment2DialogueActive ){
+        ClickMusic.currentTime = 0;
+        ClickMusic.play();
+        
+        segment2DialogueActive = false;
+        player.y = rampY(player.x)
+    }
+
+    if (previousState === "descent" && segment3DialogueActive){
+        ClickMusic.currentTime = 0;
+        ClickMusic.play();
+        segment3DialogueActive = false;
+        player.y = rampY(player.x);
+    }
 });
+
 
 
 function changeDescentScreen(){
@@ -1227,9 +1249,18 @@ function changeDescentScreen(){
     if (descentSegment === 1){
         descentDialogueActive = true;
         descentDialogueIndex = 0;
+    } else if (descentSegment === 2){
+    setTimeout(() => {
+        segment2DialogueActive = true;
+    }, 1000);
+    }else if(descentSegment === 3){
+    setTimeout(() => {
+        segment3DialogueActive = true;
+    }, 800);
     }
     }
 }
+
 
 
 function rampY(x) {
@@ -1313,7 +1344,7 @@ function gameLoop(timestamp) {
     }
     if (gameState === "descent") {
         isWalking = false;
-        if (!descentDialogueActive){
+        if (!descentDialogueActive && !segment2DialogueActive && !segment3DialogueActive){
             if (keys["a"] || keys["arrowleft"]) {
                 player.x -= player.speed * deltaFrames;
                 facing = "left";
