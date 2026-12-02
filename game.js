@@ -44,9 +44,12 @@ const dialogues = [
 
 const Lid_Dialogues = [
     "DozeGuard: This place scares me!",
+    "DozeGuard: I feel very fast!!",
     "DozeGuard: This must be the Closed Lid Arena",
-    "DozeGuard: I need to save thr work!"
+    "DozeGuard: I need to save the work!"
 ]
+
+
 
 let lidDialogueIndex =  0;
 
@@ -141,27 +144,6 @@ pumpkinAttack.src = "assets/enemy/pumpkinAttack.png";
 
 
 
-// let pumpkinFrame = 0;
-// let pumpkinFrameTimer = 0;
-// const pumpkinFrameDuration = 150;
-
-// let bossFrame = 0;
-// let bossFrameTimer = 0;
-// const bossFrameDuration = 125;
-
-// let bossWalkFrame = 0;
-// let bossWalkFrameTimer = 0;
-// const bossWalkFrameDuration = 100;
-
-
-// let bossIsAttacking = false;
-// let bossAttackCooldown = 0;
-// let bossAttackFrame = 0;
-// let bossAttackFrameTimer = 0;
-
-// const bossAttackCooldownDuration = 1500;
-// const bossAttackFrameDuration = 100;
-// const bossAttackTotalFrames = 10;
 
 
 function resizeCanvas() {
@@ -346,14 +328,11 @@ function moveBoss(deltaFrames) {
     }
 }
 
-
-function update(deltaFrames,deltaTime) {
-
+function updatePlayerMovement(deltaFrames){
     if (teleporting) return;
-    if(pumpkinDamageCooldown > 0){
-        pumpkinDamageCooldown -= deltaTime;
-    }
+
     isWalking = false;
+
     if (keys["w"] || keys["arrowup"]){
         
         isWalking = true;
@@ -402,6 +381,19 @@ function update(deltaFrames,deltaTime) {
         player.y = groundY;
         jumpRemaining = maxJumps;
     }
+
+
+}
+
+
+function update(deltaFrames,deltaTime) {
+
+    if (teleporting) return;
+    if(pumpkinDamageCooldown > 0){
+        pumpkinDamageCooldown -= deltaTime;
+    }   
+
+
     updatePumpkinAttack(deltaTime, deltaFrames);
     moveBoss(deltaFrames);
     checkPumpkinContact();
@@ -1333,8 +1325,14 @@ function gameLoop(timestamp) {
     const deltaFrames = deltaTime / (1000 / 60);
     gameLoop.lastTime = timestamp;
     if (gameState === "playing") {
-        update(deltaFrames, deltaTime);
+        updatePlayerMovement(deltaFrames);
+        update(deltaFrames,deltaTime)
     }
+
+    if (gameState === "lidbackground" && !lidDialogueActive){
+        updatePlayerMovement(deltaFrames);
+    }
+
 
     if (gameState === "gameover") {
         draw();
@@ -1377,10 +1375,15 @@ function gameLoop(timestamp) {
     if (gameState === "playing") {
         checkLaserHit();
     }
+
+
+
+
     if (gameState === "descent" || gameState === "lidbackground") {
         isWalking = false;
 
-    if (gameState === "lidbackground"? !lidDialogueActive: !descentDialogueActive && !segment2DialogueActive && !segment3DialogueActive){
+        if (gameState === "lidbackground" ? !lidDialogueActive : !descentDialogueActive && !segment2DialogueActive && !segment3DialogueActive) {
+
             if (keys["a"] || keys["arrowleft"]) {
                 player.x -= player.speed * deltaFrames;
                 facing = "left";
