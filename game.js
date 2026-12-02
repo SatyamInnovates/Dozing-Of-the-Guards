@@ -208,6 +208,21 @@ let descentSegment = 1;
 
 
 
+const particles = [];
+const totalparticles = 120;
+
+
+for(let i=1;i<totalparticles;i++){
+    particles.push({
+        x:Math.random() * canvas.width,
+        y:Math.random() * canvas.height,
+        size:Math.random() * 3,
+        speed: Math.random() * 1 + 0.2
+    });
+}
+
+
+
 
 
 
@@ -486,6 +501,25 @@ function checkPumpkinContact() {
 }
 
 
+function updateParticles(deltaFrames){
+    for(let particle of particles){
+        particle.y -= particle.speed * deltaFrames;
+        if (particle.y < 0){
+            particle.y = canvas.height;
+            particle.x = Math.random() * canvas.width;
+        }
+    }
+}
+
+function drawParticles(){
+    for (let paricle of particles){
+        ctx.fillStyle = "greenyellow";
+        ctx.beginPath();
+        ctx.arc(paricle.x, paricle.y, paricle.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
 function animateBotDrop(){
     if (botDropping){
         player.y += 12;
@@ -720,12 +754,14 @@ function draw() {
     
     if(gameState === "lidbackground"){
         drawLidBackground();
+        drawParticles()
     }else if(gameState !== "descent"){
         if (background.complete && background.naturalWidth > 0){
             ctx.drawImage(background,0,0,canvas.width,canvas.height)
         }
     }else{
         drawDescent();
+        
     }
     if (teleporting) {
         const frameX = (teleportFrame % 10) * 256;
@@ -1261,7 +1297,7 @@ canvas.addEventListener("click", (e) => {
 
 function changeDescentScreen(){
     if(facing === "right" && player.x + player.size >= canvas.width - 10){
-        descentSegment += 3; //c
+        descentSegment ++; //c
         player.x = 0;
 
 
@@ -1388,6 +1424,8 @@ function gameLoop(timestamp) {
                 player.x -= player.speed * deltaFrames;
                 facing = "left";
                 isWalking = true;
+
+                
             }
 
             if (keys["d"] || keys["arrowright"]) {
@@ -1403,6 +1441,10 @@ function gameLoop(timestamp) {
                 changeDescentScreen();
             }
         }
+    }
+
+    if (gameState === "lidbackground") {
+        updateParticles(deltaFrames);
     }
 
     draw();
