@@ -228,6 +228,13 @@ let lightIntensity = 0.8;
 let flickerTimer = 0;
 let nextFlicker = 1000;
 
+const sparks = [];
+const totalSparks = 8;
+let sparkTimer = 0;
+let nextSpark = 500;
+
+
+
 
 
 
@@ -510,13 +517,6 @@ function checkPumpkinContact() {
 
 
 
-
-
-
-
-
-
-
 function updateParticles(deltaFrames){
     for(let particle of particles){
         particle.y -= particle.speed * deltaFrames;
@@ -546,6 +546,60 @@ function updateFlicker(deltaTime) {
         nextFlicker = Math.random() * 4000 + 3000;
     }
 }
+
+
+function createSpark(){
+    sparks.push({
+        x: Math.random() * canvas.width,
+        y:Math.random() * canvas.height,
+        life:150,
+        size:Math.random() * 4 + 3,
+        angle:Math.random() * Math.PI * 2
+    })
+}
+
+function updateSparks(deltaTime) {
+    sparkTimer += deltaTime;
+
+    if (sparkTimer >= nextSpark) {
+        createSpark();
+        sparkTimer = 0;
+        nextSpark = Math.random() * 1500 + 500;
+    }
+
+    for (let spark of sparks) {
+        spark.life -= deltaTime;
+    }
+
+    for (let i = sparks.length - 1; i >= 0; i--) {
+        if (sparks[i].life <= 0) {
+            sparks.splice(i, 1);
+        }
+    }
+}
+
+function drawSparks() {
+    for (let spark of sparks) {
+        ctx.save();
+
+        ctx.globalAlpha = spark.life / 150;
+        ctx.strokeStyle = "#7df9ff";
+        ctx.shadowColor = "#00eaff";
+        ctx.shadowBlur = 15;
+        ctx.lineWidth = spark.size;
+
+        ctx.beginPath();
+        ctx.moveTo(spark.x, spark.y);
+        ctx.lineTo(
+            spark.x + Math.cos(spark.angle) * 1200,
+            spark.y + Math.sin(spark.angle) * 1200
+        );
+        ctx.stroke();
+
+        ctx.restore();
+    }
+}
+
 
 
 
@@ -693,6 +747,7 @@ function drawBossHealthBar() {
 
 
 
+
 function animateAttack(deltaTime){
     if (!isAttacking) return;
 
@@ -790,6 +845,7 @@ function draw() {
     if(gameState === "lidbackground"){
         drawLidBackground();
         drawParticles()
+        drawSparks();
     }else if(gameState !== "descent"){
         if (background.complete && background.naturalWidth > 0){
             ctx.drawImage(background,0,0,canvas.width,canvas.height)
@@ -1481,6 +1537,7 @@ function gameLoop(timestamp) {
     if (gameState === "lidbackground") {
         updateParticles(deltaFrames);
         updateFlicker(deltaTime);
+        updateSparks(deltaTime);
     }
 
     draw();
