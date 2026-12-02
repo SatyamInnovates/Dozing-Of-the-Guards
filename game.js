@@ -224,6 +224,10 @@ for(let i=1;i<totalparticles;i++){
     });
 }
 
+let lightIntensity = 0.8;
+let flickerTimer = 0;
+let nextFlicker = 1000;
+
 
 
 
@@ -504,6 +508,15 @@ function checkPumpkinContact() {
 }
 
 
+
+
+
+
+
+
+
+
+
 function updateParticles(deltaFrames){
     for(let particle of particles){
         particle.y -= particle.speed * deltaFrames;
@@ -522,6 +535,21 @@ function drawParticles(){
         ctx.fill();
     }
 }
+
+
+function updateFlicker(deltaTime) {
+    flickerTimer += deltaTime;
+
+    if (flickerTimer >= nextFlicker) {
+        lightIntensity = Math.random() * 0.2 + 0.7;
+        flickerTimer = 0;
+        nextFlicker = Math.random() * 4000 + 3000;
+    }
+}
+
+
+
+
 
 function animateBotDrop(){
     if (botDropping){
@@ -747,9 +775,13 @@ function drawDescent(){
 
 function drawLidBackground(){
     if (lidbackground.complete && lidbackground.naturalWidth > 0){
-        ctx.drawImage(lidbackground,0,0,canvas.width,canvas.height)
+        ctx.drawImage(lidbackground,0,0,canvas.width,canvas.height);
+        ctx.fillStyle = `rgba(0, 0, 0, ${1 - lightIntensity})`;
+        ctx.fillRect(0,0,canvas.width,canvas.height)
     }
 }
+
+
 
 
 function draw() {
@@ -1448,6 +1480,7 @@ function gameLoop(timestamp) {
 
     if (gameState === "lidbackground") {
         updateParticles(deltaFrames);
+        updateFlicker(deltaTime);
     }
 
     draw();
