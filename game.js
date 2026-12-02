@@ -42,6 +42,14 @@ const dialogues = [
     "PowerSaver(Enemy): Still i need to stop it!! I am comingggg!!"
 ]
 
+const Lid_Dialogues = [
+    "DozeGuard: This place scares me!",
+    "DozeGuard: This must be the Closed Lid Arena",
+    "DozeGuard: I need to save thr work!"
+]
+
+let lidDialogueIndex =  0;
+
 let segment2Dialogue = "Why is seems litlly blurry??";
 let segment3Dialgue = "Wait! It's too work. Let's move forward";
 
@@ -49,6 +57,7 @@ let descentDialogueActive = false;
 let descentDialogueIndex = 0;
 let segment2DialogueActive = false;
 let segment3DialogueActive = false;
+
 
 const descentDialogues = [
     "DozeGuard: Huhh?? Where am i?",
@@ -809,7 +818,7 @@ function draw() {
     if (gameState === "menu"){
         drawMenu()
     }
-if (gameState === "story" || (gameState === "descent" && descentDialogueActive) || segment2DialogueActive || segment3DialogueActive) {
+if (gameState === "story" || (gameState === "descent" && descentDialogueActive) || segment2DialogueActive || segment3DialogueActive || (gameState === "lidbackground" && lidDialogueActive)) {
     drawDialogue();
 }
 
@@ -1057,7 +1066,7 @@ function drawDialogue() {
     ctx.textBaseline = "middle";
 
     ctx.fillText(
-        segment3DialogueActive ? segment3Dialgue : segment2DialogueActive ? segment2Dialogue : gameState === "descent" ? descentDialogues[descentDialogueIndex] : dialogues[dialogueIndex],
+        gameState === "lidbackground" ? Lid_Dialogues[lidDialogueIndex]:segment3DialogueActive ? segment3Dialgue : segment2DialogueActive ? segment2Dialogue : gameState === "descent" ? descentDialogues[descentDialogueIndex] : dialogues[dialogueIndex],
         canvas.width * 0.13,
         canvas.height - 100
     );
@@ -1096,7 +1105,7 @@ function checkhover(){
 
 }
 
-
+let lidDialogueActive = true;
 canvas.addEventListener("click", (e) => {
     const previousState = gameState;
 
@@ -1242,6 +1251,18 @@ canvas.addEventListener("click", (e) => {
         segment3DialogueActive = false;
         player.y = rampY(player.x);
     }
+
+    if (previousState === "lidbackground" && lidDialogueActive) {
+        ClickMusic.currentTime = 0;
+        ClickMusic.play();
+
+        lidDialogueIndex++;
+
+        if (lidDialogueIndex >= Lid_Dialogues.length) {
+            lidDialogueIndex = Lid_Dialogues.length - 1;
+            lidDialogueActive = false;
+        }
+    }
 });
 
 
@@ -1268,6 +1289,8 @@ function changeDescentScreen(){
         player.x = 50;
         player.y = 650
         isWalking = false;
+        lidDialogueIndex = 0;
+        lidDialogueActive = true;
     } 
     }
 }
@@ -1357,7 +1380,7 @@ function gameLoop(timestamp) {
     if (gameState === "descent" || gameState === "lidbackground") {
         isWalking = false;
 
-        if (!descentDialogueActive && !segment2DialogueActive && !segment3DialogueActive) {
+    if (gameState === "lidbackground"? !lidDialogueActive: !descentDialogueActive && !segment2DialogueActive && !segment3DialogueActive){
             if (keys["a"] || keys["arrowleft"]) {
                 player.x -= player.speed * deltaFrames;
                 facing = "left";
@@ -1382,6 +1405,7 @@ function gameLoop(timestamp) {
     draw();
     requestAnimationFrame(gameLoop);
 }
+
 
 
 
