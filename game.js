@@ -143,22 +143,25 @@ const pumpkinAttack = new Image();
 pumpkinAttack.src = "assets/enemy/pumpkinAttack.png";
 
 
-
+let gameScale = 1;
 
 
 function resizeCanvas() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
+    gameScale = Math.min(canvas.width / 1366,canvas.height / 768)
+
+    jumpStrength = normalJumpStrength * gameScale;
+    gravity = normalGravity * gameScale;
     landingY = canvas.height - 280 - 10;
     groundY = canvas.height - player.size - 10;
     boss.y = canvas.height - boss.size - 10;
 }
+
 let pumpkinFrame = 0;
 let pumpkinFrameTimer = 0;
 const pumpkinFrameDuration = 150;
-
-
 
 
 let facing = "right";
