@@ -61,6 +61,11 @@ let descentDialogueIndex = 0;
 let segment2DialogueActive = false;
 let segment3DialogueActive = false;
 
+let showControls = true;
+let controlsTimer = 0;
+const controlsDuration = 5000;
+
+
 
 const descentDialogues = [
     "DozeGuard: Huhh?? Where am i?",
@@ -491,8 +496,37 @@ function drawShield() {
 }
 
 
+function updateControls(deltaTime) {
+    if (!showControls) return;
 
+    controlsTimer += deltaTime;
 
+    if (controlsTimer >= controlsDuration) {
+        showControls = false;
+    }
+}
+
+function drawControls() {
+    if (!showControls) return;
+
+    const x = canvas.width / 2;
+    const y = canvas.height / 2;
+
+    ctx.save();
+
+    ctx.fillStyle = "rgba(0, 10, 25, 0.75)";
+    ctx.fillRect(x - 200, y - 65, 400, 130);
+
+    ctx.strokeStyle = "#00eaff";
+    ctx.strokeRect(x - 200, y - 65, 400, 130);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#00eaff";
+    ctx.font = "bold 28px Arial";
+    ctx.fillText("Press E to ACTIVATE SHIELD", x, y + 10);
+
+    ctx.restore();
+}
 
 function startPumpkinAttack(){
     const playerCenter = player.x + player.size / 2;
@@ -1091,6 +1125,10 @@ if (gameState === "story" || (gameState === "descent" && descentDialogueActive) 
         ctx.font = "16px Arial";
         ctx.fillText("Press ESC to resume",canvas.width / 2 , canvas.height / 2 + 35)
     }
+
+    if (gameState === "lidbackground"){
+        drawControls()
+    }
 }
 
 
@@ -1445,6 +1483,7 @@ canvas.addEventListener("click", (e) => {
 
 
 
+
 function changeDescentScreen(){
     if(facing === "right" && player.x + player.size >= canvas.width - 10){
         descentSegment ++; //c
@@ -1464,6 +1503,8 @@ function changeDescentScreen(){
         }, 800);
     }else if(descentSegment === 4){
         gameState = "lidbackground";
+        showControls = true;
+        controlsTimer = 0
         player.x = 50;
         player.y = 650
         isWalking = false;
@@ -1594,11 +1635,14 @@ function gameLoop(timestamp) {
     }
 
     if (gameState === "lidbackground"){
-        updateShield(deltaTime);
+        
+        
     }
 
 
     if (gameState === "lidbackground") {
+        updateShield(deltaTime);
+        updateControls(deltaTime)
         updateParticles(deltaFrames);
         updateFlicker(deltaTime);
         updateSparks(deltaTime);
