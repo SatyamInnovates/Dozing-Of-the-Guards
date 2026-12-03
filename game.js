@@ -242,6 +242,10 @@ let shieldActive = false;
 let shieldDuration = 3000;
 let shieldTimer = 0;
 
+let shieldFlashTimer = 0;
+const shieldFlashDuration = 200;
+
+
 
 
 
@@ -296,8 +300,13 @@ window.addEventListener("keydown", (e) => {
         LaserMusic.currentTime = 0;
         LaserMusic.play();
     }
-
-    if (e.key.toLowerCase() === "e" && !e.repeat && gameState === "lidbackground" && !shieldActive){
+// jajfladsfjdsfkj;asdf;s fs;f;sf; change it change it
+    if (
+        e.key.toLowerCase() === "e" &&
+        !e.repeat &&
+        (gameState === "lidbackground") &&
+        !shieldActive
+    ) {
         shieldActive = true;
         shieldTimer = 0;
     }
@@ -452,6 +461,9 @@ function update(deltaFrames,deltaTime) {
 
 
 function updateShield(deltaTime){
+    if (shieldFlashTimer > 0){
+        shieldFlashTimer -= deltaTime
+    }
     if (shieldActive){
         shieldTimer += deltaTime;
 
@@ -463,11 +475,30 @@ function updateShield(deltaTime){
     }
 }
 
+
 function drawShield() {
-    if (!shieldActive) return;
+    if (!shieldActive && shieldFlashTimer <= 0) return;
 
     const centerX = player.x + player.size / 2;
     const centerY = player.y + player.size / 2;
+
+    if (shieldFlashTimer > 0){
+        ctx.save();
+
+        ctx.beginPath();
+        ctx.ellipse(centerX,centerY,player.size * 0.65,player.size * 0.65,0,0,Math.PI * 2);
+
+        ctx.fillStyle = "rgba(255,255,255,0.45)";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 8;
+        ctx.shadowColor = "#00eaff";
+        ctx.shadowBlur = 35;
+
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+        return;
+    }
 
     ctx.save();
 
@@ -493,6 +524,7 @@ function drawShield() {
     ctx.stroke();
 
     ctx.restore();
+
 }
 
 
@@ -578,6 +610,18 @@ function updatePumpkinAttack(deltaTime, deltaFrames){
 }
 
 
+
+function damagePlayer(amount) {
+    if (shieldActive) {
+        shieldFlashTimer = shieldFlashDuration;
+        console.log("Shield absorbed damage");
+        return;
+    }
+
+    health -= amount;
+    health = Math.max(0, health);
+}
+
 function checkPumpkinContact() {
     const playerBottom = player.y + player.size;
 
@@ -599,8 +643,7 @@ function checkPumpkinContact() {
         playerNearGround &&
         pumpkinDamageCooldown <= 0
     ) {
-        health -= pumpkinContactDamage;
-        health = Math.max(0, health);
+        damagePlayer(pumpkinContactDamage);
 
         pumpkinDamageCooldown = pumpkinDamageCooldownDuration;
     }
@@ -689,7 +732,7 @@ function drawSparks() {
         ctx.stroke();
 
         ctx.restore();
-    }
+    } 
 }
 
 
@@ -806,6 +849,7 @@ function drawBossHealthBar() {
     ctx.fillStyle = "#ff4d5a";
     ctx.font = "bold 14px monospace";
     ctx.fillText("POWERSAVER CORE", x + 12, y + 18);
+
 
     const barX = x + 12;
     const barY = y + 27;
@@ -971,6 +1015,8 @@ function draw() {
         }
         
         ctx.restore();
+
+
     }
 
     else if (playerSprite.complete && playerSprite.naturalWidth > 0) {
@@ -1016,6 +1062,7 @@ function draw() {
         }
 
         ctx.restore();
+
     }
     
 
@@ -1263,7 +1310,6 @@ function drawMenu() {
 
     ctx.shadowBlur = 0;
 }
-
 
 
 
@@ -1640,9 +1686,12 @@ function gameLoop(timestamp) {
     }
 
 
-    if (gameState === "lidbackground") {
+    if ( gameState === "lidbackground") {
         updateShield(deltaTime);
-        updateControls(deltaTime)
+    }
+
+    if (gameState === "lidbackground") {
+        updateControls(deltaTime);
         updateParticles(deltaFrames);
         updateFlicker(deltaTime);
         updateSparks(deltaTime);
