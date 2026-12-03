@@ -233,6 +233,10 @@ const totalSparks = 8;
 let sparkTimer = 0;
 let nextSpark = 500;
 
+let shieldActive = false;
+let shieldDuration = 3000;
+let shieldTimer = 0;
+
 
 
 
@@ -286,6 +290,11 @@ window.addEventListener("keydown", (e) => {
         hasHitBoss = false;
         LaserMusic.currentTime = 0;
         LaserMusic.play();
+    }
+
+    if (e.key.toLowerCase() === "e" && !e.repeat && gameState === "lidbackground" && !shieldActive){
+        shieldActive = true;
+        shieldTimer = 0;
     }
 
     if (e.key === "Escape"){
@@ -433,6 +442,55 @@ function update(deltaFrames,deltaTime) {
         LoseMusic.play()
     }
 }
+
+
+
+
+function updateShield(deltaTime){
+    if (shieldActive){
+        shieldTimer += deltaTime;
+
+        if (shieldTimer >= shieldDuration){
+            shieldActive = false;
+            shieldTimer = 0;
+        }
+
+    }
+}
+
+function drawShield() {
+    if (!shieldActive) return;
+
+    const centerX = player.x + player.size / 2;
+    const centerY = player.y + player.size / 2;
+
+    ctx.save();
+
+    ctx.beginPath();
+    ctx.ellipse(
+        centerX,
+        centerY,
+        player.size * 0.4,
+        player.size * 0.4,
+        0,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fillStyle = "rgba(0, 180, 255, 0.12)";
+    ctx.strokeStyle = "#00eaff";
+    ctx.lineWidth = 4;
+
+    ctx.shadowColor = "#00eaff";
+    ctx.shadowBlur = 25;
+
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+
 
 
 
@@ -846,6 +904,7 @@ function draw() {
         drawLidBackground();
         drawParticles()
         drawSparks();
+        drawShield();
     }else if(gameState !== "descent"){
         if (background.complete && background.naturalWidth > 0){
             ctx.drawImage(background,0,0,canvas.width,canvas.height)
@@ -1534,6 +1593,11 @@ function gameLoop(timestamp) {
         }
     }
 
+    if (gameState === "lidbackground"){
+        updateShield(deltaTime);
+    }
+
+
     if (gameState === "lidbackground") {
         updateParticles(deltaFrames);
         updateFlicker(deltaTime);
@@ -1543,6 +1607,7 @@ function gameLoop(timestamp) {
     draw();
     requestAnimationFrame(gameLoop);
 }
+
 
 
 
