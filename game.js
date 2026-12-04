@@ -78,7 +78,7 @@ const lidBossIdleImages = [
     new Image(),
     new Image(),
     new Image(),
-    new Image()
+
 ];
 
 
@@ -92,8 +92,7 @@ const lidBossFightImages = [
 
 lidBossIdleImages[0].src = "assets/enemy/LidClosed/lid1.png";
 lidBossIdleImages[1].src = "assets/enemy/LidClosed/lid2.png";
-lidBossIdleImages[2].src = "assets/enemy/LidClosed/lid3.png";
-lidBossIdleImages[3].src = "assets/enemy/LidClosed/lid8.png";
+lidBossIdleImages[2].src = "assets/enemy/LidClosed/lid8.png";
 
 
 lidBossFightImages[0].src = "assets/enemy/LidClosed/fight1.png";
@@ -328,6 +327,17 @@ const lidBoss = {
 let lidBossFrame = 0;
 let lidBossFrameTimer = 0;
 const lidBossFrameDuration = 150;
+let lidBossPunchCount = 0;
+const lidBossMaxPunch = 3;
+let lidBossAttacking = false;
+const lidBossMaxPunches = 3;
+let lidBossSliding = false;
+
+const lidBossSpeed = 14;
+const lidBossStopDistance = 100;
+
+let lidBossCooldown = 0;
+const lidBossCooldownDuration = 3000;
 
 
 
@@ -1081,7 +1091,75 @@ function animatePumpkin(deltaTime) {
         pumpkinFrame = (pumpkinFrame + 1) % 5;
     }
 }
+function animateLidBoss(deltaTime) {
+    lidBossFrameTimer += deltaTime;
 
+    if (lidBossFrameTimer >= lidBossFrameDuration) {
+        lidBossFrameTimer -= lidBossFrameDuration;
+
+        lidBossFrame++;
+
+        if (lidBoss.fighting) {
+            if (lidBossFrame >= 4) {
+                lidBossPunchCount++;
+
+                if (lidBossPunchCount < lidBossMaxPunches) {
+                    lidBossFrame = 0;
+                } else {
+
+                    lidBoss.fighting = false;
+                    lidBossAttacking = false;
+                    lidBossFrame = 0;
+                    lidBossPunchCount = 0;
+                    lidBossCooldown = lidBossCooldownDuration;
+                }
+            }
+        } else {
+            lidBossFrame = lidBossFrame % 3;
+        }
+    }
+}
+
+function startLidBossAttack() {
+    if (lidBossAttacking) return;
+
+    lidBossAttacking = true;
+    lidBoss.fighting = true;
+    lidBossPunchCount = 0;
+    lidBossFrame = 0;
+    lidBossFrameTimer = 0;
+}
+
+function moveLidBoss(deltaFrames,deltaTime) {
+    if (lidBossAttacking) return;
+
+    if (lidBossCooldown > 0){
+        lidBossCooldown -= deltaTime;
+        return;
+    }
+    const playerCenter = player.x + player.size / 2;
+    const bossCenter = lidBoss.x + lidBoss.size / 2;
+
+    const distance = playerCenter - bossCenter;
+
+    lidBoss.facing = distance > 0 ? "right" : "left";
+
+    if (Math.abs(distance) > lidBossStopDistance) {
+        lidBossSliding = true;
+
+        const movement = Math.min(
+            Math.abs(distance) - lidBossStopDistance,
+            lidBossSpeed * deltaFrames
+        );
+
+        lidBoss.x += Math.sign(distance) * movement;
+    } else {
+        lidBossSliding = false;
+        
+        startLidBossAttack();
+        
+    }
+}
 
 
 function checkLaserHit(){
@@ -1884,7 +1962,10 @@ function gameLoop(timestamp) {
         updateBossDamageParticles(deltaFrames, deltaTime);
     }
 
-
+    if (gameState === "lidbackground" && !lidDialogueActive){
+        moveLidBoss(deltaFrames,deltaTime);
+        animateLidBoss(deltaTime);
+    }
 
 
     if (gameState === "descent" || gameState === "lidbackground") {
