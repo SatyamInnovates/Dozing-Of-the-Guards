@@ -5,15 +5,16 @@ const walkingSprite = new Image();
 const teleportSprite = new Image();
 const attackSprite = new Image();
 const lidbackground = new Image();
+const descent_background = new Image();
+const segment2_background = new Image();
+
 let currentFrame = 0;
 let frameTimer = 0;
 const frameDuration = 125;
 let gameState = "menu";
-
 let previousGameState = "playing";
 const background = new Image();
-const descent_background = new Image();
-const segment2_background = new Image();
+
 let buttonx;
 let buttony;
 const buttonWidth = 240;
@@ -50,6 +51,12 @@ const Lid_Dialogues = [
     "DozeGuard: I need to save the work!"
 ]
 
+const descentDialogues = [
+    "DozeGuard: Huhh?? Where am i?",
+    "DozeGuard: What happends to PowerSaver?",
+    "System: PowerSaver is dead!!",
+    "DozeGuard: finally!!"
+]
 
 
 let lidDialogueIndex =  0;
@@ -68,12 +75,17 @@ const controlsDuration = 5000;
 
 
 
-const descentDialogues = [
-    "DozeGuard: Huhh?? Where am i?",
-    "DozeGuard: What happends to PowerSaver?",
-    "System: PowerSaver is dead!!",
-    "DozeGuard: finally!!"
-]
+
+
+
+background.src = "assets/DozeGuard-background.png";
+playerSprite.src = "assets/mech-bot/mech-bot-idle.png";
+walkingSprite.src = "assets/mech-bot/mech-bot-march.png";
+teleportSprite.src = "assets/mech-bot/dozeguard-teleport-sheet.png"
+attackSprite.src = "assets/mech-bot/mech-bot-laser.png"
+descent_background.src = "assets/maps/aa.png"
+lidbackground.src = "assets/maps/closed-lid.png"
+segment2_background.src = "assets/maps/blur.png"
 
 let gameOverButtonX;
 let gameOverButtonY;
@@ -88,21 +100,13 @@ const teleportFrameDuration = 60;
 let transitionTimer = 0;
 const  transitionDuration =  150;
 
-
-background.src = "assets/DozeGuard-background.png";
-playerSprite.src = "assets/mech-bot/mech-bot-idle.png";
-walkingSprite.src = "assets/mech-bot/mech-bot-march.png";
-teleportSprite.src = "assets/mech-bot/dozeguard-teleport-sheet.png"
-attackSprite.src = "assets/mech-bot/mech-bot-laser.png"
-descent_background.src = "assets/maps/aa.png"
-lidbackground.src = "assets/maps/closed-lid.png"
-segment2_background.src = "assets/maps/blur.png"
-
 let isAttacking = false;
 let attackFrame = 0;
 let attackFrameTimer = 0;
 const attackFrameDuration = 100;
 const totalAttackFrames = 10;
+
+
 
 const backgroundMusic = new Audio("assets/sounds/background.mp3");
 const ClickMusic = new Audio("assets/sounds/click.mp3");
@@ -121,6 +125,7 @@ WinMusic.volume = 0.4;
 LoseMusic.volume = 0.4;
 let maxhealth = 500;
 let health = maxhealth;
+
 
 
 
@@ -150,9 +155,8 @@ const pumpkinAttack = new Image();
 pumpkinAttack.src = "assets/enemy/pumpkinAttack.png";
 
 
+
 let gameScale = 1;
-
-
 function resizeCanvas() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
@@ -166,9 +170,6 @@ function resizeCanvas() {
     boss.y = canvas.height - boss.size - 10;
 }
 
-let pumpkinFrame = 0;
-let pumpkinFrameTimer = 0;
-const pumpkinFrameDuration = 150;
 
 
 let facing = "right";
@@ -182,9 +183,12 @@ let gravity = normalGravity;
 let jumpVelocity = 0;
 let isJumping = false;
 
+
+let pumpkinFrame = 0;
+let pumpkinFrameTimer = 0;
+const pumpkinFrameDuration = 150;
 let pumpkinAttackTimer = 0;
 const pumpkinAttackInterval = 10000; 
-
 let pumpkinSliding = false;
 let pumpkinSlideDirection = 1;
 let pumpkinSlideSpeed = 12;
@@ -200,10 +204,6 @@ let pumpkinJumping = false;
 let pumpkinJumpDirection = 1;
 let bossWarningTimer = 0;
 let nextJump = true;
-
-// let pumpkinJumpTimer = 0;
-// const pumpkinJumpDuration = 1000;
-
 let pumpkinJumpStartX = 0;
 let pumpkinJumpStartY = 0;
 let pumpkinJumpTargetX = 0;
@@ -269,9 +269,6 @@ const bossHitParticles = [];
 
 
 
-
-
-
 const player = {
     x: 120,
     y: -280,
@@ -279,18 +276,17 @@ const player = {
     speed: 10
 };
 
+
 const boss = {
     x: 800,
     y:groundY,
     size:360,
-    speed:1,
+    speed:4,
     health:2000,
     maxHealth: 2000,
     isMoving: false,
     facing: "right"
 }
-
-
 
 
 
@@ -420,7 +416,7 @@ function moveBoss(deltaFrames) {
     if (Math.abs(distance) > stopDistance) {
         const direction = Math.sign(distance);
 
-        boss.facing = direction > 0 ? "right" : "left";
+        boss.facing = direction > 0 ? "right" : "left"; 
 
         const remainingDistance = Math.abs(distance) - stopDistance;
 
@@ -442,21 +438,16 @@ function updatePlayerMovement(deltaFrames){
     isWalking = false;
 
     if (keys["w"] || keys["arrowup"]){
-        
         isWalking = true;
     }
     if (keys["s"] || keys["arrowdown"]){
-    
         isWalking = true;
     }
-
-  
     if (keys["a"] || keys["arrowleft"]) {
         player.x -= player.speed * deltaFrames;
         facing = 'left';
         isWalking = true;
     }
-
     if (keys["d"] || keys["arrowright"]) {
         player.x += player.speed * deltaFrames;
         facing = "right";
@@ -470,7 +461,6 @@ function updatePlayerMovement(deltaFrames){
     if (!isJumping && player.y < groundY) {
         player.y += gravity * deltaFrames;
     }
-
 
     if (isJumping) {
         jumpVelocity += gravity * deltaFrames;
@@ -488,13 +478,10 @@ function updatePlayerMovement(deltaFrames){
         player.y = groundY;
         jumpRemaining = maxJumps;
     }
-
-
 }
 
 
 function update(deltaFrames,deltaTime) {
-
     if (teleporting) return;
     if(pumpkinDamageCooldown > 0){
         pumpkinDamageCooldown -= deltaTime;
@@ -577,15 +564,12 @@ function drawShield() {
     ctx.fillStyle = "rgba(0, 180, 255, 0.12)";
     ctx.strokeStyle = "#00eaff";
     ctx.lineWidth = 4;
-
     ctx.shadowColor = "#00eaff";
     ctx.shadowBlur = 25;
 
     ctx.fill();
     ctx.stroke();
-
     ctx.restore();
-
 }
 
 function drawShieldCooldown() {
@@ -624,12 +608,6 @@ function drawShieldCooldown() {
 
     ctx.restore();
 }
-
-
-
-
-
-
 
 
 
@@ -689,7 +667,6 @@ function startPumpkinJump(){
 
 
 
-
 function updatePumpkinAttack(deltaTime, deltaFrames){
     pumpkinAttackTimer += deltaTime;
 
@@ -712,6 +689,7 @@ function updatePumpkinAttack(deltaTime, deltaFrames){
             nextJump = !nextJump
         }
     }
+
 
 
     if (pumpkinSliding) {
@@ -771,8 +749,6 @@ function checkPumpkinContact() {
         pumpkinDamageCooldown = pumpkinDamageCooldownDuration;
     }
 }
-
-
 
 
 function updateParticles(deltaFrames){
@@ -857,10 +833,6 @@ function drawSparks() {
         ctx.restore();
     } 
 }
-
-
-
-
 
 
 function animateBotDrop(){
