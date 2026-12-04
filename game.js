@@ -338,9 +338,10 @@ const lidBossStopDistance = 100;
 
 let lidBossCooldown = 0;
 const lidBossCooldownDuration = 3000;
-
-
-
+let lidBossDamageCooldown = 0;
+const lidBossDamageCooldownDuration = 1000;
+let lidBossContactCooldown =0;
+const lidBossContactCooldownDuration = 1000;
 
 const keys = {};
 window.addEventListener("keydown", (e) => {
@@ -626,8 +627,7 @@ function drawShield() {
 }
 
 function drawShieldCooldown() {
-    const x = 30;
-
+    const x = canvas.width - 250;
     const y = 30;
     const width = 220;
     const height = 18;
@@ -797,9 +797,39 @@ function checkPumpkinContact() {
         playerNearGround &&
         pumpkinDamageCooldown <= 0
     ) {
+        
         damagePlayer(pumpkinContactDamage);
 
         pumpkinDamageCooldown = pumpkinDamageCooldownDuration;
+    }
+}
+
+
+function checkLidBossContact10() {
+    const playerBottom = player.y + player.size;
+
+    const playerSideLeft = player.x + 50;
+    const playerSideRight = player.x + player.size - 50;
+
+    const lidBossLeft = lidBoss.x + 70;
+    const lidBossRight = lidBoss.x + lidBoss.size - 70;
+
+    const playerNearGround =
+        playerBottom > lidBoss.y + 100;
+
+    const touching =
+        playerSideRight > lidBossLeft &&
+        playerSideLeft < lidBossRight;
+
+    if (
+        touching &&
+        playerNearGround &&
+        lidBossContactCooldown <= 0
+    ) {
+
+        damagePlayer(10);
+
+        lidBossContactCooldown = lidBossContactCooldownDuration;
     }
 }
 
@@ -1091,6 +1121,28 @@ function animatePumpkin(deltaTime) {
         pumpkinFrame = (pumpkinFrame + 1) % 5;
     }
 }
+
+function checkLidBossContact() {
+    const playerBottom = player.y + player.size;
+
+    const playerSideLeft = player.x + 50;
+    const playerSideRight = player.x + player.size - 50;
+
+    const lidBossLeft = lidBoss.x + 70;
+    const lidBossRight = lidBoss.x + lidBoss.size - 70;
+
+    const playerNearGround =
+        playerBottom > lidBoss.y + 100;
+
+    const touching =
+        playerSideRight > lidBossLeft &&
+        playerSideLeft < lidBossRight;
+
+    if (touching && playerNearGround) {
+        damagePlayer(50);
+    }
+}
+
 function animateLidBoss(deltaTime) {
     lidBossFrameTimer += deltaTime;
 
@@ -1102,6 +1154,7 @@ function animateLidBoss(deltaTime) {
         if (lidBoss.fighting) {
             if (lidBossFrame >= 4) {
                 lidBossPunchCount++;
+                checkLidBossContact()
 
                 if (lidBossPunchCount < lidBossMaxPunches) {
                     lidBossFrame = 0;
@@ -1380,6 +1433,9 @@ function draw() {
         drawBossWarning();
         drawBossHealthBar();
     }
+    if (gameState === "lidbackground") {
+        drawHealthBar();
+        }
 
     if (gameState === "lidbackground"){
         drawLidBoss()
@@ -1488,6 +1544,7 @@ if (gameState === "story" || (gameState === "descent" && descentDialogueActive) 
         drawControls()
     }
 }
+
 
 
 
@@ -1996,10 +2053,8 @@ function gameLoop(timestamp) {
         }
     }
 
-    if (gameState === "lidbackground"){
-        
-        
-    }
+
+
 
 
     if ( gameState === "lidbackground") {
@@ -2011,6 +2066,15 @@ function gameLoop(timestamp) {
         updateParticles(deltaFrames);
         updateFlicker(deltaTime);
         updateSparks(deltaTime);
+
+        }
+    
+    if (gameState === "lidbackground") {
+        if (lidBossContactCooldown > 0) {
+            lidBossContactCooldown -= deltaTime;
+        }
+
+        checkLidBossContact10();
     }
 
     draw();
