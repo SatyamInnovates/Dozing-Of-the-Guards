@@ -249,6 +249,7 @@ const shieldFlashDuration = 200;
 let shieldCooldownDuration = 10000;
 let shieldCooldownRemaining = 0;
 
+const bossHitParticles = [];
 
 
 
@@ -268,8 +269,8 @@ const boss = {
     y:groundY,
     size:360,
     speed:4,
-    health:20,
-    maxHealth: 20,
+    health:2000,
+    maxHealth: 2000,
     isMoving: false,
     facing: "right"
 }
@@ -963,6 +964,7 @@ function animatePumpkin(deltaTime) {
 }
 
 
+
 function checkLaserHit(){
     if (!isAttacking || hasHitBoss) return;
 
@@ -977,6 +979,7 @@ function checkLaserHit(){
     if (bossInFront && Math.abs(distance) <= attackRange){
         boss.health -= attackDamage;
         hasHitBoss = true;
+        createBossDamageParticles();
 
         if (boss.health <= 0){
             boss.health = 0
@@ -992,6 +995,58 @@ function checkLaserHit(){
             WinMusic.currentTime = 0;
             WinMusic.play();
         }
+    }
+}
+
+function createBossDamageParticles() {
+    for (let i = 0; i < 15; i++) {
+        bossHitParticles.push({
+            x: boss.x + Math.random() * boss.size,
+            y: boss.y + Math.random() * boss.size,
+
+            vx: (Math.random() - 0.5) * 10,
+            vy: (Math.random() - 0.5) * 10,
+
+            size: Math.random() * 5 + 2,
+            life: 500,
+            maxLife: 500
+        });
+    }
+}
+function updateBossDamageParticles(deltaFrames, deltaTime) {
+    for (let particle of bossHitParticles) {
+        particle.x += particle.vx * deltaFrames;
+        particle.y += particle.vy * deltaFrames;
+
+        particle.life -= deltaTime;
+    }
+
+    for (let i = bossHitParticles.length - 1; i >= 0; i--) {
+        if (bossHitParticles[i].life <= 0) {
+            bossHitParticles.splice(i, 1);
+        }
+    }
+}
+
+function drawBossDamageParticles() {
+    for (let particle of bossHitParticles) {
+        ctx.save();
+
+        ctx.globalAlpha = particle.life / particle.maxLife;
+
+        ctx.fillStyle = "orange";
+
+        ctx.beginPath();
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+        ctx.restore();
     }
 }
 
@@ -1013,6 +1068,7 @@ function drawDescent(){
     ctx.filter = "none";
     }
 }
+
 
 
 
@@ -1121,9 +1177,11 @@ function draw() {
     
 
     
-    if (gameState === "playing"){
+
+    if (gameState === "playing") {
         drawHealthBar();
         drawBoss();
+        drawBossDamageParticles();
         drawBossWarning();
         drawBossHealthBar();
     }
@@ -1701,6 +1759,7 @@ function gameLoop(timestamp) {
 
     if (gameState === "playing") {
         checkLaserHit();
+        updateBossDamageParticles(deltaFrames, deltaTime);
     }
 
 
