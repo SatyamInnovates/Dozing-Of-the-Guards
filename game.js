@@ -74,6 +74,33 @@ let controlsTimer = 0;
 const controlsDuration = 5000;
 
 
+const lidBossIdleImages = [
+    new Image(),
+    new Image(),
+    new Image(),
+    new Image()
+];
+
+
+const lidBossFightImages = [
+    new Image(),
+    new Image(),
+    new Image(),
+    new Image()
+];
+
+
+lidBossIdleImages[0].src = "assets/enemy/LidClosed/lid1.png";
+lidBossIdleImages[1].src = "assets/enemy/LidClosed/lid2.png";
+lidBossIdleImages[2].src = "assets/enemy/LidClosed/lid3.png";
+lidBossIdleImages[3].src = "assets/enemy/LidClosed/lid8.png";
+
+
+lidBossFightImages[0].src = "assets/enemy/LidClosed/fight1.png";
+lidBossFightImages[1].src = "assets/enemy/LidClosed/flight2.png";
+lidBossFightImages[2].src = "assets/enemy/LidClosed/flight3.png";
+lidBossFightImages[3].src = "assets/enemy/LidClosed/flight4.png";
+
 
 
 
@@ -168,6 +195,8 @@ function resizeCanvas() {
     landingY = canvas.height - 280 - 10;
     groundY = canvas.height - player.size - 10;
     boss.y = canvas.height - boss.size - 10;
+    lidBoss.x = canvas.width - lidBoss.size - 10;
+    lidBoss.y = groundY - 80
 }
 
 
@@ -282,11 +311,23 @@ const boss = {
     y:groundY,
     size:360,
     speed:4,
-    health:2000,
-    maxHealth: 2000,
+    health:20,
+    maxHealth: 20,
     isMoving: false,
     facing: "right"
 }
+
+const lidBoss = {
+    x: 0,
+    y: 0,
+    size: 360,
+    facing: "left",
+    fighting: false
+};
+
+let lidBossFrame = 0;
+let lidBossFrameTimer = 0;
+const lidBossFrameDuration = 150;
 
 
 
@@ -474,8 +515,10 @@ function updatePlayerMovement(deltaFrames){
         }
     }
 
-    if (player.y >= groundY) {
-        player.y = groundY;
+    const playerGround = groundY - 30;
+
+    if (player.y >= playerGround) {
+        player.y = playerGround;
         jumpRemaining = maxJumps;
     }
 }
@@ -856,6 +899,7 @@ function drawBossWarning(){
     }
 }
 
+
 function drawBoss() {
     const image = pumpkinSliding ? pumpkinAttack : pumpkinImages[pumpkinFrame];
 
@@ -881,6 +925,40 @@ function drawBoss() {
     ctx.restore();      
 }
 
+function drawLidBoss() {
+    const images = lidBoss.fighting
+        ? lidBossFightImages
+        : lidBossIdleImages;
+
+    const image = images[lidBossFrame];
+
+    if (!image || !image.complete || image.naturalWidth === 0) return;
+
+    ctx.save();
+
+    if (lidBoss.facing === "left") {
+        ctx.translate(lidBoss.x + lidBoss.size, 0);
+        ctx.scale(-1, 1);
+
+        ctx.drawImage(
+            image,
+            0,
+            lidBoss.y,
+            lidBoss.size,
+            lidBoss.size
+        );
+    } else {
+        ctx.drawImage(
+            image,
+            lidBoss.x,
+            lidBoss.y,
+            lidBoss.size,
+            lidBoss.size
+        );
+    }
+
+    ctx.restore();
+}
 
 
 function drawHealthBar() {
@@ -1139,7 +1217,6 @@ function draw() {
         }
     }else{
         drawDescent();
-        
     }
     if (teleporting) {
         const frameX = (teleportFrame % 10) * 256;
@@ -1224,6 +1301,10 @@ function draw() {
         drawBossDamageParticles();
         drawBossWarning();
         drawBossHealthBar();
+    }
+
+    if (gameState === "lidbackground"){
+        drawLidBoss()
     }
     
     if (gameState === "menu"){
@@ -1704,7 +1785,7 @@ function changeDescentScreen(){
         showControls = true;
         controlsTimer = 0
         player.x = 50;
-        player.y = 650
+        player.y = groundY - 80
         isWalking = false;
         lidDialogueIndex = 0;
         lidDialogueActive = true;
@@ -1764,6 +1845,7 @@ function gameLoop(timestamp) {
         requestAnimationFrame(gameLoop);
         return;
     }
+
 
 
     if (isWalking !== wasWalking) {
