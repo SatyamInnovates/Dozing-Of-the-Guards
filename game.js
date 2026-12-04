@@ -196,6 +196,21 @@ let pumpkinDamageCooldown = 0;
 const pumpkinDamageCooldownDuration = 1000;
 const pumpkinContactDamage = 50;
 const pumpkinAttackDamage = 100;
+let pumpkinJumping = false;
+let pumpkinJumpDirection = 1;
+let bossWarningTimer = 0;
+let nextJump = true;
+
+// let pumpkinJumpTimer = 0;
+// const pumpkinJumpDuration = 1000;
+
+let pumpkinJumpStartX = 0;
+let pumpkinJumpStartY = 0;
+let pumpkinJumpTargetX = 0;
+let pumpkinFalling = false;
+
+
+
 
 let victoryWebsiteX;
 let victoryWebsiteY;
@@ -268,7 +283,7 @@ const boss = {
     x: 800,
     y:groundY,
     size:360,
-    speed:4,
+    speed:1,
     health:2000,
     maxHealth: 2000,
     isMoving: false,
@@ -353,13 +368,48 @@ function teleport(){
     }
 }
 
-
 function moveBoss(deltaFrames) {
 
-    if (pumpkinSliding){
-        boss.isMoving =false;
+    if (pumpkinSliding) {
+        boss.isMoving = false;
         return;
     }
+
+    if (pumpkinJumping) {
+
+    const pumpkinCenter = boss.x + boss.size / 2;
+    const playerCenter = player.x + player.size / 2;
+
+    const distance = playerCenter - pumpkinCenter;
+
+    const movement = Math.min(
+        Math.abs(distance),
+        pumpkinSlideSpeed * deltaFrames
+    );
+
+    boss.x += Math.sign(distance) * movement;
+        boss.y -= pumpkinSlideSpeed * deltaFrames;
+
+        if (boss.y <= 200) {
+            pumpkinJumping = false;
+            pumpkinFalling = true;
+        }
+    }
+
+
+    if (pumpkinFalling) {
+        boss.y += pumpkinSlideSpeed * deltaFrames;
+
+        const pumpkinGroundY = canvas.height - boss.size - 10;
+
+        if (boss.y >= pumpkinGroundY) {
+            boss.y = pumpkinGroundY;
+            pumpkinFalling = false;
+        }
+    }
+
+    if (pumpkinJumping || pumpkinFalling) return;
+
     const playerCenter = player.x + player.size / 2;
     const bossCenter = boss.x + boss.size / 2;
     const distance = playerCenter - bossCenter;
@@ -383,6 +433,8 @@ function moveBoss(deltaFrames) {
         boss.isMoving = true;
     }
 }
+
+
 
 function updatePlayerMovement(deltaFrames){
     if (teleporting) return;
@@ -411,7 +463,6 @@ function updatePlayerMovement(deltaFrames){
         isWalking = true;
     }
 
-    
 
     player.x = Math.max(0, Math.min(canvas.width - player.size, player.x));
     player.y = Math.max(0, Math.min(canvas.height - player.size, player.y));
@@ -626,11 +677,23 @@ function startPumpkinAttack(){
 
 }
 
+function startPumpkinJump(){
+    pumpkinJumping = true;
+    pumpkinFalling = false;
+
+    const playerCenter = player.x + player.size / 2;
+    const pumpkinCenter = boss.x + boss.size / 2
+    pumpkinJumpTargetX = player.x + player.size / 2;
+    pumpkinJumpDirection = playerCenter > pumpkinCenter ? 1 : -1;
+}
+
+
+
 
 function updatePumpkinAttack(deltaTime, deltaFrames){
     pumpkinAttackTimer += deltaTime;
 
-    if (pumpkinAttackTimer >= pumpkinAttackInterval && !pumpkinSliding && !bossWarning){
+    if (pumpkinAttackTimer >= pumpkinAttackInterval && !pumpkinSliding && !bossWarning && !pumpkinJumping && !pumpkinFalling){
         pumpkinAttackTimer = 0;
         bossWarning = true;
         bossWarningTimer = bossWarningDuration;
@@ -641,9 +704,15 @@ function updatePumpkinAttack(deltaTime, deltaFrames){
 
         if (bossWarningTimer <= 0) {
             bossWarning = false;
-            startPumpkinAttack();
+            if (nextJump){
+                startPumpkinJump();
+            }else {
+                startPumpkinAttack()
+            }
+            nextJump = !nextJump
         }
     }
+
 
     if (pumpkinSliding) {
         const leftTarget = -boss.size;
@@ -1013,6 +1082,7 @@ function createBossDamageParticles() {
         });
     }
 }
+
 function updateBossDamageParticles(deltaFrames, deltaTime) {
     for (let particle of bossHitParticles) {
         particle.x += particle.vx * deltaFrames;
@@ -1053,9 +1123,6 @@ function drawBossDamageParticles() {
 
 
 function drawDescent(){
-
-
-
     if (descentSegment === 1){
     ctx.filter = "none";
     ctx.drawImage(descent_background,0,0,canvas.width,canvas.height);
@@ -1068,6 +1135,7 @@ function drawDescent(){
     ctx.filter = "none";
     }
 }
+
 
 
 
