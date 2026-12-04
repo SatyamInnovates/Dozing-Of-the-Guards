@@ -13,6 +13,7 @@ let gameState = "menu";
 let previousGameState = "playing";
 const background = new Image();
 const descent_background = new Image();
+const segment2_background = new Image();
 let buttonx;
 let buttony;
 const buttonWidth = 240;
@@ -95,6 +96,7 @@ teleportSprite.src = "assets/mech-bot/dozeguard-teleport-sheet.png"
 attackSprite.src = "assets/mech-bot/mech-bot-laser.png"
 descent_background.src = "assets/maps/aa.png"
 lidbackground.src = "assets/maps/closed-lid.png"
+segment2_background.src = "assets/maps/blur.png"
 
 let isAttacking = false;
 let attackFrame = 0;
@@ -244,7 +246,8 @@ let shieldTimer = 0;
 
 let shieldFlashTimer = 0;
 const shieldFlashDuration = 200;
-
+let shieldCooldownDuration = 10000;
+let shieldCooldownRemaining = 0;
 
 
 
@@ -300,12 +303,12 @@ window.addEventListener("keydown", (e) => {
         LaserMusic.currentTime = 0;
         LaserMusic.play();
     }
-// jajfladsfjdsfkj;asdf;s fs;f;sf; change it change it
+
     if (
         e.key.toLowerCase() === "e" &&
         !e.repeat &&
         (gameState === "lidbackground") &&
-        !shieldActive
+        shieldCooldownRemaining <= 0 && !shieldActive 
     ) {
         shieldActive = true;
         shieldTimer = 0;
@@ -462,18 +465,24 @@ function update(deltaFrames,deltaTime) {
 
 function updateShield(deltaTime){
     if (shieldFlashTimer > 0){
-        shieldFlashTimer -= deltaTime
+        shieldFlashTimer -= deltaTime;
     }
+
     if (shieldActive){
-        shieldTimer += deltaTime;
+        shieldTimer += deltaTime
 
         if (shieldTimer >= shieldDuration){
             shieldActive = false;
             shieldTimer = 0;
+            shieldCooldownRemaining = shieldCooldownDuration;
         }
 
+    } else if(shieldCooldownRemaining > 0){
+        shieldCooldownRemaining -= deltaTime;
+        shieldCooldownRemaining = Math.max(0,shieldCooldownRemaining);
     }
 }
+
 
 
 function drawShield() {
@@ -526,6 +535,50 @@ function drawShield() {
     ctx.restore();
 
 }
+
+function drawShieldCooldown() {
+    const x = 30;
+
+    const y = 30;
+    const width = 220;
+    const height = 18;
+
+    const progress = 1 - (shieldCooldownRemaining / shieldCooldownDuration);
+
+    ctx.save();
+
+    ctx.fillStyle = "rgba(0, 10, 25, 0.8)";
+    ctx.fillRect(x - 10, y - 25, width + 20, 65);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 14px Arial";
+    ctx.textAlign = "left";
+
+    if (shieldActive) {
+        ctx.fillText("SHIELD ACTIVE", x, y - 8);
+    } else if (shieldCooldownRemaining > 0) {
+        ctx.fillText("SHIELD RECHARGING", x, y - 8);
+    } else {
+        ctx.fillText("SHIELD READY", x, y - 8);
+    }
+
+    ctx.fillStyle = "#263746";
+    ctx.fillRect(x, y, width, height);
+    ctx.fillStyle = shieldActive ? "#00eaff" : "#35e6a1";
+    ctx.fillRect(x, y, width * progress, height);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x, y, width, height);
+
+    ctx.restore();
+}
+
+
+
+
+
+
+
 
 
 function updateControls(deltaTime) {
@@ -956,8 +1009,7 @@ function drawDescent(){
 
 
     if (descentSegment === 2){
-    ctx.filter = "blur(5px)";
-    ctx.drawImage(descent_background,0,0,canvas.width,canvas.height)
+    ctx.drawImage(segment2_background,0,0,canvas.width,canvas.height)
     ctx.filter = "none";
     }
 }
@@ -983,6 +1035,8 @@ function draw() {
         drawParticles()
         drawSparks();
         drawShield();
+        drawShieldCooldown()
+        
     }else if(gameState !== "descent"){
         if (background.complete && background.naturalWidth > 0){
             ctx.drawImage(background,0,0,canvas.width,canvas.height)
@@ -1532,7 +1586,7 @@ canvas.addEventListener("click", (e) => {
 
 function changeDescentScreen(){
     if(facing === "right" && player.x + player.size >= canvas.width - 10){
-        descentSegment ++; //c
+        descentSegment ++; 
         player.x = 0;
 
 
@@ -1703,11 +1757,5 @@ function gameLoop(timestamp) {
 
 
 
-
-
 requestAnimationFrame(gameLoop);
-
-
-
-
 
