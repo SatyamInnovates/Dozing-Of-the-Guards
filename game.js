@@ -58,6 +58,8 @@ const descentDialogues = [
     "DozeGuard: finally!!"
 ]
 
+let playerHalfDia = false;
+let bosshalfDia = false;
 
 let lidDialogueIndex =  0;
 
@@ -284,12 +286,12 @@ let sparkTimer = 0;
 let nextSpark = 500;
 
 let shieldActive = false;
-let shieldDuration = 3000;
+let shieldDuration = 4000;
 let shieldTimer = 0;
 
 let shieldFlashTimer = 0;
 const shieldFlashDuration = 200;
-let shieldCooldownDuration = 10000;
+let shieldCooldownDuration = 6000;
 let shieldCooldownRemaining = 0;
 
 const bossHitParticles = [];
@@ -361,6 +363,7 @@ window.addEventListener("keydown", (e) => {
     if (e.key.toLowerCase() === "w" && !e.repeat && (gameState === "playing" || gameState === "lidbackground") ){
         teleport();
     }
+
 
     if (e.key.toLowerCase() === "j" && !e.repeat && (gameState === "playing" || gameState === "lidbackground") && !isAttacking){
         isAttacking = true;
@@ -1272,7 +1275,7 @@ function moveLidBoss(deltaFrames,deltaTime) {
 function checkLaserHit(){
     if (!isAttacking || hasHitBoss) return;
 
-    const attackRange = 700;
+    const attackRange = 900;
     const playerCenter = player.x + player.size / 2;
 
     const bossCenter = boss.x + boss.size / 2;
@@ -1305,7 +1308,7 @@ function checkLaserHit(){
 function checkLidBossLaserHit() {
     if (!isAttacking || hasHitBoss) return;
 
-    const attackRange = 700;
+    const attackRange = 900;
     const playerCenter = player.x + player.size / 2;
     const bossCenter = lidBoss.x + lidBoss.size / 2;
 
@@ -2152,6 +2155,27 @@ function gameLoop(timestamp) {
         }
 
         checkLidBossContact10();
+    }
+
+    if (gameState === "lidbackground" && !lidDialogueActive) {
+
+        if (health <= maxhealth / 2 && !playerHalfDia) {
+            playerHalfDia = true;
+
+            Lid_Dialogues.push("DozeGuard: Whoa! This boss is too hard!");
+
+            lidDialogueIndex = Lid_Dialogues.length - 1;
+            lidDialogueActive = true;
+        }
+
+        else if (lidBoss.health <= lidBoss.maxHealth / 2 && !bosshalfDia) {
+            bosshalfDia = true;
+
+            Lid_Dialogues.push("LID ARENA: Hmm... you aren't that weak.");
+
+            lidDialogueIndex = Lid_Dialogues.length - 1;
+            lidDialogueActive = true;
+        }
     }
 
     draw();
