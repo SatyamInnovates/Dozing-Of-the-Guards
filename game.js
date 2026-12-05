@@ -13,6 +13,7 @@ let frameTimer = 0;
 const frameDuration = 125;
 let gameState = "menu";
 let previousGameState = "playing";
+let losingArena = "playing";
 const background = new Image();
 
 let buttonx;
@@ -151,7 +152,7 @@ TeleportMusic.volume = 0.5;
 LaserMusic.volume = 0.4;
 WinMusic.volume = 0.4;
 LoseMusic.volume = 0.4;
-let maxhealth = 500;
+let maxhealth = 100;
 let health = maxhealth;
 
 
@@ -355,7 +356,7 @@ const lightningDuration = 600;
 let lightningCooldown = 0;
 const lightningCooldownDuration = 20000;
 let lightningHasHit = false;
-
+let lightningFlashTimer = 0;
 
 const keys = {};
 window.addEventListener("keydown", (e) => {
@@ -398,6 +399,7 @@ window.addEventListener("keydown", (e) => {
         lightningTimer = 0;
         lightningHasHit = false;
         lightningCooldown = lightningCooldownDuration;
+        lightningFlashTimer = 150;
     }
 
     if (e.key === "Escape"){
@@ -569,6 +571,7 @@ function update(deltaFrames,deltaTime) {
     checkPumpkinContact();
     checkLaserHit();
     if (health <= 0){
+        losingArena = "playing"
         gameState = "gameover";
         LoseMusic.currentTime = 0;
         LoseMusic.play()
@@ -746,9 +749,10 @@ function drawControls() {
     ctx.fillStyle = "#00eaff";
     ctx.font = "bold 28px Arial";
     ctx.fillText("Press E to ACTIVATE SHIELD", x, y + 10);
-
-    ctx.restore();
+    ctx.fillText("Press K for Thunder Strike",x,y+ 45)
+    ctx.restore();   
 }
+
 
 function startPumpkinAttack(){
     const playerCenter = player.x + player.size / 2;
@@ -1663,7 +1667,7 @@ if (gameState === "story" || (gameState === "descent" && descentDialogueActive) 
         ctx.font = "bold 50px Arial";
         ctx.textAlign = "center";
 
-        ctx.fillText("SYSTEM FAILURE - DozeGuard has stopped working!!!",canvas.width / 2 , canvas.height / 2)
+        ctx.fillText("MISSION FAILED - DOZEGUARD DEFEATED", canvas.width / 2, canvas.height / 2)
 
         gameOverButtonX = canvas.width / 2 - gameOverButtonWidth / 2;
         gameOverButtonY = canvas.height / 2 + 60;
@@ -1956,8 +1960,39 @@ canvas.addEventListener("click", (e) => {
         teleporting = false;
         botDropping = false;
         dialogueIndex = 0;
-        gameState = "menu";
+        dialogueIndex = 0;
+
+        if (losingArena === "lidbackground") {
+            player.x = 50;
+            player.y = groundY - 80;
+
+            lidBoss.x = canvas.width - lidBoss.size - 10;
+            lidBoss.y = groundY - 80;
+            lidBoss.health = lidBoss.maxHealth;
+
+            lidBoss.fighting = false;
+            lidBossAttacking = false;
+            lidBossPunchCount = 0;
+            lidBossFrame = 0;
+            lidBossCooldown = 0;
+            lidBossContactCooldown = 0;
+
+            lidDialogueActive = false;
+            playerHalfDia = false;
+            bosshalfDia = false;
+
+            lightningActive = false;
+            lightningCooldown = 0;
+            shieldActive = false;
+            shieldCooldownRemaining = 0;
+
+            gameState = "lidbackground";
+        } else {
+            gameState = "menu";
+        }
+        losingArena = "playing";
     }
+        
 
     if (
         previousState === "victory" &&
@@ -2237,6 +2272,13 @@ function gameLoop(timestamp) {
         }
 
         checkLidBossContact10();
+    }
+
+    if (gameState === "lidbackground" && health <= 0){
+        losingArena = "lidbackground"
+        gameState = "gameover";
+        LoseMusic.currentTime = 0;
+        LoseMusic.play();
     }
 
     if (gameState === "lidbackground" && !lidDialogueActive) {
