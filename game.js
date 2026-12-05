@@ -316,12 +316,15 @@ const boss = {
     facing: "right"
 }
 
+
 const lidBoss = {
     x: 0,
     y: 0,
     size: 360,
     facing: "left",
-    fighting: false
+    fighting: false,
+    health:5000,
+    maxHealth:5000
 };
 
 let lidBossFrame = 0;
@@ -355,11 +358,11 @@ window.addEventListener("keydown", (e) => {
         JumpMusic.play();
     }
 
-    if (e.key.toLowerCase() === "w" && !e.repeat && gameState === "playing"){
+    if (e.key.toLowerCase() === "w" && !e.repeat && (gameState === "playing" || gameState === "lidbackground") ){
         teleport();
     }
 
-    if (e.key.toLowerCase() === "j" && !e.repeat && gameState === "playing" && !isAttacking){
+    if (e.key.toLowerCase() === "j" && !e.repeat && (gameState === "playing" || gameState === "lidbackground") && !isAttacking){
         isAttacking = true;
         attackFrame = 0;
         attackFrameTimer = 0;
@@ -1095,6 +1098,53 @@ function drawBossHealthBar() {
 }
 
 
+function drawLidBossHealthBar() {
+    const barWidth = 500;
+    const barHeight = 65;
+    const x = (canvas.width - barWidth) / 2;
+    const y = 30;
+
+
+    ctx.fillStyle = "#07111b";
+    ctx.fillRect(x, y, barWidth, barHeight);
+    ctx.strokeStyle = "#5f1520";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, y, barWidth, barHeight);
+    ctx.fillStyle = "#ff4d5a";
+    ctx.font = "bold 14px monospace";
+    ctx.fillText("LID ARENA CORE", x + 12, y + 18);
+
+
+    const barX = x + 12;
+    const barY = y + 27;
+    const w = barWidth - 24;
+    const h = 12;
+    const segments = 20;
+    const gap = 3;
+
+    const segmentWidth = (w - gap * (segments - 1)) / segments;
+
+    for (let i = 0; i < segments; i++) {
+        const segmentX = barX + i * (segmentWidth + gap);
+
+       
+        ctx.fillStyle = "#30151a";
+        ctx.fillRect(segmentX, barY, segmentWidth, h);
+        if (i < (lidBoss.health / lidBoss.maxHealth) * segments) {
+            ctx.fillStyle = "#ff3548";
+            ctx.fillRect(segmentX, barY, segmentWidth, h);
+        }
+    }
+
+    const healthPercentage = Math.ceil(
+        (lidBoss.health / lidBoss.maxHealth) * 100
+    );
+
+    ctx.fillStyle = "#ff4d5a";
+    ctx.font = "bold 14px monospace";
+    ctx.fillText(`${healthPercentage}%`, x + 12, y + 55);
+}
+
 
 
 function animateAttack(deltaTime){
@@ -1156,7 +1206,11 @@ function animateLidBoss(deltaTime) {
                 lidBossPunchCount++;
                 checkLidBossContact()
 
-                if (lidBossPunchCount < lidBossMaxPunches) {
+                if (lidBossPunchCount < lidBossMaxPunches){
+                    const playerCenter = player.x + player.size / 2;
+                    const bossCenter = lidBoss.x + lidBoss.size / 2;
+                    lidBoss.facing = playerCenter > bossCenter ? "right" : "left";
+                    lidBoss.x = playerCenter - lidBoss.size / 2;
                     lidBossFrame = 0;
                 } else {
 
@@ -1245,6 +1299,24 @@ function checkLaserHit(){
             WinMusic.currentTime = 0;
             WinMusic.play();
         }
+    }
+}
+
+function checkLidBossLaserHit() {
+    if (!isAttacking || hasHitBoss) return;
+
+    const attackRange = 700;
+    const playerCenter = player.x + player.size / 2;
+    const bossCenter = lidBoss.x + lidBoss.size / 2;
+
+    const distance = bossCenter - playerCenter;
+    const bossInFront = facing === "right" ? distance > 0 : distance < 0;
+
+    if (bossInFront && Math.abs(distance) <= attackRange) {
+        lidBoss.health -= attackDamage;
+        lidBoss.health = Math.max(0, lidBoss.health);
+
+        hasHitBoss = true;
     }
 }
 
@@ -1435,6 +1507,7 @@ function draw() {
     }
     if (gameState === "lidbackground") {
         drawHealthBar();
+        drawLidBossHealthBar()
         }
 
     if (gameState === "lidbackground"){
@@ -2017,6 +2090,10 @@ function gameLoop(timestamp) {
     if (gameState === "playing") {
         checkLaserHit();
         updateBossDamageParticles(deltaFrames, deltaTime);
+    }
+
+    if (gameState === "lidbackground"){
+        checkLidBossLaserHit();
     }
 
     if (gameState === "lidbackground" && !lidDialogueActive){
