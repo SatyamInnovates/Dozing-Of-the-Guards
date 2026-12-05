@@ -335,10 +335,10 @@ const lidBossFrameDuration = 150;
 let lidBossPunchCount = 0;
 const lidBossMaxPunch = 3;
 let lidBossAttacking = false;
-const lidBossMaxPunches = 3;
+const lidBossMaxPunches = 4;
 let lidBossSliding = false;
 
-const lidBossSpeed = 14;
+const lidBossSpeed = 15;
 const lidBossStopDistance = 100;
 
 let lidBossCooldown = 0;
@@ -347,6 +347,15 @@ let lidBossDamageCooldown = 0;
 const lidBossDamageCooldownDuration = 1000;
 let lidBossContactCooldown =0;
 const lidBossContactCooldownDuration = 1000;
+
+
+let lightningActive = false;
+let lightningTimer = 0;
+const lightningDuration = 600;
+let lightningCooldown = 0;
+const lightningCooldownDuration = 20000;
+let lightningHasHit = false;
+
 
 const keys = {};
 window.addEventListener("keydown", (e) => {
@@ -382,6 +391,13 @@ window.addEventListener("keydown", (e) => {
     ) {
         shieldActive = true;
         shieldTimer = 0;
+    }
+
+    if (e.key.toLowerCase() === "k" && !e.repeat && gameState === "lidbackground" && !lightningActive && lightningCooldown <= 0){
+        lightningActive = true;
+        lightningTimer = 0;
+        lightningHasHit = false;
+        lightningCooldown = lightningCooldownDuration;
     }
 
     if (e.key === "Escape"){
@@ -669,6 +685,38 @@ function drawShieldCooldown() {
 }
 
 
+function drawLightningCooldown(){
+    const x = canvas.width - 250;
+    const y = 100;
+    const width = 220;
+    const height = 18;
+
+    const progress = 1 - (lightningCooldown / lightningCooldownDuration);
+
+
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 14px Arial";
+    ctx.textAlign = "left";
+
+    if (lightningCooldown > 0) {
+        ctx.fillText("THUNDER RECHARGING", x, y - 8);
+    } else {
+        ctx.fillText("THUNDER READY", x, y - 8);
+    }
+
+    ctx.fillStyle = "#263746";
+    ctx.fillRect(x, y, width, height);
+
+    ctx.fillStyle = "#35e6a1";
+    ctx.fillRect(x, y, width * progress, height);
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x, y, width, height);
+} 
+
+
 
 function updateControls(deltaTime) {
     if (!showControls) return;
@@ -860,6 +908,7 @@ function drawParticles(){
 }
 
 
+
 function updateFlicker(deltaTime) {
     flickerTimer += deltaTime;
 
@@ -1005,6 +1054,31 @@ function drawLidBoss() {
 
     ctx.restore();
 }
+
+
+function drawLightning(){
+    if (!lightningActive) return;
+
+    const centerX = lidBoss.x + lidBoss.size / 2;
+    const startY = 0;
+    const endY = lidBoss.y + 40;
+    ctx.save()
+
+    ctx.strokeStyle = "#7df9ff";
+    ctx.lineWidth = 6;
+    ctx.shadowColor = "#00eaff";
+    ctx.shadowBlur = 25;
+    ctx.beginPath();
+    ctx.moveTo(centerX ,startY);
+    ctx.lineTo(centerX - 35, endY * 0.25);
+    ctx.lineTo(centerX + 25, endY * 0.5);
+    ctx.lineTo(centerX - 20, endY * 0.75);
+    ctx.lineTo(centerX, endY);
+    ctx.stroke();
+    ctx.restore();
+}
+
+
 
 
 function drawHealthBar() {
@@ -1416,7 +1490,7 @@ function draw() {
         drawSparks();
         drawShield();
         drawShieldCooldown()
-        
+        drawLightningCooldown();
     }else if(gameState !== "descent"){
         if (background.complete && background.naturalWidth > 0){
             ctx.drawImage(background,0,0,canvas.width,canvas.height)
@@ -1515,6 +1589,7 @@ function draw() {
 
     if (gameState === "lidbackground"){
         drawLidBoss()
+        drawLightning();
     }
     
     if (gameState === "menu"){
@@ -2095,6 +2170,13 @@ function gameLoop(timestamp) {
         updateBossDamageParticles(deltaFrames, deltaTime);
     }
 
+    if (gameState === "lidbackground" && lightningActive && !lightningHasHit){
+        lidBoss.health -= 400;
+        lidBoss.health = Math.max(0,lidBoss.health);
+
+        lightningHasHit = true;
+    }
+
     if (gameState === "lidbackground"){
         checkLidBossLaserHit();
     }
@@ -2177,6 +2259,21 @@ function gameLoop(timestamp) {
             lidDialogueActive = true;
         }
     }
+
+    if (gameState === "lidbackground"){
+        if (lightningCooldown > 0){
+            lightningCooldown -= deltaTime;
+        }
+
+        if (lightningActive){
+            lightningTimer += deltaTime;
+
+            if (lightningTimer >= lightningDuration){
+                lightningActive = false;
+            }
+        }
+    }
+
 
     draw();
     requestAnimationFrame(gameLoop);
