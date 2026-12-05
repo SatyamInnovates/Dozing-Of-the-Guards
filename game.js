@@ -326,8 +326,8 @@ const lidBoss = {
     size: 360,
     facing: "left",
     fighting: false,
-    health:5000,
-    maxHealth:5000
+    health:50,
+    maxHealth:50
 };
 
 let lidBossFrame = 0;
@@ -357,6 +357,9 @@ let lightningCooldown = 0;
 const lightningCooldownDuration = 20000;
 let lightningHasHit = false;
 let lightningFlashTimer = 0;
+
+
+let lidFeatureOverlay = false;
 
 const keys = {};
 window.addEventListener("keydown", (e) => {
@@ -1698,6 +1701,28 @@ if (gameState === "story" || (gameState === "descent" && descentDialogueActive) 
     if (gameState === "lidbackground"){
         drawControls()
     }
+    
+if (lidFeatureOverlay) {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#07111b";
+    ctx.fillRect(
+        canvas.width / 2 - 300,
+        canvas.height / 2 - 180,
+        600,
+        360
+    );
+
+    ctx.fillStyle = "#35e6a1";
+    ctx.font = "bold 32px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("DISCOVER DOZEGUARD", canvas.width / 2, canvas.height / 2 - 100);
+
+    ctx.fillStyle = "white";
+    ctx.font = "20px Arial";
+    ctx.fillText("Keep your laptop awake, even with the lid closed.", canvas.width / 2, canvas.height / 2 - 40);
+}
 }
 
 
@@ -2219,6 +2244,10 @@ function gameLoop(timestamp) {
     if (gameState === "lidbackground" && !lidDialogueActive){
         moveLidBoss(deltaFrames,deltaTime);
         animateLidBoss(deltaTime);
+    }
+
+    if (gameState === "lidbackground" && lidBoss.health <= 0){
+        lidFeatureOverlay = true;
     }
 
 
