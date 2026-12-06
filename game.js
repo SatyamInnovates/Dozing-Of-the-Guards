@@ -50,10 +50,17 @@ const Lid_Dialogues = [
     "DozeGuard: This place scares me!",
     "DozeGuard: I feel very fast!!",
     "DozeGuard: This must be the Closed Lid Arena",
-    "DozeGuard: I need to save the work!",
+    "DozeGuard: I need to save the work!"
+]
+
+const Lid_SpecialDialogues = [
+    "DozeGuard: Whoa! This boss is too hard!",
+    "LID ARENA: Hmm... you aren't that weak.",
     "LID ARENA: No... you defeated me!",
     "LID ARENA: I can no longer stop you.",
 ]
+
+let activeLidDialogues = Lid_Dialogues;
 
 const descentDialogues = [
     "DozeGuard: Huhh?? Where am i?",
@@ -169,7 +176,7 @@ lidbackgroundMusic.loop = true;
 lidbackground.volume = 0.3;
 
 
-let maxhealth = 400;
+let maxhealth = 500;
 let health = maxhealth;
 
 
@@ -259,7 +266,8 @@ let pumpkinFalling = false;
 
 let victoryWebsiteX;
 let victoryWebsiteY;
-
+let victoryButtonX;
+let victoryButtonY;
 let victoryGithubX;
 let victoryGithubY;
 
@@ -323,8 +331,8 @@ const boss = {
     y:groundY,
     size:360,
     speed:4,
-    health:20,
-    maxHealth: 20,
+    health:2000,
+    maxHealth: 2000,
     isMoving: false,
     facing: "right"
 }
@@ -373,6 +381,14 @@ let lidFeatureOverlay = false;
 let lidBossDefeat = false;
 let pumpkinFeatureOverlay = false;
 
+
+function closeLidOverlay(){
+    lidFeatureOverlay = false;
+    gameState = "victory";
+    lidbackgroundMusic.pause();
+    WinMusic.currentTime = 0;
+    WinMusic.play();
+}
 
 
 
@@ -427,10 +443,11 @@ window.addEventListener("keydown", (e) => {
     }
 
     if (e.key === "Escape"){
-        if (gameState === "playing"){
+        if (gameState === "playing" || gameState === "lidbackground"){
+            previousGameState = gameState;
             gameState = "paused";
         } else if(gameState === "paused"){
-            gameState = "playing"
+            gameState = previousGameState;
         }
     }
 });
@@ -1596,8 +1613,9 @@ function drawLidBackground(){
 
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const showingLidScreen = gameState === "lidbackground" || (gameState === "paused" && previousGameState === "lidbackground");
     
-    if(gameState === "lidbackground"){
+    if(showingLidScreen){
         drawLidBackground();
         drawParticles()
         drawSparks();
@@ -1695,7 +1713,7 @@ function draw() {
         drawBossWarning();
         drawBossHealthBar();
     }
-    if (gameState === "lidbackground") {
+    if (showingLidScreen) {
         drawHealthBar();
 
         if (!lidBossDead) {
@@ -1711,61 +1729,61 @@ function draw() {
     if (gameState === "menu"){
         drawMenu()
     }
-if (gameState === "story" || (gameState === "descent" && descentDialogueActive) || segment2DialogueActive || segment3DialogueActive || (gameState === "lidbackground" && lidDialogueActive)) {
+if (gameState === "story" || (gameState === "descent" && descentDialogueActive) || segment2DialogueActive || segment3DialogueActive || (showingLidScreen && lidDialogueActive)) {
     drawDialogue();
 }
 
 
-    // if (gameState === "victory"){
-    //     ctx.fillStyle = "#07111b";
-    //     ctx.fillRect(0,0,canvas.width,canvas.height);
+    if (gameState === "victory"){
+        ctx.fillStyle = "#07111b";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
 
-    //     ctx.fillStyle = "#35e6a1";
-    //     ctx.font = "bold 50px Arial";
-    //     ctx.textAlign = "center";
+        ctx.fillStyle = "#35e6a1";
+        ctx.font = "bold 50px Arial";
+        ctx.textAlign = "center";
 
-    //     ctx.fillText("You Won!", canvas.width / 2,canvas.height / 2 - 60);
+        ctx.fillText("You Won!", canvas.width / 2,canvas.height / 2 - 60);
 
-    //     ctx.fillStyle = "#ffffff";
-    //     ctx.font = "24px Arial";
-    //     ctx.fillText(
-    //         "DozeGuard win and completed your tasks without system interference.",canvas.width / 2,canvas.height / 2
-    //     )
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "24px Arial";
+        ctx.fillText(
+            "DozeGuard win and completed your tasks without system interference.",canvas.width / 2,canvas.height / 2
+        )
 
-    //     victoryButtonX = canvas.width / 2 - gameOverButtonWidth / 2;
-    //     victoryButtonY = canvas.height / 2 + 60;
+        victoryButtonX = canvas.width / 2 - gameOverButtonWidth / 2;
+        victoryButtonY = canvas.height / 2 + 60;
 
-    //     ctx.fillStyle = "#087cff";
-    //     ctx.fillRect(victoryButtonX,victoryButtonY,gameOverButtonWidth,gameOverButtonHeight);
-    //     ctx.fillStyle = "#ffffff";
-    //     ctx.textAlign = "center";
+        ctx.fillStyle = "#087cff";
+        ctx.fillRect(victoryButtonX,victoryButtonY,gameOverButtonWidth,gameOverButtonHeight);
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
 
-    //     ctx.fillText("Return to menu",canvas.width / 2, victoryButtonY + 36);
-    //     victoryWebsiteX = canvas.width / 2 - victoryLinkWidth / 2;
-    //     victoryWebsiteY = victoryButtonY + 75;
+        ctx.fillText("Return to menu",canvas.width / 2, victoryButtonY + 36);
+        victoryWebsiteX = canvas.width / 2 - victoryLinkWidth / 2;
+        victoryWebsiteY = victoryButtonY + 75;
 
-    //     ctx.font = "16px Arial";
-    //     ctx.fillStyle = "#38bdf8";
-    //     ctx.textAlign = "center";
+        ctx.font = "16px Arial";
+        ctx.fillStyle = "#38bdf8";
+        ctx.textAlign = "center";
 
-    //     ctx.fillText(
-    //         "Visit DozeGuard Website ↗",
-    //         canvas.width / 2,
-    //         victoryWebsiteY + 20
-    //     );
+        ctx.fillText(
+            "Visit DozeGuard Website ↗",
+            canvas.width / 2,
+            victoryWebsiteY + 20
+        );
 
 
-    //     victoryGithubX = canvas.width / 2 - victoryLinkWidth / 2;
-    //     victoryGithubY = victoryWebsiteY + 35;
+        victoryGithubX = canvas.width / 2 - victoryLinkWidth / 2;
+        victoryGithubY = victoryWebsiteY + 35;
 
-    //     ctx.fillStyle = "#35e6a1";
+        ctx.fillStyle = "#35e6a1";
 
-    //     ctx.fillText(
-    //         "View GitHub Repository ↗",
-    //         canvas.width / 2,
-    //         victoryGithubY + 20
-    //     );
-    // }
+        ctx.fillText(
+            "View GitHub Repository ↗",
+            canvas.width / 2,
+            victoryGithubY + 20
+        );
+    }
 
 
 
@@ -1804,7 +1822,7 @@ if (gameState === "story" || (gameState === "descent" && descentDialogueActive) 
         ctx.fillText("Press ESC to resume",canvas.width / 2 , canvas.height / 2 + 35)
     }
 
-    if (gameState === "lidbackground"){
+    if (showingLidScreen){
         drawControls()
     }
 
@@ -2145,7 +2163,7 @@ function drawDialogue() {
     ctx.textBaseline = "middle";
 
     ctx.fillText(
-        gameState === "lidbackground" ? Lid_Dialogues[lidDialogueIndex]:segment3DialogueActive ? segment3Dialgue : segment2DialogueActive ? segment2Dialogue : gameState === "descent" ? descentDialogues[descentDialogueIndex] : dialogues[dialogueIndex],
+        gameState === "lidbackground" ? activeLidDialogues[lidDialogueIndex]:segment3DialogueActive ? segment3Dialgue : segment2DialogueActive ? segment2Dialogue : gameState === "descent" ? descentDialogues[descentDialogueIndex] : dialogues[dialogueIndex],
         canvas.width * 0.13,
         canvas.height - 100
     );
@@ -2258,9 +2276,9 @@ canvas.addEventListener("click", (e) => {
             mousey >= canvas.height / 2 - 220 &&
             mousey <= canvas.height / 2 + 220;
 
-        if (!insideOverlay) {
-            lidFeatureOverlay = false;
-            return;
+        if (!insideOverlay){
+            closeLidOverlay();
+            return
         }
 
         if (
@@ -2269,11 +2287,12 @@ canvas.addEventListener("click", (e) => {
             mousey >= canvas.height / 2 - 195 &&
             mousey <= canvas.height / 2 - 160
         ) {
-            lidFeatureOverlay = false;
+            closeLidOverlay();
         }
 
         return;
     }
+
 
     if (
         previousState === "menu" &&
@@ -2373,7 +2392,6 @@ canvas.addEventListener("click", (e) => {
         losingArena = "playing";
     }
         
-
     if (
         previousState === "victory" &&
         mousex >= victoryButtonX &&
@@ -2400,7 +2418,23 @@ canvas.addEventListener("click", (e) => {
         botDropping = false;
 
         dialogueIndex = 0;
-        gameState = "menu";
+        lidBoss.health = lidBoss.maxHealth;
+        lidBoss.fighting = false;
+        lidBossAttacking = false;
+        lidBossDead = false;
+        lidBossDying = false;
+        lidDialogueIndex = 0;
+        lidDialogueActive = true;
+        playerHalfDia = false;
+        bosshalfDia = false;
+        lightningCooldown = 0;
+        shieldActive = false;
+        shieldCooldownRemaining = 0;
+        descentSegment = 1;
+        backgroundMusic.currentTime = 0;
+        backgroundMusic.play();
+        gameState = "menu"
+
     }
     if (
         previousState === "victory" &&
@@ -2411,7 +2445,6 @@ canvas.addEventListener("click", (e) => {
     ) {
         window.open("https://dozeguard.vercel.app/", "_blank");
     }
-
     if (
         previousState === "victory" &&
         mousex >= victoryGithubX &&
@@ -2454,9 +2487,10 @@ canvas.addEventListener("click", (e) => {
 
         lidDialogueIndex++;
 
-        if (lidDialogueIndex >= Lid_Dialogues.length) {
-            lidDialogueIndex = Lid_Dialogues.length - 1;
+        if (lidDialogueIndex >= activeLidDialogues.length) {
+            lidDialogueIndex = activeLidDialogues.length - 1;
             lidDialogueActive = false;
+            activeLidDialogues = Lid_Dialogues;
         }
     }
 });
@@ -2613,8 +2647,8 @@ function gameLoop(timestamp) {
     if (gameState === "lidbackground" && lidBoss.health <= 0 && !lidBossDying && !lidBossDead) {
         lidBossDying = true;
         lidDialogueActive = true;
-
-        lidDialogueIndex = Lid_Dialogues.length - 2;
+        activeLidDialogues = Lid_SpecialDialogues.slice(2);
+        lidDialogueIndex = 0;
     }
 
     if (gameState === "lidbackground" && lidBossDying && !lidDialogueActive && !lidBossDead){
@@ -2686,18 +2720,16 @@ function gameLoop(timestamp) {
         if (health <= maxhealth / 2 && !playerHalfDia) {
             playerHalfDia = true;
 
-            Lid_Dialogues.push("DozeGuard: Whoa! This boss is too hard!");
-
-            lidDialogueIndex = Lid_Dialogues.length - 1;
+            activeLidDialogues = [Lid_SpecialDialogues[0]];
+            lidDialogueIndex = 0;
             lidDialogueActive = true;
         }
 
         else if (lidBoss.health > 0 && lidBoss.health <= lidBoss.maxHealth / 2 && !bosshalfDia && !lidBossDying) { 
             bosshalfDia = true;
 
-            Lid_Dialogues.push("LID ARENA: Hmm... you aren't that weak.");
-
-            lidDialogueIndex = Lid_Dialogues.length - 1;
+            activeLidDialogues = [Lid_SpecialDialogues[1]];
+            lidDialogueIndex = 0;
             lidDialogueActive = true;
         }
     }
