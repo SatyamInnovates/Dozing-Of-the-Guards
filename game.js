@@ -49,7 +49,9 @@ const Lid_Dialogues = [
     "DozeGuard: This place scares me!",
     "DozeGuard: I feel very fast!!",
     "DozeGuard: This must be the Closed Lid Arena",
-    "DozeGuard: I need to save the work!"
+    "DozeGuard: I need to save the work!",
+    "LID ARENA: No... you defeated me!",
+    "LID ARENA: I can no longer stop you.",
 ]
 
 const descentDialogues = [
@@ -102,8 +104,6 @@ lidBossFightImages[0].src = "assets/enemy/LidClosed/fight1.png";
 lidBossFightImages[1].src = "assets/enemy/LidClosed/flight2.png";
 lidBossFightImages[2].src = "assets/enemy/LidClosed/flight3.png";
 lidBossFightImages[3].src = "assets/enemy/LidClosed/flight4.png";
-
-
 
 
 
@@ -360,6 +360,8 @@ let lightningFlashTimer = 0;
 
 
 let lidFeatureOverlay = false;
+let lidBossDefeat = false;
+
 
 const keys = {};
 window.addEventListener("keydown", (e) => {
@@ -1591,13 +1593,15 @@ function draw() {
     }
     if (gameState === "lidbackground") {
         drawHealthBar();
-        drawLidBossHealthBar()
+
+        if (!lidBossDead) {
+            drawLidBossHealthBar();
+            drawLidBoss();
         }
 
-    if (gameState === "lidbackground"){
-        drawLidBoss()
         drawLightning();
     }
+    
     
     if (gameState === "menu"){
         drawMenu()
@@ -2122,6 +2126,7 @@ canvas.addEventListener("click", (e) => {
             shieldActive = false;
             shieldCooldownRemaining = 0;
             lidOverlayShown = false;
+
             lidFeatureOverlay = false
             gameState = "lidbackground";
         } else {
@@ -2280,6 +2285,8 @@ function rampY(x) {
 
 
 let lidOverlayShown = false;
+let lidBossDying = false;
+let lidBossDead = false;
 
 function gameLoop(timestamp) {
     if (!gameLoop.lastTime) {
@@ -2294,9 +2301,10 @@ function gameLoop(timestamp) {
         update(deltaFrames,deltaTime)
     }
 
-    if (gameState === "lidbackground" && !lidDialogueActive){
+    if (gameState === "lidbackground" && !lidDialogueActive && !lidBossDead){
         updatePlayerMovement(deltaFrames);
     }
+    
 
 
     if (gameState === "gameover") {
@@ -2354,14 +2362,24 @@ function gameLoop(timestamp) {
         checkLidBossLaserHit();
     }
 
-    if (gameState === "lidbackground" && !lidDialogueActive){
+    if (gameState === "lidbackground" && !lidDialogueActive && !lidBossDying && !lidBossDead){
         moveLidBoss(deltaFrames,deltaTime);
         animateLidBoss(deltaTime);
     }
 
-    if (gameState === "lidbackground" && lidBoss.health <= 0 && !lidOverlayShown){
-        lidFeatureOverlay = true;
-        lidOverlayShown = true
+    if (gameState === "lidbackground" && lidBoss.health <= 0 && !lidBossDying && !lidBossDead) {
+        lidBossDying = true;
+        lidDialogueActive = true;
+
+        lidDialogueIndex = Lid_Dialogues.length - 2;
+    }
+
+    if (gameState === "lidbackground" && lidBossDying && !lidDialogueActive && !lidBossDead){
+        lidBossDead = true;
+        lidOverlayShown = true;
+        setTimeout(() => {
+            lidFeatureOverlay = true;
+        }, 500);
     }
 
 
@@ -2374,8 +2392,6 @@ function gameLoop(timestamp) {
                 player.x -= player.speed * deltaFrames;
                 facing = "left";
                 isWalking = true;
-
-                
             }
 
             if (keys["d"] || keys["arrowright"]) {
@@ -2401,7 +2417,7 @@ function gameLoop(timestamp) {
         updateShield(deltaTime);
     }
 
-    if (gameState === "lidbackground") {
+    if (gameState === "lidbackground" ) {
         updateControls(deltaTime);
         updateParticles(deltaFrames);
         updateFlicker(deltaTime);
@@ -2409,7 +2425,7 @@ function gameLoop(timestamp) {
 
         }
     
-    if (gameState === "lidbackground") {
+    if (gameState === "lidbackground" && !lidBossDefeat && !lidBossDying && !lidBossDead)  {
         if (lidBossContactCooldown > 0) {
             lidBossContactCooldown -= deltaTime;
         }
@@ -2435,7 +2451,7 @@ function gameLoop(timestamp) {
             lidDialogueActive = true;
         }
 
-        else if (lidBoss.health <= lidBoss.maxHealth / 2 && !bosshalfDia) {
+        else if (lidBoss.health > 0 && lidBoss.health <= lidBoss.maxHealth / 2 && !bosshalfDia && !lidBossDying) { 
             bosshalfDia = true;
 
             Lid_Dialogues.push("LID ARENA: Hmm... you aren't that weak.");
