@@ -1139,6 +1139,7 @@ function drawHealthBar() {
     ctx.strokeRect(x, y, barWidth, barHeight);
 
     ctx.fillStyle = "#a5b6c3";
+    ctx.textAlign = "left";
     ctx.font = "12px monospace";
     ctx.fillText("ROBOT INTEGRITY", x + 12, y + 18);
 
@@ -1185,6 +1186,7 @@ function drawBossHealthBar() {
     ctx.lineWidth = 2;
     ctx.strokeRect(x, y, barWidth, barHeight);
     ctx.fillStyle = "#ff4d5a";
+    ctx.textAlign = "left";
     ctx.font = "bold 14px monospace";
     ctx.fillText("POWERSAVER CORE", x + 12, y + 18);
 
@@ -1215,6 +1217,7 @@ function drawBossHealthBar() {
     );
 
     ctx.fillStyle = "#ff4d5a";
+    ctx.textAlign = "left";
     ctx.font = "bold 14px monospace";
     ctx.fillText(`${healthPercentage}%`, x + 12, y + 55);
 }
@@ -1315,8 +1318,9 @@ function checkLidBossContact() {
         playerSideRight > lidBossLeft &&
         playerSideLeft < lidBossRight;
 
-    if (touching && playerNearGround) {
-        damagePlayer(50);
+    if (touching && playerNearGround && lidBossDamageCooldown <= 0) {
+        damagePlayer(30);
+        lidBossDamageCooldown = lidBossDamageCooldownDuration;
         punchMusic.currentTime = 0;
         punchMusic.play();
     }
@@ -2516,6 +2520,7 @@ function changeDescentScreen(){
             segment3DialogueActive = true;
         }, 800);
     }else if(descentSegment === 4){
+        health = maxhealth;
         gameState = "lidbackground";
         lidbackgroundMusic.currentTime = 0;
         backgroundMusic.pause()
@@ -2701,6 +2706,10 @@ function gameLoop(timestamp) {
         }
     
     if (gameState === "lidbackground" && !lidBossDefeat && !lidBossDying && !lidBossDead)  {
+        if (lidBossDamageCooldown > 0) {
+            lidBossDamageCooldown -= deltaTime;
+        }
+
         if (lidBossContactCooldown > 0) {
             lidBossContactCooldown -= deltaTime;
         }
