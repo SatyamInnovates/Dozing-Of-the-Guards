@@ -1388,7 +1388,7 @@ function checkLaserHit(){
 
         if (boss.health <= 0){
             boss.health = 0
-            gameState = "descent";  // cc
+            gameState = "descent";  
             player.x = 80;
             player.y=120;
             descentProgress=0;
@@ -1418,8 +1418,11 @@ function checkLidBossLaserHit() {
         lidBoss.health = Math.max(0, lidBoss.health);
 
         hasHitBoss = true;
+        createLidBossDamageParticles();
+        
     }
 }
+
 
 function createBossDamageParticles() {
     for (let i = 0; i < 15; i++) {
@@ -1437,6 +1440,26 @@ function createBossDamageParticles() {
     }
 }
 
+
+function createLidBossDamageParticles() {
+    for (let i = 0; i < 30; i++) {
+        bossHitParticles.push({
+            x: lidBoss.x + Math.random() * lidBoss.size,
+            y: lidBoss.y + Math.random() * lidBoss.size,
+
+            vx: (Math.random() - 0.5) * 16,
+            vy: (Math.random() - 0.5) * 16,
+
+            size: Math.random() * 7 + 3,
+            life: 650,
+            maxLife: 650,
+            color: "#00eaff"
+        });
+    }
+}
+
+
+
 function updateBossDamageParticles(deltaFrames, deltaTime) {
     for (let particle of bossHitParticles) {
         particle.x += particle.vx * deltaFrames;
@@ -1452,13 +1475,14 @@ function updateBossDamageParticles(deltaFrames, deltaTime) {
     }
 }
 
+
 function drawBossDamageParticles() {
     for (let particle of bossHitParticles) {
         ctx.save();
 
         ctx.globalAlpha = particle.life / particle.maxLife;
 
-        ctx.fillStyle = "orange";
+        ctx.fillStyle = particle.color || "orange";
 
         ctx.beginPath();
         ctx.arc(
@@ -1473,6 +1497,7 @@ function drawBossDamageParticles() {
         ctx.restore();
     }
 }
+
 
 
 
@@ -1610,6 +1635,7 @@ function draw() {
         drawHealthBar();
 
         if (!lidBossDead) {
+            drawBossDamageParticles();
             drawLidBossHealthBar();
             drawLidBoss();
         }
@@ -2369,10 +2395,12 @@ function gameLoop(timestamp) {
         updateBossDamageParticles(deltaFrames, deltaTime);
     }
 
+    if (gameState === "lidbackground"){
+        updateBossDamageParticles(deltaFrames,deltaTime)
+    }
     if (gameState === "lidbackground" && lightningActive && !lightningHasHit){
         lidBoss.health -= 400;
         lidBoss.health = Math.max(0,lidBoss.health);
-
         lightningHasHit = true;
     }
 
