@@ -1702,26 +1702,95 @@ if (gameState === "story" || (gameState === "descent" && descentDialogueActive) 
         drawControls()
     }
     
+    
 if (lidFeatureOverlay) {
     ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = "#07111b";
-    ctx.fillRect(
-        canvas.width / 2 - 300,
-        canvas.height / 2 - 180,
-        600,
-        360
+    ctx.fillStyle = "#0b1722";
+    ctx.beginPath();
+    ctx.roundRect(
+        canvas.width / 2 - 350,
+        canvas.height / 2 - 220,
+        700,
+        440,
+        18
     );
+    ctx.fill();
 
+    ctx.strokeStyle = "#35e6a1";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#35e6a1";
+    ctx.font = "bold 24px Arial";
+    ctx.textAlign = "left";
+
+    ctx.fillText("DOZEGUARD",canvas.width / 2 - 310,canvas.height / 2 - 165)
+
+    ctx.fillStyle = "#82959f";
+    ctx.font = "12px Arial";
+    ctx.textAlign = "left";
+
+    ctx.fillText("LAPTOP POWER MANAGEMENT",canvas.width / 2 - 310,canvas.height / 2 - 145)
     ctx.fillStyle = "#35e6a1";
     ctx.font = "bold 32px Arial";
     ctx.textAlign = "center";
-    ctx.fillText("DISCOVER DOZEGUARD", canvas.width / 2, canvas.height / 2 - 100);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 34px Arial";
+    ctx.textAlign = "left";
+
+    ctx.fillText(
+        "Keep your laptop awake.",
+        canvas.width / 2 - 310,
+        canvas.height / 2 - 70
+    );
+    ctx.fillStyle = "#aab8c2";
+    ctx.font = "17px Arial";
+    ctx.textAlign = "left";
+
+    ctx.fillText("Even when the lid is closed.", canvas.width / 2 - 310, canvas.height / 2 - 35
+    );
+
+    ctx.fillStyle = "#35e6a1";
+    ctx.font = "bold 18px Arial";
+    ctx.fillText("Lid Mode",canvas.width / 2 - 310 ,canvas.height / 2 + 50);
+
+
+    ctx.fillStyle = "#aab8c2";
+    ctx.font = "15px Arial";
+
+    ctx.fillText("Keep working even when your laptop lid is closed.", canvas.width / 2 - 310, canvas.height / 2 + 75);
+
+
+    ctx.fillStyle = "#35e6a1";
+    ctx.font = "bold 18px Arial";
+    ctx.fillText("Battery Safety", canvas.width / 2 - 310, canvas.height / 2 + 95);
+
+    ctx.fillStyle = "#aab8c2";
+    ctx.font = "15px Arial";
+    ctx.fillText("Set a minimum battery level for your sessions.", canvas.width / 2 - 310, canvas.height / 2 + 120);
+    
+    ctx.fillStyle = "#35e6a1";
+    ctx.beginPath();
+    ctx.roundRect(canvas.width / 2 - 310,canvas.height / 2 + 155,210,42,8)
+    ctx.fill();
+    ctx.fillStyle = "#07111b";
+    ctx.font = "bold 15px Arial";
+    ctx.textAlign = "center";
+    
+    ctx.fillText("Visit DozeGuard",canvas.width / 2 - 205,canvas.height / 2 + 181);
+
+    ctx.fillStyle = "#263744";
+    ctx.beginPath();
+    ctx.roundRect(canvas.width / 2 + 295,canvas.height / 2 - 195,35,35,8);
+    ctx.fill();
 
     ctx.fillStyle = "white";
-    ctx.font = "20px Arial";
-    ctx.fillText("Keep your laptop awake, even with the lid closed.", canvas.width / 2, canvas.height / 2 - 40);
+    ctx.font = "bold 22px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText("x",canvas.width / 2 + 312,canvas.height / 2 - 170)
 }
 }
 
@@ -1919,8 +1988,50 @@ let lidDialogueActive = true;
 canvas.addEventListener("click", (e) => {
     const previousState = gameState;
 
-    mousex = e.offsetX;
-    mousey = e.offsetY;
+    const rect = canvas.getBoundingClientRect();
+
+    mousex = (e.clientX - rect.left) * (canvas.width / rect.width);
+    mousey = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+    if (previousState === "lidbackground" && lidFeatureOverlay){
+        console.log({
+            clickX: mousex,
+            clickY: mousey,
+            canvasWidth: canvas.width,
+            canvasHeight: canvas.height
+        });
+        if (
+            mousex >= canvas.width / 2 - 310 &&
+            mousex <= canvas.width / 2 - 100 &&
+            mousey >= canvas.height / 2 + 155 &&
+            mousey <= canvas.height / 2 + 197
+        ) {
+            window.open("https://dozeguard.vercel.app/", "_blank");
+            return;
+        }
+
+        const insideOverlay =
+            mousex >= canvas.width / 2 - 350 &&
+            mousex <= canvas.width / 2 + 350 &&
+            mousey >= canvas.height / 2 - 220 &&
+            mousey <= canvas.height / 2 + 220;
+
+        if (!insideOverlay) {
+            lidFeatureOverlay = false;
+            return;
+        }
+
+        if (
+            mousex >= canvas.width / 2 + 295 &&
+            mousex <= canvas.width / 2 + 330 &&
+            mousey >= canvas.height / 2 - 195 &&
+            mousey <= canvas.height / 2 - 160
+        ) {
+            lidFeatureOverlay = false;
+        }
+
+        return;
+    }
 
     if (
         previousState === "menu" &&
@@ -2010,7 +2121,8 @@ canvas.addEventListener("click", (e) => {
             lightningCooldown = 0;
             shieldActive = false;
             shieldCooldownRemaining = 0;
-
+            lidOverlayShown = false;
+            lidFeatureOverlay = false
             gameState = "lidbackground";
         } else {
             gameState = "menu";
@@ -2167,6 +2279,7 @@ function rampY(x) {
 }
 
 
+let lidOverlayShown = false;
 
 function gameLoop(timestamp) {
     if (!gameLoop.lastTime) {
@@ -2246,8 +2359,9 @@ function gameLoop(timestamp) {
         animateLidBoss(deltaTime);
     }
 
-    if (gameState === "lidbackground" && lidBoss.health <= 0){
+    if (gameState === "lidbackground" && lidBoss.health <= 0 && !lidOverlayShown){
         lidFeatureOverlay = true;
+        lidOverlayShown = true
     }
 
 
