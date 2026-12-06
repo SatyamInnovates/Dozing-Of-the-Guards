@@ -1460,6 +1460,7 @@ function createLidBossDamageParticles() {
 
 
 
+
 function updateBossDamageParticles(deltaFrames, deltaTime) {
     for (let particle of bossHitParticles) {
         particle.x += particle.vx * deltaFrames;
@@ -1482,23 +1483,37 @@ function drawBossDamageParticles() {
 
         ctx.globalAlpha = particle.life / particle.maxLife;
 
-        ctx.fillStyle = particle.color || "orange";
+        if (particle.color === "#00eaff") {
+            ctx.strokeStyle = "red";
+            ctx.shadowColor = "#ff0000";
+            ctx.shadowBlur = 25;
+            ctx.lineWidth = 3;
 
-        ctx.beginPath();
-        ctx.arc(
-            particle.x,
-            particle.y,
-            particle.size,
-            0,
-            Math.PI * 2
-        );
+            ctx.beginPath();
+            ctx.moveTo(particle.x, particle.y);
+            ctx.lineTo(
+                particle.x - particle.vx * 2,
+                particle.y - particle.vy * 2
+            );
+            ctx.stroke();
 
-        ctx.fill();
+        } else {
+            ctx.fillStyle = "orange";
+
+            ctx.beginPath();
+            ctx.arc(
+                particle.x,
+                particle.y,
+                particle.size,
+                0,
+                Math.PI * 2
+            );
+            ctx.fill();
+        }
+
         ctx.restore();
     }
 }
-
-
 
 
 function drawDescent(){
