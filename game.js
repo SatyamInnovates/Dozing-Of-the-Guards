@@ -144,18 +144,29 @@ const TeleportMusic = new Audio("assets/sounds/teleport.mp3")
 const LaserMusic = new Audio("assets/sounds/laser.mp3");
 const WinMusic = new Audio("assets/sounds/win.mp3");
 const LoseMusic = new Audio("assets/sounds/lose.mp3")
+const ShieldMusic = new Audio("assets/sounds/shield_up.mp3")
+const punchMusic = new Audio("assets/sounds/punch.mp3")
+const lightningMusic = new Audio("assets/sounds/lightining.mp3")
+const lidbackgroundMusic = new Audio("assets/sounds/BATTLE UNDER A BROKEN SKY.mp3")
 backgroundMusic.loop = true;
-backgroundMusic.volume = 0.2;
-ClickMusic.volume = 0.5;
-JumpMusic.volume = 0.5;
-TeleportMusic.volume = 0.5;
-LaserMusic.volume = 0.4;
+backgroundMusic.volume = 0.7;
+
+ClickMusic.volume = 0.4;
+JumpMusic.volume = 0.4;
+TeleportMusic.volume = 0.3;
+LaserMusic.volume = 0.3;
 WinMusic.volume = 0.4;
 LoseMusic.volume = 0.4;
-let maxhealth = 100;
+ShieldMusic.volume = 0.4
+punchMusic.volume = 0.3
+lightningMusic.volume = 0.3
+
+lidbackgroundMusic.loop = true;
+lidbackground.volume = 0.3;
+
+
+let maxhealth = 400;
 let health = maxhealth;
-
-
 
 
 
@@ -298,8 +309,6 @@ let shieldCooldownRemaining = 0;
 const bossHitParticles = [];
 
 
-
-
 const player = {
     x: 120,
     y: -280,
@@ -326,8 +335,8 @@ const lidBoss = {
     size: 360,
     facing: "left",
     fighting: false,
-    health:50,
-    maxHealth:50
+    health:5000,
+    maxHealth:5000
 };
 
 let lidBossFrame = 0;
@@ -396,11 +405,15 @@ window.addEventListener("keydown", (e) => {
         shieldCooldownRemaining <= 0 && !shieldActive 
     ) {
         shieldActive = true;
+        ShieldMusic.currentTime = 0.3;
+        ShieldMusic.play()
         shieldTimer = 0;
     }
 
     if (e.key.toLowerCase() === "k" && !e.repeat && gameState === "lidbackground" && !lightningActive && lightningCooldown <= 0){
         lightningActive = true;
+        lightningMusic.currentTime = 0;
+        lightningMusic.play()
         lightningTimer = 0;
         lightningHasHit = false;
         lightningCooldown = lightningCooldownDuration;
@@ -1276,6 +1289,8 @@ function checkLidBossContact() {
 
     if (touching && playerNearGround) {
         damagePlayer(50);
+        punchMusic.currentTime = 0;
+        punchMusic.play();
     }
 }
 
@@ -2245,6 +2260,9 @@ function changeDescentScreen(){
         }, 800);
     }else if(descentSegment === 4){
         gameState = "lidbackground";
+        lidbackgroundMusic.currentTime = 0;
+        backgroundMusic.pause()
+        lidbackgroundMusic.play();
         showControls = true;
         controlsTimer = 0
         player.x = 50;
