@@ -369,9 +369,11 @@ const lightningCooldownDuration = 20000;
 let lightningHasHit = false;
 let lightningFlashTimer = 0;
 
-
 let lidFeatureOverlay = false;
 let lidBossDefeat = false;
+let pumpkinFeatureOverlay = false;
+
+
 
 
 const keys = {};
@@ -1398,16 +1400,7 @@ function checkLaserHit() {
             createBossDamageParticles();
 
             if (boss.health <= 0) {
-                gameState = "descent";
-                player.x = 80;
-                player.y = 120;
-                descentProgress = 0;
-                descentSegment = 1;
-                descentDialogueActive = false;
-
-                setTimeout(() => {
-                    descentDialogueActive = true;
-                }, 800);
+                pumpkinFeatureOverlay = true;
 
                 WinMusic.currentTime = 0;
                 WinMusic.play();
@@ -1417,6 +1410,7 @@ function checkLaserHit() {
         }
     }
 }
+
 
 function drawLaser() {
     if (!laserActive) return;
@@ -1495,7 +1489,6 @@ function createBossDamageParticles() {
         });
     }
 }
-
 
 function createLidBossDamageParticles() {
     for (let i = 0; i < 30; i++) {
@@ -1776,9 +1769,6 @@ if (gameState === "story" || (gameState === "descent" && descentDialogueActive) 
 
 
 
-
-
-
     if (gameState === "gameover"){
         ctx.fillStyle = "#07111b";
         ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -1817,97 +1807,191 @@ if (gameState === "story" || (gameState === "descent" && descentDialogueActive) 
     if (gameState === "lidbackground"){
         drawControls()
     }
+
+    if (pumpkinFeatureOverlay){
+        ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#0b1722";
+        ctx.beginPath();
+        ctx.roundRect(
+            canvas.width / 2 - 350,
+            canvas.height / 2 - 220,
+            700,
+            440,
+            18
+        );
+        ctx.fill();
+
+        ctx.strokeStyle = "#35e6a1";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#35e6a1";
+        ctx.font = "bold 24px Arial";
+        ctx.textAlign = "left";
+
+        ctx.fillText("DOZEGUARD",canvas.width / 2 - 310,canvas.height / 2 - 165)
+
+        ctx.fillStyle = "#82959f";
+        ctx.font = "12px Arial";
+        ctx.textAlign = "left";
+
+        ctx.fillText("LAPTOP POWER MANAGEMENT",canvas.width / 2 - 310,canvas.height / 2 - 145)
+        ctx.fillStyle = "#35e6a1";
+        ctx.font = "bold 32px Arial";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 34px Arial";
+        ctx.textAlign = "left";
+
+        ctx.fillText(
+            "Your tasks. Without interruptions",
+            canvas.width / 2 - 310,
+            canvas.height / 2 - 70
+        );
+        ctx.fillStyle = "#aab8c2";
+        ctx.font = "17px Arial";
+        ctx.textAlign = "left";
+
+        ctx.fillText("Keep your laptop awake while you step away", canvas.width / 2 - 310, canvas.height / 2 - 35
+        );
+
+        ctx.fillStyle = "#35e6a1";
+        ctx.font = "bold 18px Arial";
+        ctx.fillText("Keep Awake Mode",canvas.width / 2 - 310 ,canvas.height / 2 + 50);
+
+
+        ctx.fillStyle = "#aab8c2";
+        ctx.font = "15px Arial";
+
+        ctx.fillText("Prevent automatic sleep for a selected duration or until manually stopped.", canvas.width / 2 - 310, canvas.height / 2 + 75);
+
+
+        ctx.fillStyle = "#35e6a1";
+        ctx.font = "bold 18px Arial";
+        ctx.fillText("Background Operation", canvas.width / 2 - 310, canvas.height / 2 + 95);
+
+        ctx.fillStyle = "#aab8c2";
+        ctx.font = "15px Arial";
+        ctx.fillText("Keep downloads, coding agents, and long-running tasks running while you step away.", canvas.width / 2 - 310, canvas.height / 2 + 120);
+        
+        ctx.fillStyle = "#35e6a1";
+        ctx.beginPath();
+        ctx.roundRect(canvas.width / 2 - 310,canvas.height / 2 + 155,210,42,8)
+        ctx.fill();
+        ctx.fillStyle = "#07111b";
+        ctx.font = "bold 15px Arial";
+        ctx.textAlign = "center";
+        
+        ctx.fillText("Visit DozeGuard",canvas.width / 2 - 205,canvas.height / 2 + 181);
+
+        ctx.fillStyle = "#263744";
+        ctx.beginPath();
+        ctx.roundRect(canvas.width / 2 + 295,canvas.height / 2 - 195,35,35,8);
+        ctx.fill();
+
+        ctx.fillStyle = "white";
+        ctx.font = "bold 22px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText("x",canvas.width / 2 + 312,canvas.height / 2 - 170)
+
+        ctx.fillStyle = "#aab8c2";
+        ctx.font = "12px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("Click outside this panel to continue", canvas.width / 2, canvas.height / 2 + 205);
+    }
     
-    
-if (lidFeatureOverlay) {
-    ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (lidFeatureOverlay) {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = "#0b1722";
-    ctx.beginPath();
-    ctx.roundRect(
-        canvas.width / 2 - 350,
-        canvas.height / 2 - 220,
-        700,
-        440,
-        18
-    );
-    ctx.fill();
+        ctx.fillStyle = "#0b1722";
+        ctx.beginPath();
+        ctx.roundRect(
+            canvas.width / 2 - 350,
+            canvas.height / 2 - 220,
+            700,
+            440,
+            18
+        );
+        ctx.fill();
 
-    ctx.strokeStyle = "#35e6a1";
-    ctx.lineWidth = 2;
-    ctx.stroke();
+        ctx.strokeStyle = "#35e6a1";
+        ctx.lineWidth = 2;
+        ctx.stroke();
 
-    ctx.fillStyle = "#35e6a1";
-    ctx.font = "bold 24px Arial";
-    ctx.textAlign = "left";
+        ctx.fillStyle = "#35e6a1";
+        ctx.font = "bold 24px Arial";
+        ctx.textAlign = "left";
 
-    ctx.fillText("DOZEGUARD",canvas.width / 2 - 310,canvas.height / 2 - 165)
+        ctx.fillText("DOZEGUARD",canvas.width / 2 - 310,canvas.height / 2 - 165)
 
-    ctx.fillStyle = "#82959f";
-    ctx.font = "12px Arial";
-    ctx.textAlign = "left";
+        ctx.fillStyle = "#82959f";
+        ctx.font = "12px Arial";
+        ctx.textAlign = "left";
 
-    ctx.fillText("LAPTOP POWER MANAGEMENT",canvas.width / 2 - 310,canvas.height / 2 - 145)
-    ctx.fillStyle = "#35e6a1";
-    ctx.font = "bold 32px Arial";
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 34px Arial";
-    ctx.textAlign = "left";
+        ctx.fillText("LAPTOP POWER MANAGEMENT",canvas.width / 2 - 310,canvas.height / 2 - 145)
+        ctx.fillStyle = "#35e6a1";
+        ctx.font = "bold 32px Arial";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 34px Arial";
+        ctx.textAlign = "left";
 
-    ctx.fillText(
-        "Keep your laptop awake.",
-        canvas.width / 2 - 310,
-        canvas.height / 2 - 70
-    );
-    ctx.fillStyle = "#aab8c2";
-    ctx.font = "17px Arial";
-    ctx.textAlign = "left";
+        ctx.fillText(
+            "Keep your laptop awake.",
+            canvas.width / 2 - 310,
+            canvas.height / 2 - 70
+        );
+        ctx.fillStyle = "#aab8c2";
+        ctx.font = "17px Arial";
+        ctx.textAlign = "left";
 
-    ctx.fillText("Even when the lid is closed.", canvas.width / 2 - 310, canvas.height / 2 - 35
-    );
+        ctx.fillText("Even when the lid is closed.", canvas.width / 2 - 310, canvas.height / 2 - 35
+        );
 
-    ctx.fillStyle = "#35e6a1";
-    ctx.font = "bold 18px Arial";
-    ctx.fillText("Lid Mode",canvas.width / 2 - 310 ,canvas.height / 2 + 50);
-
-
-    ctx.fillStyle = "#aab8c2";
-    ctx.font = "15px Arial";
-
-    ctx.fillText("Keep working even when your laptop lid is closed.", canvas.width / 2 - 310, canvas.height / 2 + 75);
+        ctx.fillStyle = "#35e6a1";
+        ctx.font = "bold 18px Arial";
+        ctx.fillText("Lid Mode",canvas.width / 2 - 310 ,canvas.height / 2 + 50);
 
 
-    ctx.fillStyle = "#35e6a1";
-    ctx.font = "bold 18px Arial";
-    ctx.fillText("Battery Safety", canvas.width / 2 - 310, canvas.height / 2 + 95);
+        ctx.fillStyle = "#aab8c2";
+        ctx.font = "15px Arial";
 
-    ctx.fillStyle = "#aab8c2";
-    ctx.font = "15px Arial";
-    ctx.fillText("Set a minimum battery level for your sessions.", canvas.width / 2 - 310, canvas.height / 2 + 120);
-    
-    ctx.fillStyle = "#35e6a1";
-    ctx.beginPath();
-    ctx.roundRect(canvas.width / 2 - 310,canvas.height / 2 + 155,210,42,8)
-    ctx.fill();
-    ctx.fillStyle = "#07111b";
-    ctx.font = "bold 15px Arial";
-    ctx.textAlign = "center";
-    
-    ctx.fillText("Visit DozeGuard",canvas.width / 2 - 205,canvas.height / 2 + 181);
+        ctx.fillText("Keep working even when your laptop lid is closed.", canvas.width / 2 - 310, canvas.height / 2 + 75);
 
-    ctx.fillStyle = "#263744";
-    ctx.beginPath();
-    ctx.roundRect(canvas.width / 2 + 295,canvas.height / 2 - 195,35,35,8);
-    ctx.fill();
 
-    ctx.fillStyle = "white";
-    ctx.font = "bold 22px Arial";
-    ctx.textAlign = "center";
+        ctx.fillStyle = "#35e6a1";
+        ctx.font = "bold 18px Arial";
+        ctx.fillText("Battery Safety", canvas.width / 2 - 310, canvas.height / 2 + 95);
 
-    ctx.fillText("x",canvas.width / 2 + 312,canvas.height / 2 - 170)
-}
+        ctx.fillStyle = "#aab8c2";
+        ctx.font = "15px Arial";
+        ctx.fillText("Set a minimum battery level for your sessions.", canvas.width / 2 - 310, canvas.height / 2 + 120);
+        
+        ctx.fillStyle = "#35e6a1";
+        ctx.beginPath();
+        ctx.roundRect(canvas.width / 2 - 310,canvas.height / 2 + 155,210,42,8)
+        ctx.fill();
+        ctx.fillStyle = "#07111b";
+        ctx.font = "bold 15px Arial";
+        ctx.textAlign = "center";
+        
+        ctx.fillText("Visit DozeGuard",canvas.width / 2 - 205,canvas.height / 2 + 181);
+
+        ctx.fillStyle = "#263744";
+        ctx.beginPath();
+        ctx.roundRect(canvas.width / 2 + 295,canvas.height / 2 - 195,35,35,8);
+        ctx.fill();
+
+        ctx.fillStyle = "white";
+        ctx.font = "bold 22px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText("x",canvas.width / 2 + 312,canvas.height / 2 - 170)
+    }
 }
 
 
@@ -2101,6 +2185,7 @@ function checkhover(){
 }
 
 let lidDialogueActive = true;
+
 canvas.addEventListener("click", (e) => {
     const previousState = gameState;
 
@@ -2109,13 +2194,54 @@ canvas.addEventListener("click", (e) => {
     mousex = (e.clientX - rect.left) * (canvas.width / rect.width);
     mousey = (e.clientY - rect.top) * (canvas.height / rect.height);
 
+    if (previousState === "playing" && pumpkinFeatureOverlay) {
+
+        if (
+            mousex >= canvas.width / 2 - 310 &&
+            mousex <= canvas.width / 2 - 100 &&
+            mousey >= canvas.height / 2 + 155 &&
+            mousey <= canvas.height / 2 + 197
+        ) {
+            window.open("https://dozeguard.vercel.app/", "_blank");
+            return;
+        }
+
+        
+        const insideOverlay =
+            mousex >= canvas.width / 2 - 350 &&
+            mousex <= canvas.width / 2 + 350 &&
+            mousey >= canvas.height / 2 - 220 &&
+            mousey <= canvas.height / 2 + 220;
+
+        if (
+            !insideOverlay ||
+            (
+                mousex >= canvas.width / 2 + 295 &&
+                mousex <= canvas.width / 2 + 330 &&
+                mousey >= canvas.height / 2 - 195 &&
+                mousey <= canvas.height / 2 - 160
+            )
+        ) {
+            pumpkinFeatureOverlay = false;
+
+            gameState = "descent";
+            player.x = 80;
+            player.y = 120;
+
+            descentProgress = 0;
+            descentSegment = 1;
+            descentDialogueIndex = 0;
+            descentDialogueActive = false;
+
+            setTimeout(() => {
+                descentDialogueActive = true;
+            }, 800);
+        }
+
+        return;
+    }
+
     if (previousState === "lidbackground" && lidFeatureOverlay){
-        console.log({
-            clickX: mousex,
-            clickY: mousey,
-            canvasWidth: canvas.width,
-            canvasHeight: canvas.height
-        });
         if (
             mousex >= canvas.width / 2 - 310 &&
             mousex <= canvas.width / 2 - 100 &&
@@ -2411,7 +2537,7 @@ function gameLoop(timestamp) {
     const deltaTime = timestamp - gameLoop.lastTime;
     const deltaFrames = deltaTime / (1000 / 60);
     gameLoop.lastTime = timestamp;
-    if (gameState === "playing") {
+    if (gameState === "playing" && !pumpkinFeatureOverlay) {
         updatePlayerMovement(deltaFrames);
         update(deltaFrames,deltaTime)
     }
@@ -2525,8 +2651,6 @@ function gameLoop(timestamp) {
             }
         }
     }
-
-
 
 
 
