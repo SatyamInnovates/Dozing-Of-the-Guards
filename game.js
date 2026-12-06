@@ -29,6 +29,7 @@ let dialogueIndex = 0;
 let landingY ;
 let groundY ;
 const attackDamage = 100;
+const attackRange = 900;
 let walkFrame = 0;
 let walkFrameTimer = 0;
 const walkFrameDuration = 80;
@@ -130,6 +131,9 @@ let transitionTimer = 0;
 const  transitionDuration =  150;
 
 let isAttacking = false;
+let laserActive = false;
+let laserDuration = 150;
+let laserTimer = 0;
 let attackFrame = 0;
 let attackFrameTimer = 0;
 const attackFrameDuration = 100;
@@ -253,7 +257,6 @@ let pumpkinFalling = false;
 
 
 
-
 let victoryWebsiteX;
 let victoryWebsiteY;
 
@@ -272,8 +275,6 @@ const platforms = [
 let descentProgress = 0;
 let descentSpeed = 2;
 let descentSegment = 1;
-
-
 
 const particles = [];
 const totalparticles = 120;
@@ -327,6 +328,7 @@ const boss = {
     isMoving: false,
     facing: "right"
 }
+
 
 
 const lidBoss = {
@@ -391,6 +393,8 @@ window.addEventListener("keydown", (e) => {
 
     if (e.key.toLowerCase() === "j" && !e.repeat && (gameState === "playing" || gameState === "lidbackground") && !isAttacking){
         isAttacking = true;
+        laserActive = true;
+        laserTimer = 0;
         attackFrame = 0;
         attackFrameTimer = 0;
         hasHitBoss = false;
@@ -1249,6 +1253,11 @@ function drawLidBossHealthBar() {
 function animateAttack(deltaTime){
     if (!isAttacking) return;
 
+    if (laserActive) {
+        laserTimer += deltaTime;
+        if (laserTimer >= laserDuration) laserActive = false;
+    }
+
     attackFrameTimer += deltaTime;
     if(attackFrameTimer >= attackFrameDuration){
         attackFrameTimer -= attackFrameDuration;
@@ -1370,58 +1379,105 @@ function moveLidBoss(deltaFrames,deltaTime) {
 }
 
 
-function checkLaserHit(){
+function checkLaserHit() {
     if (!isAttacking || hasHitBoss) return;
 
-    const attackRange = 900;
+    const targetBoss = gameState === "playing" ? boss : lidBoss;
     const playerCenter = player.x + player.size / 2;
-
-    const bossCenter = boss.x + boss.size / 2;
-    
-    const distance = bossCenter - playerCenter;
-    const bossInFront = facing === "right" ? distance > 0 : distance < 0;
-
-    if (bossInFront && Math.abs(distance) <= attackRange){
-        boss.health -= attackDamage;
-        hasHitBoss = true;
-        createBossDamageParticles();
-
-        if (boss.health <= 0){
-            boss.health = 0
-            gameState = "descent";  
-            player.x = 80;
-            player.y=120;
-            descentProgress=0;
-            descentSegment=1
-            descentDialogueActive = false;
-            setTimeout(() => {
-                descentDialogueActive = true;
-            },800);
-            WinMusic.currentTime = 0;
-            WinMusic.play();
-        }
-    }
-}
-
-function checkLidBossLaserHit() {
-    if (!isAttacking || hasHitBoss) return;
-
-    const attackRange = 900;
-    const playerCenter = player.x + player.size / 2;
-    const bossCenter = lidBoss.x + lidBoss.size / 2;
-
+    const bossCenter = targetBoss.x + targetBoss.size / 2;
     const distance = bossCenter - playerCenter;
     const bossInFront = facing === "right" ? distance > 0 : distance < 0;
 
     if (bossInFront && Math.abs(distance) <= attackRange) {
-        lidBoss.health -= attackDamage;
-        lidBoss.health = Math.max(0, lidBoss.health);
+        targetBoss.health -= attackDamage;
+        targetBoss.health = Math.max(0, targetBoss.health);
 
         hasHitBoss = true;
-        createLidBossDamageParticles();
-        
+
+        if (gameState === "playing") {
+            createBossDamageParticles();
+
+            if (boss.health <= 0) {
+                gameState = "descent";
+                player.x = 80;
+                player.y = 120;
+                descentProgress = 0;
+                descentSegment = 1;
+                descentDialogueActive = false;
+
+                setTimeout(() => {
+                    descentDialogueActive = true;
+                }, 800);
+
+                WinMusic.currentTime = 0;
+                WinMusic.play();
+            }
+        } else {
+            createLidBossDamageParticles();
+        }
     }
 }
+
+function drawLaser() {
+    if (!laserActive) return;
+
+    const laserY = player.y + player.size * 0.45;
+
+    const startX = facing === "right"
+        ? player.x + player.size * 0.9
+        : player.x + player.size * 0.1;
+
+    let endX = facing === "right"
+        ? startX + attackRange
+        : startX - attackRange;
+
+    if (gameState === "playing" || gameState === "lidbackground") {
+        const targetBoss = gameState === "playing" ? boss : lidBoss;
+        const bossCenter = targetBoss.x + targetBoss.size / 2;
+        const distance = bossCenter - (player.x + player.size / 2);
+        const bossInFront = facing === "right" ? distance > 0 : distance < 0;
+
+        if (bossInFront && Math.abs(distance) <= attackRange) {
+            endX = facing === "right" ? targetBoss.x : targetBoss.x + targetBoss.size;
+        }
+    }
+
+    ctx.save();
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(startX, laserY);
+    ctx.lineTo(endX, laserY);
+    ctx.strokeStyle = "rgba(0, 210, 255, 0.35)";
+    ctx.lineWidth = 16;
+    ctx.shadowColor = "#00d2ff";
+    ctx.shadowBlur = 22;
+    ctx.stroke();
+
+    ctx.shadowBlur = 0;
+    ctx.beginPath();
+    ctx.moveTo(startX, laserY);
+    ctx.lineTo(endX, laserY);
+    ctx.strokeStyle = "#16cfff";
+    ctx.lineWidth = 7;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(startX, laserY);
+    ctx.lineTo(endX, laserY);
+    ctx.strokeStyle = "#eaffff";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(startX, laserY, 8, 0, Math.PI * 2);
+    ctx.fillStyle = "#eaffff";
+    ctx.shadowColor = "#00d2ff";
+    ctx.shadowBlur = 18;
+    ctx.fill();
+    ctx.restore();
+}
+
 
 
 function createBossDamageParticles() {
@@ -1633,10 +1689,10 @@ function draw() {
         }
 
         ctx.restore();
-
     }
     
 
+    drawLaser()
     
 
     if (gameState === "playing") {
@@ -2420,7 +2476,7 @@ function gameLoop(timestamp) {
     }
 
     if (gameState === "lidbackground"){
-        checkLidBossLaserHit();
+        checkLaserHit();
     }
 
     if (gameState === "lidbackground" && !lidDialogueActive && !lidBossDying && !lidBossDead){
