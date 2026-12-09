@@ -119,7 +119,7 @@ background.src = "assets/DozeGuard-background.png";
 playerSprite.src = "assets/mech-bot/mech-bot-idle.png";
 walkingSprite.src = "assets/mech-bot/mech-bot-march.png";
 attackSprite.src = "assets/mech-bot/mech-bot-laser.png"
-descent_background.src = "assets/maps/aa.png"
+descent_background.src = "assets/maps/Scree.png"
 lidbackground.src = "assets/maps/closed-lid.png"
 segment2_background.src = "assets/maps/blur.png"
 
