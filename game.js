@@ -329,8 +329,8 @@ const boss = {
     y:groundY,
     size:360,
     speed:4,
-    health:20,
-    maxHealth: 20,
+    health:2000,
+    maxHealth: 2000,
     isMoving: false,
     facing: "right"
 }
@@ -343,8 +343,8 @@ const lidBoss = {
     size: 360,
     facing: "left",
     fighting: false,
-    health:50,
-    maxHealth:50
+    health:5000,
+    maxHealth:5000
 };
 
 let lidBossFrame = 0;
