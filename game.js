@@ -2,7 +2,7 @@ const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 const playerSprite = new Image();
 const walkingSprite = new Image();
-const teleportSprite = new Image();
+
 const attackSprite = new Image();
 const lidbackground = new Image();
 const descent_background = new Image();
@@ -55,9 +55,9 @@ const Lid_Dialogues = [
 
 const Lid_SpecialDialogues = [
     "DozeGuard: Whoa! This boss is too hard!",
-    "LID ARENA: Hmm... you aren't that weak.",
-    "LID ARENA: No... you defeated me!",
-    "LID ARENA: I can no longer stop you.",
+    "LID BOSS: Hmm... you aren't that weak.",
+    "LID BOSS: No... you defeated me!",
+    "LID BOSS: I can no longer stop you.",
 ]
 
 let activeLidDialogues = Lid_Dialogues;
@@ -118,7 +118,6 @@ lidBossFightImages[3].src = "assets/enemy/LidClosed/flight4.png";
 background.src = "assets/DozeGuard-background.png";
 playerSprite.src = "assets/mech-bot/mech-bot-idle.png";
 walkingSprite.src = "assets/mech-bot/mech-bot-march.png";
-teleportSprite.src = "assets/mech-bot/dozeguard-teleport-sheet.png"
 attackSprite.src = "assets/mech-bot/mech-bot-laser.png"
 descent_background.src = "assets/maps/aa.png"
 lidbackground.src = "assets/maps/closed-lid.png"
@@ -173,8 +172,8 @@ punchMusic.volume = 0.3
 lightningMusic.volume = 0.3
 
 lidbackgroundMusic.loop = true;
-lidbackground.volume = 0.3;
-
+lidbackgroundMusic.volume = 0.3;
+let hasHitBoss; 
 
 let maxhealth = 500;
 let health = maxhealth;
@@ -317,7 +316,6 @@ let shieldCooldownRemaining = 0;
 
 const bossHitParticles = [];
 
-
 const player = {
     x: 120,
     y: -280,
@@ -331,8 +329,8 @@ const boss = {
     y:groundY,
     size:360,
     speed:4,
-    health:2000,
-    maxHealth: 2000,
+    health:20,
+    maxHealth: 20,
     isMoving: false,
     facing: "right"
 }
@@ -345,8 +343,8 @@ const lidBoss = {
     size: 360,
     facing: "left",
     fighting: false,
-    health:5000,
-    maxHealth:5000
+    health:50,
+    maxHealth:50
 };
 
 let lidBossFrame = 0;
@@ -393,6 +391,7 @@ function closeLidOverlay(){
 
 
 const keys = {};
+
 window.addEventListener("keydown", (e) => {
     keys[e.key.toLowerCase()] = true;
     if (e.code === "Space" && !e.repeat && jumpRemaining > 0) {
@@ -463,23 +462,7 @@ resizeCanvas();
 
 
 
-function teleport(){
-    let selectedPlatform = null;
-    for(let i=0;platforms.length > i;i++){
-        if(platforms[i].y < player.y && (selectedPlatform === null || platforms[i].y > selectedPlatform.y)){
-            selectedPlatform = platforms[i];
-        }
-    }
 
-    if (selectedPlatform !== null && !teleporting){
-        teleportTarget = selectedPlatform;
-        TeleportMusic.currentTime = 0.4;
-        TeleportMusic.play()
-        teleporting = true;
-        teleportFrame = 0;
-        teleportFrameTimer = 0;
-    }
-}
 
 function moveBoss(deltaFrames) {
 
@@ -550,7 +533,6 @@ function moveBoss(deltaFrames) {
 
 
 function updatePlayerMovement(deltaFrames){
-    if (teleporting) return;
 
     isWalking = false;
 
@@ -601,7 +583,7 @@ function updatePlayerMovement(deltaFrames){
 
 
 function update(deltaFrames,deltaTime) {
-    if (teleporting) return;
+
     if(pumpkinDamageCooldown > 0){
         pumpkinDamageCooldown -= deltaTime;
     }   
@@ -1039,6 +1021,23 @@ function drawBossWarning(){
     }
 }
 
+function teleport(){
+    let selectedPlatform = null;
+    for(let i=0;platforms.length > i;i++){
+        if(platforms[i].y < player.y && (selectedPlatform === null || platforms[i].y > selectedPlatform.y)){
+            selectedPlatform = platforms[i];
+        }
+    }
+
+    if (selectedPlatform !== null){
+        player.y = selectedPlatform.y - player.size;
+        jumpRemaining = maxJumps;
+        jumpVelocity = 0;
+        isJumping = false;
+        TeleportMusic.currentTime = 0.4;
+        TeleportMusic.play();
+    }
+}
 
 function drawBoss() {
     const image = pumpkinSliding ? pumpkinAttack : pumpkinImages[pumpkinFrame];
@@ -1126,151 +1125,23 @@ function drawLightning(){
 
 
 
-function drawHealthBar() {
-    const barWidth = 240;
-    const barHeight = 65;
-    const x = 30;
-    const y = 30;
 
-    ctx.fillStyle = "#07111b";
-    ctx.fillRect(x, y, barWidth, barHeight);
-    ctx.strokeStyle = "#0d415f";
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(x, y, barWidth, barHeight);
 
-    ctx.fillStyle = "#a5b6c3";
-    ctx.textAlign = "left";
-    ctx.font = "12px monospace";
-    ctx.fillText("ROBOT INTEGRITY", x + 12, y + 18);
-
-    const barX = x + 12;
-    const barY = y + 27;
-    const w = 216;
+function drawBar(x,y,w,label,value,max,color){
     const h = 12;
-    const segments = 10;
-    const gap = 3;
+    const ratio = Math.max(0,value / max);
 
-    const segmentWidth = (w - gap * (segments - 1)) / segments;
-
-    for (let i = 0; i < segments; i++) {
-        const segmentX = barX + i * (segmentWidth + gap);
-
-        ctx.fillStyle = "#152630";
-        ctx.fillRect(segmentX, barY, segmentWidth, h);
-
-        if (i < (health / maxhealth) * segments) {
-            ctx.fillStyle = "#35e6a1";
-            ctx.fillRect(segmentX, barY, segmentWidth, h);
-        }
-    }
-
-   
-    ctx.fillStyle = "#35e6a1";
-    ctx.font = "bold 14px monospace";
-    ctx.fillText(`${health}%`, x + 12, y + 55);
+    ctx.fillStyle = "black";
+    ctx.fillRect(x,y,w,h);
+    ctx.fillStyle = color;
+    ctx.fillRect(x,y,w * ratio,h);
+    ctx.fillStyle = "white";
+    ctx.font = "14px monospace";
+    ctx.textAlign = "left";
+    ctx.fillText(label,x,y - 6)
+    
 
 }
-
-
-
-function drawBossHealthBar() {
-    const barWidth = 500;
-    const barHeight = 65;
-    const x = (canvas.width - barWidth) / 2;
-    const y = 30;
-
-
-    ctx.fillStyle = "#07111b";
-    ctx.fillRect(x, y, barWidth, barHeight);
-    ctx.strokeStyle = "#5f1520";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(x, y, barWidth, barHeight);
-    ctx.fillStyle = "#ff4d5a";
-    ctx.textAlign = "left";
-    ctx.font = "bold 14px monospace";
-    ctx.fillText("POWERSAVER CORE", x + 12, y + 18);
-
-
-    const barX = x + 12;
-    const barY = y + 27;
-    const w = barWidth - 24;
-    const h = 12;
-    const segments = 20;
-    const gap = 3;
-
-    const segmentWidth = (w - gap * (segments - 1)) / segments;
-
-    for (let i = 0; i < segments; i++) {
-        const segmentX = barX + i * (segmentWidth + gap);
-
-       
-        ctx.fillStyle = "#30151a";
-        ctx.fillRect(segmentX, barY, segmentWidth, h);
-        if (i < (boss.health / boss.maxHealth) * segments) {
-            ctx.fillStyle = "#ff3548";
-            ctx.fillRect(segmentX, barY, segmentWidth, h);
-        }
-    }
-
-    const healthPercentage = Math.ceil(
-        (boss.health / boss.maxHealth) * 100
-    );
-
-    ctx.fillStyle = "#ff4d5a";
-    ctx.textAlign = "left";
-    ctx.font = "bold 14px monospace";
-    ctx.fillText(`${healthPercentage}%`, x + 12, y + 55);
-}
-
-
-function drawLidBossHealthBar() {
-    const barWidth = 500;
-    const barHeight = 65;
-    const x = (canvas.width - barWidth) / 2;
-    const y = 30;
-
-
-    ctx.fillStyle = "#07111b";
-    ctx.fillRect(x, y, barWidth, barHeight);
-    ctx.strokeStyle = "#5f1520";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(x, y, barWidth, barHeight);
-    ctx.fillStyle = "#ff4d5a";
-    ctx.font = "bold 14px monospace";
-    ctx.fillText("LID ARENA CORE", x + 12, y + 18);
-
-
-    const barX = x + 12;
-    const barY = y + 27;
-    const w = barWidth - 24;
-    const h = 12;
-    const segments = 20;
-    const gap = 3;
-
-    const segmentWidth = (w - gap * (segments - 1)) / segments;
-
-    for (let i = 0; i < segments; i++) {
-        const segmentX = barX + i * (segmentWidth + gap);
-
-       
-        ctx.fillStyle = "#30151a";
-        ctx.fillRect(segmentX, barY, segmentWidth, h);
-        if (i < (lidBoss.health / lidBoss.maxHealth) * segments) {
-            ctx.fillStyle = "#ff3548";
-            ctx.fillRect(segmentX, barY, segmentWidth, h);
-        }
-    }
-
-    const healthPercentage = Math.ceil(
-        (lidBoss.health / lidBoss.maxHealth) * 100
-    );
-
-    ctx.fillStyle = "#ff4d5a";
-    ctx.font = "bold 14px monospace";
-    ctx.fillText(`${healthPercentage}%`, x + 12, y + 55);
-}
-
-
 
 function animateAttack(deltaTime){
     if (!isAttacking) return;
@@ -1612,6 +1483,27 @@ function drawLidBackground(){
     }
 }
 
+const pumpkinOverlay = {
+    headline: "Your tasks. Without interruptions",
+    sub: "Keep your laptop awake while you step away",
+    features: [
+        ["Keep Awake Mode", "Prevent automatic sleep for a selected duration or until manually stopped."],
+        ["Background Operation", "Keep downloads, coding agents, and long-running tasks running while you step away."]
+    ],
+    hint: true
+};
+
+const lidOverlay = {
+    headline: "Keep your laptop awake.",
+    sub: "Even when the lid is closed.",
+    features: [
+        ["Lid Mode", "Keep working even when your laptop lid is closed."],
+        ["Battery Safety", "Set a minimum battery level for your sessions."]
+    ],
+    hint: false
+};
+
+
 
 
 
@@ -1633,35 +1525,9 @@ function draw() {
     }else{
         drawDescent();
     }
-    if (teleporting) {
-        const frameX = (teleportFrame % 10) * 256;
-        const frameY = Math.floor(teleportFrame / 10) * 256;
+    
 
-        ctx.save();
-
-        if (facing === "left") {
-            ctx.translate(player.x + player.size, 0);
-            ctx.scale(-1, 1);
-
-            ctx.drawImage(
-                teleportSprite,
-                frameX, frameY, 256, 256,
-                0, player.y, player.size, player.size
-            );
-        } else {
-            ctx.drawImage(
-                teleportSprite,
-                frameX, frameY, 256, 256,
-                player.x, player.y, player.size, player.size
-            );
-        }
-        
-        ctx.restore();
-
-
-    }
-
-    else if (playerSprite.complete && playerSprite.naturalWidth > 0) {
+    if (playerSprite.complete && playerSprite.naturalWidth > 0) {
         let activeSprite;
         let activeFrame;
         let frameX;
@@ -1711,18 +1577,18 @@ function draw() {
     
 
     if (gameState === "playing") {
-        drawHealthBar();
+        drawBar(30, 30, 240, "DOZEGUARD", health, maxhealth, "#35e6a1");
         drawBoss();
         drawBossDamageParticles();
         drawBossWarning();
-        drawBossHealthBar();
+        drawBar((canvas.width - 500) / 2, 30, 500, "POWERSAVER", boss.health, boss.maxHealth, "greenyellow");
     }
     if (showingLidScreen) {
-        drawHealthBar();
+        drawBar(30, 30, 240, "DOZEGUARD", health, maxhealth, "#35e6a1");
 
         if (!lidBossDead) {
             drawBossDamageParticles();
-            drawLidBossHealthBar();
+            drawBar((canvas.width - 500) / 2, 30, 500, "LID BOSS", lidBoss.health, lidBoss.maxHealth, "#ff3548");
             drawLidBoss();
         }
 
@@ -1830,193 +1696,81 @@ if (gameState === "story" || (gameState === "descent" && descentDialogueActive) 
         drawControls()
     }
 
-    if (pumpkinFeatureOverlay){
-        ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = "#0b1722";
-        ctx.beginPath();
-        ctx.roundRect(
-            canvas.width / 2 - 350,
-            canvas.height / 2 - 220,
-            700,
-            440,
-            18
-        );
-        ctx.fill();
-
-        ctx.strokeStyle = "#35e6a1";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.fillStyle = "#35e6a1";
-        ctx.font = "bold 24px Arial";
-        ctx.textAlign = "left";
-
-        ctx.fillText("DOZEGUARD",canvas.width / 2 - 310,canvas.height / 2 - 165)
-
-        ctx.fillStyle = "#82959f";
-        ctx.font = "12px Arial";
-        ctx.textAlign = "left";
-
-        ctx.fillText("LAPTOP POWER MANAGEMENT",canvas.width / 2 - 310,canvas.height / 2 - 145)
-        ctx.fillStyle = "#35e6a1";
-        ctx.font = "bold 32px Arial";
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 34px Arial";
-        ctx.textAlign = "left";
-
-        ctx.fillText(
-            "Your tasks. Without interruptions",
-            canvas.width / 2 - 310,
-            canvas.height / 2 - 70
-        );
-        ctx.fillStyle = "#aab8c2";
-        ctx.font = "17px Arial";
-        ctx.textAlign = "left";
-
-        ctx.fillText("Keep your laptop awake while you step away", canvas.width / 2 - 310, canvas.height / 2 - 35
-        );
-
-        ctx.fillStyle = "#35e6a1";
-        ctx.font = "bold 18px Arial";
-        ctx.fillText("Keep Awake Mode",canvas.width / 2 - 310 ,canvas.height / 2 + 50);
-
-
-        ctx.fillStyle = "#aab8c2";
-        ctx.font = "15px Arial";
-
-        ctx.fillText("Prevent automatic sleep for a selected duration or until manually stopped.", canvas.width / 2 - 310, canvas.height / 2 + 75);
-
-
-        ctx.fillStyle = "#35e6a1";
-        ctx.font = "bold 18px Arial";
-        ctx.fillText("Background Operation", canvas.width / 2 - 310, canvas.height / 2 + 95);
-
-        ctx.fillStyle = "#aab8c2";
-        ctx.font = "15px Arial";
-        ctx.fillText("Keep downloads, coding agents, and long-running tasks running while you step away.", canvas.width / 2 - 310, canvas.height / 2 + 120);
-        
-        ctx.fillStyle = "#35e6a1";
-        ctx.beginPath();
-        ctx.roundRect(canvas.width / 2 - 310,canvas.height / 2 + 155,210,42,8)
-        ctx.fill();
-        ctx.fillStyle = "#07111b";
-        ctx.font = "bold 15px Arial";
-        ctx.textAlign = "center";
-        
-        ctx.fillText("Visit DozeGuard",canvas.width / 2 - 205,canvas.height / 2 + 181);
-
-        ctx.fillStyle = "#263744";
-        ctx.beginPath();
-        ctx.roundRect(canvas.width / 2 + 295,canvas.height / 2 - 195,35,35,8);
-        ctx.fill();
-
-        ctx.fillStyle = "white";
-        ctx.font = "bold 22px Arial";
-        ctx.textAlign = "center";
-
-        ctx.fillText("x",canvas.width / 2 + 312,canvas.height / 2 - 170)
-
-        ctx.fillStyle = "#aab8c2";
-        ctx.font = "12px Arial";
-        ctx.textAlign = "center";
-        ctx.fillText("Click outside this panel to continue", canvas.width / 2, canvas.height / 2 + 205);
-    }
+    if (pumpkinFeatureOverlay) drawOverlay(pumpkinOverlay)
     
-    if (lidFeatureOverlay) {
-        ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = "#0b1722";
-        ctx.beginPath();
-        ctx.roundRect(
-            canvas.width / 2 - 350,
-            canvas.height / 2 - 220,
-            700,
-            440,
-            18
-        );
-        ctx.fill();
-
-        ctx.strokeStyle = "#35e6a1";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.fillStyle = "#35e6a1";
-        ctx.font = "bold 24px Arial";
-        ctx.textAlign = "left";
-
-        ctx.fillText("DOZEGUARD",canvas.width / 2 - 310,canvas.height / 2 - 165)
-
-        ctx.fillStyle = "#82959f";
-        ctx.font = "12px Arial";
-        ctx.textAlign = "left";
-
-        ctx.fillText("LAPTOP POWER MANAGEMENT",canvas.width / 2 - 310,canvas.height / 2 - 145)
-        ctx.fillStyle = "#35e6a1";
-        ctx.font = "bold 32px Arial";
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 34px Arial";
-        ctx.textAlign = "left";
-
-        ctx.fillText(
-            "Keep your laptop awake.",
-            canvas.width / 2 - 310,
-            canvas.height / 2 - 70
-        );
-        ctx.fillStyle = "#aab8c2";
-        ctx.font = "17px Arial";
-        ctx.textAlign = "left";
-
-        ctx.fillText("Even when the lid is closed.", canvas.width / 2 - 310, canvas.height / 2 - 35
-        );
-
-        ctx.fillStyle = "#35e6a1";
-        ctx.font = "bold 18px Arial";
-        ctx.fillText("Lid Mode",canvas.width / 2 - 310 ,canvas.height / 2 + 50);
-
-
-        ctx.fillStyle = "#aab8c2";
-        ctx.font = "15px Arial";
-
-        ctx.fillText("Keep working even when your laptop lid is closed.", canvas.width / 2 - 310, canvas.height / 2 + 75);
-
-
-        ctx.fillStyle = "#35e6a1";
-        ctx.font = "bold 18px Arial";
-        ctx.fillText("Battery Safety", canvas.width / 2 - 310, canvas.height / 2 + 95);
-
-        ctx.fillStyle = "#aab8c2";
-        ctx.font = "15px Arial";
-        ctx.fillText("Set a minimum battery level for your sessions.", canvas.width / 2 - 310, canvas.height / 2 + 120);
-        
-        ctx.fillStyle = "#35e6a1";
-        ctx.beginPath();
-        ctx.roundRect(canvas.width / 2 - 310,canvas.height / 2 + 155,210,42,8)
-        ctx.fill();
-        ctx.fillStyle = "#07111b";
-        ctx.font = "bold 15px Arial";
-        ctx.textAlign = "center";
-        
-        ctx.fillText("Visit DozeGuard",canvas.width / 2 - 205,canvas.height / 2 + 181);
-
-        ctx.fillStyle = "#263744";
-        ctx.beginPath();
-        ctx.roundRect(canvas.width / 2 + 295,canvas.height / 2 - 195,35,35,8);
-        ctx.fill();
-
-        ctx.fillStyle = "white";
-        ctx.font = "bold 22px Arial";
-        ctx.textAlign = "center";
-
-        ctx.fillText("x",canvas.width / 2 + 312,canvas.height / 2 - 170)
-    }
+    if (lidFeatureOverlay) drawOverlay(lidOverlay)
 }
 
 
+
+function drawOverlay(o) {
+    const left = canvas.width / 2 - 310;
+    const mid = canvas.height / 2;
+
+    ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#0b1722";
+    ctx.beginPath();
+    ctx.roundRect(canvas.width / 2 - 350, mid - 220, 700, 440, 18);
+    ctx.fill();
+    ctx.strokeStyle = "#35e6a1";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#35e6a1";
+    ctx.font = "bold 24px Arial";
+    ctx.fillText("DOZEGUARD", left, mid - 165);
+
+    ctx.fillStyle = "#82959f";
+    ctx.font = "12px Arial";
+    ctx.fillText("LAPTOP POWER MANAGEMENT", left, mid - 145);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 34px Arial";
+    ctx.fillText(o.headline, left, mid - 70);
+
+    ctx.fillStyle = "#aab8c2";
+    ctx.font = "17px Arial";
+    ctx.fillText(o.sub, left, mid - 35);
+
+    for (let i = 0; i < o.features.length; i++) {
+        const [title, text] = o.features[i];
+        const y = mid + 50 + i * 45;
+
+        ctx.fillStyle = "#35e6a1";
+        ctx.font = "bold 18px Arial";
+        ctx.fillText(title, left, y);
+
+        ctx.fillStyle = "#aab8c2";
+        ctx.font = "15px Arial";
+        ctx.fillText(text, left, y + 25);
+    }
+
+    ctx.fillStyle = "#35e6a1";
+    ctx.beginPath();
+    ctx.roundRect(left, mid + 155, 210, 42, 8);
+    ctx.fill();
+    ctx.fillStyle = "#07111b";
+    ctx.font = "bold 15px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("Visit DozeGuard", left + 105, mid + 181);
+
+    ctx.fillStyle = "#263744";
+    ctx.beginPath();
+    ctx.roundRect(canvas.width / 2 + 295, mid - 195, 35, 35, 8);
+    ctx.fill();
+    ctx.fillStyle = "white";
+    ctx.font = "bold 22px Arial";
+    ctx.fillText("x", canvas.width / 2 + 312, mid - 170);
+
+    if (o.hint) {
+        ctx.fillStyle = "#aab8c2";
+        ctx.font = "12px Arial";
+        ctx.fillText("Click outside this panel to continue", canvas.width / 2, mid + 205);
+    }
+}
 
 
 function animateIdle(deltaTime) {
@@ -2043,31 +1797,6 @@ function animateWalk(deltatime){
 }
 
 
-
-function animateTeleport(deltaTime){
-    if (!teleporting) return;
-
-    teleportFrameTimer += deltaTime;
-    if(teleportFrameTimer >= teleportFrameDuration){
-        teleportFrameTimer -=  teleportFrameDuration;
-        teleportFrame++;
-
-        if (teleportFrame === 10){
-            if (teleportTarget){
-                player.y = teleportTarget.y - player.size;
-                jumpRemaining =maxJumps;
-                jumpVelocity = 0;
-                isJumping = false
-            }
-        }
-        if (teleportFrame >= 20){
-                teleporting =false;
-                teleportFrame = 0;
-                teleportFrameTimer = 0;
-                teleportTarget = null
-            }
-    }
-}
 
 
 function drawMenu() {
@@ -2605,7 +2334,6 @@ function gameLoop(timestamp) {
     }
 
     if (gameState !== "paused"){
-        animateTeleport(deltaTime);
         if(isAttacking){
             animateAttack(deltaTime);
 
