@@ -17,7 +17,7 @@ The Story
 
 Your system is under attack.
 
-The PowerSaver is trying to shut everything down, interrupt your work, and force the system into sleep mode. Your mission is simple: protect the system, fight back, and keep everything running.
+The PowerSaver and Lid Boss are  trying to shut everything down, interrupt your work, and force the system into sleep mode. Your mission is simple: protect the system, fight back, and keep everything running.
 
 The game's story is basically a playful representation of the problem DozeGuard was built to solve.(V1)
 
@@ -38,6 +38,12 @@ W - To teleport at a height to dodge from enemy attack.
 J - to fire the gun
 
 ESC - TO pause the game.
+
+Lid Boss fight additional controls:
+
+K - Thunder Strike
+
+E - Shield
 
 
 
