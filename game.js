@@ -1809,7 +1809,7 @@ function drawMenu() {
     ctx.textAlign = "center";
     ctx.font = "bold 14px monospace";
     ctx.fillStyle = "#35e6a1";
-    ctx.fillText("● SYSTEM PROTECTION ONLINE", menux, menuy - 65);
+    ctx.fillText("SYSTEM PROTECTION ONLINE", menux, menuy - 65);
 
     ctx.font = "bold 64px Arial";
     ctx.fillStyle = "#00aaff";
@@ -1820,7 +1820,7 @@ function drawMenu() {
     ctx.shadowBlur = 0;
     ctx.font = "16px Arial";
     ctx.fillStyle = "#cbd5e1";
-    ctx.fillText("Protect the system. Keep the mission alive.", menux, menuy + 40);
+    ctx.fillText("Protect the system. Keep the task running", menux, menuy + 40);
 
     buttonx = menux - buttonWidth / 2;
     buttony = menuy + 75;
@@ -1857,7 +1857,7 @@ function drawMenu() {
     ctx.fillStyle = "#94a3b8";
 
     ctx.fillText(
-        "An interactive promotional experience by DozeGuard",
+        "A DozeGuard Game reprenting DozeGuard core features",
         menux,
         buttony + 95
     );
