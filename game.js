@@ -1,9 +1,11 @@
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
-const playerSprite = new Image();
-const walkingSprite = new Image();
-
-const attackSprite = new Image();
+const playerSprite = [new Image(), new Image(), new Image(), new Image()];
+const walkingSprite = [new Image(), new Image(), new Image(), new Image()];
+const attackSprite = [new Image(), new Image(), new Image(), new Image()];
+const playerSpriteBounds = [[84, 90, 120, 165], [86, 88, 128, 165], [90, 110, 120, 178], [80, 26, 129, 253]];
+const walkingSpriteBounds = [[17, 22, 120, 165], [24, 29, 141, 164], [45, 26, 120, 169], [21, 4, 139, 187]];
+const attackSpriteBounds = [[20, 27, 190, 161], [13, 22, 141, 164], [41, 66, 175, 120], [17, 24, 179, 165]];
 const lidbackground = new Image();
 const descent_background = new Image();
 const segment2_background = new Image();
@@ -116,9 +118,18 @@ lidBossFightImages[3].src = "assets/enemy/LidClosed/flight4.png";
 
 
 background.src = "assets/DozeGuard-background.png";
-playerSprite.src = "assets/mech-bot/mech-bot-idle.png";
-walkingSprite.src = "assets/mech-bot/mech-bot-march.png";
-attackSprite.src = "assets/mech-bot/mech-bot-laser.png"
+playerSprite[0].src = "assets/mech-bot/mech bot/mech-bot1.png";
+playerSprite[1].src = "assets/mech-bot/mech bot/mech-bot2.png";
+playerSprite[2].src = "assets/mech-bot/mech bot/mech-bot3.png";
+playerSprite[3].src = "assets/mech-bot/mech bot/mech-bot4.png";
+walkingSprite[0].src = "assets/mech-bot/mech bot/mech-walk1.png";
+walkingSprite[1].src = "assets/mech-bot/mech bot/mech-walk2.png";
+walkingSprite[2].src = "assets/mech-bot/mech bot/mech-walk3.png";
+walkingSprite[3].src = "assets/mech-bot/mech bot/mech-walk4.png";
+attackSprite[0].src = "assets/mech-bot/mech bot/mech-laser1.png";
+attackSprite[1].src = "assets/mech-bot/mech bot/mech-laser2.png";
+attackSprite[2].src = "assets/mech-bot/mech bot/mech-laser3.png";
+attackSprite[3].src = "assets/mech-bot/mech bot/mech-laser4.png";
 descent_background.src = "assets/maps/Scree.png"
 lidbackground.src = "assets/maps/closed-lid.png"
 segment2_background.src = "assets/maps/blur.png"
@@ -143,7 +154,7 @@ let laserTimer = 0;
 let attackFrame = 0;
 let attackFrameTimer = 0;
 const attackFrameDuration = 100;
-const totalAttackFrames = 10;
+const totalAttackFrames = 4;
 
 
 
@@ -215,11 +226,11 @@ function resizeCanvas() {
 
     jumpStrength = normalJumpStrength * gameScale;
     gravity = normalGravity * gameScale;
-    landingY = canvas.height - 280 - 10;
     groundY = canvas.height - player.size - 10;
+    landingY = groundY - 30;
     boss.y = canvas.height - boss.size - 10;
     lidBoss.x = canvas.width - lidBoss.size - 10;
-    lidBoss.y = groundY - 80
+    lidBoss.y = groundY + 50
 }
 
 
@@ -318,8 +329,8 @@ const bossHitParticles = [];
 
 const player = {
     x: 120,
-    y: -280,
-    size: 280,
+    y: -390,
+    size: 380,
     speed: 10
 };
 
@@ -486,7 +497,7 @@ function moveBoss(deltaFrames) {
     boss.x += Math.sign(distance) * movement;
         boss.y -= pumpkinSlideSpeed * deltaFrames;
 
-        if (boss.y <= 200) {
+        if (boss.y <= 50) {
             pumpkinJumping = false;
             pumpkinFalling = true;
         }
@@ -630,7 +641,7 @@ function drawShield() {
     if (!shieldActive && shieldFlashTimer <= 0) return;
 
     const centerX = player.x + player.size / 2;
-    const centerY = player.y + player.size / 2;
+    const centerY = player.y + player.size * 0.76;
 
     if (shieldFlashTimer > 0){
         ctx.save();
@@ -1307,11 +1318,11 @@ function checkLaserHit() {
 function drawLaser() {
     if (!laserActive) return;
 
-    const laserY = player.y + player.size * 0.45;
+    const laserY = player.y + player.size * 0.6;
 
     const startX = facing === "right"
-        ? player.x + player.size * 0.9
-        : player.x + player.size * 0.1;
+        ? player.x + player.size * 0.79
+        : player.x + player.size * 0.21;
 
     let endX = facing === "right"
         ? startX + attackRange
@@ -1334,32 +1345,32 @@ function drawLaser() {
     ctx.beginPath();
     ctx.moveTo(startX, laserY);
     ctx.lineTo(endX, laserY);
-    ctx.strokeStyle = "rgba(0, 210, 255, 0.35)";
-    ctx.lineWidth = 16;
-    ctx.shadowColor = "#00d2ff";
-    ctx.shadowBlur = 22;
+    ctx.strokeStyle = "rgba(255, 153, 35, 0.38)";
+    ctx.lineWidth = 14;
+    ctx.shadowColor = "#ff9b24";
+    ctx.shadowBlur = 20;
     ctx.stroke();
 
     ctx.shadowBlur = 0;
     ctx.beginPath();
     ctx.moveTo(startX, laserY);
     ctx.lineTo(endX, laserY);
-    ctx.strokeStyle = "#16cfff";
-    ctx.lineWidth = 7;
+    ctx.strokeStyle = "#ff9b24";
+    ctx.lineWidth = 6;
     ctx.stroke();
 
     ctx.beginPath();
     ctx.moveTo(startX, laserY);
     ctx.lineTo(endX, laserY);
-    ctx.strokeStyle = "#eaffff";
-    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#fff1ad";
+    ctx.lineWidth = 2;
     ctx.stroke();
 
     ctx.beginPath();
     ctx.arc(startX, laserY, 8, 0, Math.PI * 2);
-    ctx.fillStyle = "#eaffff";
-    ctx.shadowColor = "#00d2ff";
-    ctx.shadowBlur = 18;
+    ctx.fillStyle = "#fff1ad";
+    ctx.shadowColor = "#ff9b24";
+    ctx.shadowBlur = 16;
     ctx.fill();
     ctx.restore();
 }
@@ -1527,30 +1538,15 @@ function draw() {
     }
     
 
-    if (playerSprite.complete && playerSprite.naturalWidth > 0) {
+    if (playerSprite.every(sprite => sprite.complete && sprite.naturalWidth > 0) && walkingSprite.every(sprite => sprite.complete && sprite.naturalWidth > 0) && attackSprite.every(sprite => sprite.complete && sprite.naturalWidth > 0)) {
         let activeSprite;
-        let activeFrame;
-        let frameX;
-        let frameY;
 
         if (isAttacking){
-            activeSprite = attackSprite;
-            activeFrame = attackFrame;
-
-            frameX = (attackFrame % 8) * 256;
-            frameY = Math.floor(attackFrame / 8) * 256;
+            activeSprite = attackSprite[attackFrame % attackSprite.length];
         } else if (isWalking){
-            activeSprite = walkingSprite;
-            activeFrame = walkFrame;
-
-            frameX = walkFrame * 256;
-            frameY = 0;
+            activeSprite = walkingSprite[walkFrame % walkingSprite.length];
         } else {
-            activeSprite = playerSprite;
-            activeFrame = currentFrame;
-            
-            frameX = (currentFrame % 8) * 256;
-            frameY = Math.floor(currentFrame / 8) * 256;
+            activeSprite = playerSprite[currentFrame % playerSprite.length];
         }
 
     
@@ -1560,14 +1556,17 @@ function draw() {
         if (facing == "left"){
             ctx.translate(player.x + player.size, 0);
             ctx.scale(-1,1);
-
-            ctx.drawImage(
-                activeSprite,frameX,frameY,256,256,0,player.y,player.size,player.size
-            );
-
-        }else {
-            ctx.drawImage(activeSprite,frameX, frameY,256, 256,player.x, player.y,player.size, player.size);
         }
+
+        const bounds = isAttacking
+            ? attackSpriteBounds[attackFrame % attackSpriteBounds.length]
+            : isWalking
+                ? walkingSpriteBounds[walkFrame % walkingSpriteBounds.length]
+                : playerSpriteBounds[currentFrame % playerSpriteBounds.length];
+        const drawHeight = player.size * 0.48;
+        const drawWidth = bounds[2] * drawHeight / bounds[3];
+        const drawX = facing === "left" ? 0 : player.x;
+        ctx.drawImage(activeSprite, bounds[0], bounds[1], bounds[2], bounds[3], drawX + (player.size - drawWidth) / 2, player.y + player.size - drawHeight, drawWidth, drawHeight);
 
         ctx.restore();
     }
@@ -1777,7 +1776,7 @@ function animateIdle(deltaTime) {
     frameTimer += deltaTime;
 
     if (frameTimer >= frameDuration) {
-        currentFrame = (currentFrame + 1) % 10;
+        currentFrame = (currentFrame + 1) % playerSprite.length;
         frameTimer -= frameDuration;
 
 
@@ -1791,7 +1790,7 @@ function animateWalk(deltatime){
     walkFrameTimer += deltatime;
 
     if(walkFrameTimer >= walkFrameDuration){
-        walkFrame = (walkFrame + 1) % 8;
+        walkFrame = (walkFrame + 1) % walkingSprite.length;
         walkFrameTimer -= walkFrameDuration;
     }
 }
@@ -2097,7 +2096,7 @@ canvas.addEventListener("click", (e) => {
             player.y = groundY - 80;
 
             lidBoss.x = canvas.width - lidBoss.size - 10;
-            lidBoss.y = groundY - 80;
+            lidBoss.y = groundY + 50;
             lidBoss.health = lidBoss.maxHealth;
 
             lidBoss.fighting = false;
